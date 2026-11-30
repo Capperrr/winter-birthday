@@ -3,12 +3,6 @@
   const navigation = document.getElementById('page-tabs');
   const tabs = Array.from(navigation.querySelectorAll('[role="tab"]'));
   const panels = Array.from(document.querySelectorAll('[role="tabpanel"]'));
-  const sceneryButton = document.getElementById('view-toggle');
-  const sceneryLabel = document.getElementById('view-label');
-  const sceneryStatus = document.getElementById('view-status');
-  const sceneCopy = document.querySelectorAll('.scene-copy');
-  const sceneFooter = document.getElementById('scene-footer');
-  const scenePhoto = document.getElementById('scene-photo');
   const dreamPhoto = document.getElementById('dream-photo');
   const editor = document.getElementById('note-editor');
   const birthdayDialog = document.getElementById('birthday-dialog');
@@ -42,25 +36,10 @@
   let celebrationCompleted = false;
   try { memoryUnlocked = sessionStorage.getItem(unlockKey) === 'true'; } catch (_) {}
   try { celebrationCompleted = sessionStorage.getItem(celebrationKey) === 'true'; } catch (_) {}
-  let scenery = false;
   let currentRoute = null;
   let birthdayAccepted = false;
   let openingTimer = null;
   let openingAnimation = null;
-
-  function setScenery(active, announce = true) {
-    scenery = active && shell.dataset.page === 'home';
-    shell.dataset.view = scenery ? 'scenery' : 'cover';
-    sceneryButton.setAttribute('aria-pressed', String(scenery));
-    sceneryButton.setAttribute('aria-label', scenery ? '返回封面，显示文字' : '隐藏文字，只看浮雕');
-    sceneryLabel.textContent = scenery ? '返回封面' : '只看浮雕';
-    sceneCopy.forEach(element => {
-      element.inert = scenery;
-      if (scenery) element.setAttribute('aria-hidden', 'true');
-      else element.removeAttribute('aria-hidden');
-    });
-    if (announce) sceneryStatus.textContent = scenery ? '正在欣赏浮雕。按 Escape 键或点击返回封面，可重新显示文字。' : '已返回 WINTER 封面。';
-  }
 
   function clearOpening() {
     if (openingTimer !== null) clearTimeout(openingTimer);
@@ -82,7 +61,6 @@
     if (editor.open) editor.close();
     if (route !== 'destination' && birthdayDialog.open) birthdayDialog.close();
     if (route !== 'unlock' && cakeDialog.open) cakeDialog.close();
-    setScenery(false, false);
     shell.dataset.page = page;
     currentRoute = route;
     tabs.forEach((tab, index) => {
@@ -92,9 +70,6 @@
       if (selected) navigation.style.setProperty('--active-index', String(index));
     });
     panels.forEach(panel => { panel.hidden = panel.id !== 'panel-' + page; });
-    sceneFooter.hidden = page !== 'home';
-    sceneryButton.disabled = page !== 'home';
-    scenePhoto.setAttribute('aria-hidden', String(page !== 'home'));
     dreamPhoto.setAttribute('aria-hidden', String(route !== 'destination'));
     envelopeStage.hidden = route !== 'destination';
     letterPage.hidden = route !== 'letter';
@@ -145,7 +120,7 @@
       shell.dataset.destination = 'idle';
       envelopeStage.inert = true;
     }
-    document.querySelector('meta[name="theme-color"]').content = route === 'finale' ? '#f3eee4' : route === 'afterword' ? '#1c2b3a' : route === 'journey' ? '#f0efe9' : route === 'cake' ? '#16282a' : ['unlock', 'letter'].includes(route) ? '#eee7d4' : page === 'about' ? '#eae7d9' : page === 'destination' ? '#a0acb9' : '#193b31';
+    document.querySelector('meta[name="theme-color"]').content = route === 'finale' ? '#f3eee4' : route === 'afterword' ? '#1c2b3a' : route === 'journey' ? '#f0efe9' : route === 'cake' ? '#16282a' : ['unlock', 'letter'].includes(route) ? '#eee7d4' : page === 'about' ? '#eae7d9' : page === 'destination' ? '#a0acb9' : '#000000';
     document.title = route === 'finale' ? '很荣幸参与你的25岁 — WINTER' : route === 'afterword' ? '而我偏偏在那里遇见了你 — WINTER' : route === 'journey' ? '你走过的路，我陪你再走一遍 — WINTER & GWEN' : route === 'cake' ? '为你点亮生日 — WINTER' : route === 'letter' ? '两个国家，都有和你一起的时光 — WINTER' : route === 'unlock' ? 'Happy ____ WINTERRRR' : page === 'about' ? '写给25岁的自己 — WINTER' : page === 'destination' ? '一封生日来信 — WINTER' : 'For WINTER — 生日快乐';
     if ((previousRoute === 'cake') !== (route === 'cake')) document.dispatchEvent(new CustomEvent('winter:celebration-route', { detail: { active: route === 'cake' } }));
     if (wasAbout !== (page === 'about')) document.dispatchEvent(new CustomEvent('winter:journey-route', { detail: { active: page === 'about' } }));
@@ -305,10 +280,6 @@
   document.getElementById('finale-home')?.addEventListener('click',()=>showPage('home',true));
   document.getElementById('afterword-home')?.addEventListener('click',()=>showPage('home',true));
   window.addEventListener('hashchange', () => showPage(location.hash.slice(1)));
-  sceneryButton.addEventListener('click', () => setScenery(!scenery));
-  document.addEventListener('keydown', event => {
-    if (event.key === 'Escape' && scenery) { setScenery(false); sceneryButton.focus(); }
-  });
 
   const storageKey = 'winter-about-notes-v1';
   const noteButtons = Array.from(document.querySelectorAll('[data-note-id]'));

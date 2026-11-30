@@ -1,0 +1,8 @@
+{
+  "rewrites": [
+    {
+      "source": "/api/gwen-voice",
+      "destination": "https://winter-birthday-v2-obmeqixyx-gwen5007-7871.vercel.app/api/gwen-voice"
+    }
+  ]
+}
