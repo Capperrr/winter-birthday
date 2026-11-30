@@ -142,11 +142,9 @@ fs.mkdirSync(out,{recursive:true});
  await tap('#cosmos-to-closing');await shot('closing');
  await tap('#cosmos-closing-home');assert.equal(await p.locator('#main').getAttribute('data-page'),'home');
  await p.emulateMedia({reducedMotion:'reduce'});
- await p.locator('#relief-rail[data-sculpture="still"]').waitFor();
- assert.equal(await p.locator('#relief-stage canvas').count(),0);
- await tap('.relief-next');
- await p.waitForFunction(()=>Math.abs(document.getElementById('panel-home').scrollTop-
-   document.getElementById('relief-landscapes').offsetTop)<4);
+ await flowers.locator('#ui.on').waitFor();
+ assert.equal(await flowers.locator('.winter-letter').first().evaluate(el=>getComputedStyle(el).animationName),'none');
+ assert.equal(await flowers.locator('#go').isVisible(),true);
  assert.deepEqual(errors,[]);
  assert.deepEqual(assetErrors,[]);
  console.log('PASS',run,wpe?'WebKit':'Chromium',shots,'visual scenes with verified source assets');

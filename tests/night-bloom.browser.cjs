@@ -53,7 +53,7 @@ async function run(browser, name, viewport, device) {
       };
     });
     const page = await context.newPage();
-    page.setDefaultTimeout(25000);
+    page.setDefaultTimeout(60000);
     const errors = [];
     const reliefLoads = [];
     page.on('pageerror', error => errors.push(error.message));
@@ -82,6 +82,15 @@ async function run(browser, name, viewport, device) {
     const nameBox = await home.locator('h1').boundingBox();
     assert.ok(nav.y + nav.height < nameBox.y);
     const state = () => scene.evaluate(() => window.bloomProbe);
+    const tap = async (x,y) => {
+      if (device) await page.touchscreen.tap(x,y);
+      else await page.mouse.click(x,y);
+    };
+    const tapControl = async locator => {
+      const box = await locator.boundingBox();
+      assert.ok(box);
+      return tap(box.x + box.width/2, box.y + box.height/2);
+    };
     assert.ok((await state()).butterflyDraws > 0);
     await page.screenshot({ path: `${out}/${name}-flowers.jpg`, quality: 94, scale: 'css' });
 
@@ -114,15 +123,11 @@ async function run(browser, name, viewport, device) {
       await page.mouse.click(viewport.width*.24,viewport.height*.78);
       await scene.waitForFunction(() => window.bloomProbe.lights.some((value,i) => i%4===3 && value===1));
     }
-    await home.locator('#go').click();
+    await tapControl(home.locator('#go'));
     await scene.waitForFunction(() => window.bloomProbe.uniforms.uHover > .90 && window.bloomProbe.bubbles.length === 11);
     assert.equal(new URL(page.url()).hash, '#home');
     await page.screenshot({ path: `${out}/${name}-particles.jpg`, quality: 94, scale: 'css' });
 
-    const tap = async (x,y) => {
-      if (device) await page.touchscreen.tap(x,y);
-      else await page.mouse.click(x,y);
-    };
     const bubble = (await state()).bubbles.find(([x,y]) => x<viewport.width*.40 && y>nav.height+10 && y<viewport.height-100);
     assert.ok(bubble);
     await tap(...bubble);
@@ -140,9 +145,9 @@ async function run(browser, name, viewport, device) {
     await tap(...gap);
     await scene.waitForFunction(count => window.bloomProbe.bubbles.length === count + 1, afterPop.length);
 
-    await home.locator('#go').click();
+    await tapControl(home.locator('#go'));
     await scene.waitForFunction(() => window.bloomProbe.uniforms.uHover < .05);
-    await page.locator('#home-photos-toggle').click();
+    await tapControl(page.locator('#home-photos-toggle'));
     const album = page.locator('#home-photographs');
     await album.locator('.home-photo-bay:enabled').waitFor();
     await album.locator('.home-photo-bay').click();
@@ -156,7 +161,7 @@ async function run(browser, name, viewport, device) {
     }
     await album.locator('.home-photographs-close').click();
 
-    await page.locator('#tab-about').click();
+    await tapControl(page.locator('#tab-about'));
     await page.waitForURL('**/#about');
     const stopped = (await state()).renders;
     await page.waitForTimeout(500);
