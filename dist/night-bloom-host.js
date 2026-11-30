@@ -13,8 +13,32 @@ const voice = new Audio();
 voice.preload = 'none';
 voice.setAttribute('playsinline', '');
 const endpoint = './api/gwen-voice';
+const lockedMessage = '这段录音需要 Gwen 分享的私人预览链接。';
 let voiceFailure = '';
 let unlockVoice;
+let loadingVoice;
+let voiceURL;
+
+function prepareVoice() {
+  if (voiceURL) return Promise.resolve(true);
+  if (!loadingVoice) {
+    loadingVoice = fetch(endpoint, { cache: 'no-store' }).then(async response => {
+      if (response.status === 403) { voiceFailure = lockedMessage; return false; }
+      if (!response.ok) throw new Error(`Voice HTTP ${response.status}`);
+      const recording = await response.blob();
+      if (!recording.size || recording.type !== 'audio/mp4') throw new Error('Unexpected voice format');
+      // The original M4A keeps its movie metadata at the end. Give WebKit the
+      // complete file so it can seek to that metadata before it starts playing.
+      voiceURL = URL.createObjectURL(recording);
+      voice.src = voiceURL;
+      return true;
+    }).catch(() => {
+      voiceFailure = '录音暂时无法加载，请再试一次。';
+      return false;
+    }).finally(() => { loadingVoice = null; });
+  }
+  return loadingVoice;
+}
 
 // The share capability stays out of HTTP URLs and browser referrers.
 function authorizeSharedVoice() {
@@ -23,15 +47,20 @@ function authorizeSharedVoice() {
   if (!capability) return;
   history.replaceState(history.state, '', '#home');
   if (!/^[A-Za-z0-9_-]{43}$/.test(capability)) {
-    voiceFailure = '这段录音需要 Gwen 分享的私人预览链接。';
+    voiceFailure = lockedMessage;
     return;
   }
   voiceFailure = '';
   unlockVoice = fetch(endpoint, {
     method: 'POST', headers: { Authorization: `Bearer ${capability}` }, cache: 'no-store'
   }).then(response => {
-    if (response.status !== 204) voiceFailure = '这段录音需要 Gwen 分享的私人预览链接。';
-  }).catch(() => { voiceFailure = '暂时连不上录音，请重新打开私人链接。'; });
+    if (response.status === 204) return prepareVoice();
+    voiceFailure = lockedMessage;
+    return false;
+  }).catch(() => {
+    voiceFailure = '暂时连不上录音，请重新打开私人链接。';
+    return false;
+  }).finally(() => { unlockVoice = null; });
 }
 authorizeSharedVoice();
 window.addEventListener('hashchange', authorizeSharedVoice);
@@ -51,24 +80,26 @@ document.addEventListener('winter:voice-toggle', async () => {
   if (startingVoice) return;
   startingVoice = true;
   try {
-    // Authorization usually finishes while the flower scene enters. If the tap
-    // comes first, wait until the secure cookie is attached before loading media.
-    if (unlockVoice) await unlockVoice;
-    if (voiceFailure) { scene()?.voiceNotice(voiceFailure); return; }
-    if (!voice.getAttribute('src')) voice.src = endpoint;
+    // With a share link the file is usually ready before the first tap, so
+    // play() can run directly in the browser's user activation.
+    if (!voiceURL && !await (unlockVoice || prepareVoice())) {
+      scene()?.voiceNotice(voiceFailure);
+      return;
+    }
     if (voice.ended) voice.currentTime = 0;
     await voice.play();
   } catch (error) {
     if (error.name === 'NotAllowedError') scene()?.voiceNotice('再轻点一次声波，就可以播放录音。');
-    else {
-      voice.removeAttribute('src');
-      voice.load();
-      scene()?.voiceNotice('这段录音需要 Gwen 分享的私人预览链接。');
-    }
+    else scene()?.voiceNotice('这台设备暂时无法播放录音，请刷新后再试。');
   } finally {
     startingVoice = false;
     syncVoice();
   }
+});
+window.addEventListener('pagehide', event => {
+  if (event.persisted || !voiceURL) return;
+  voice.pause();
+  URL.revokeObjectURL(voiceURL);
 });
 
 let wasHome = shell.dataset.page === 'home';
