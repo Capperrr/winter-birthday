@@ -1,0 +1,262 @@
+<main class="app">
+  <header class="top">
+    <button class="mark" id="world-mark" type="button">
+      <span class="logo"></span> WINTER / OUR WORLD</button
+    ><span class="top-center mono">A PERSONAL ATLAS · EARTH / EDITION 01</span>
+    <div class="top-actions">
+      <button class="exit-world" data-exit-world type="button">
+        返回生日网页</button
+      ><button id="wish-index">想去的地方 <span id="wish-count">0</span></button
+      ><button id="index-open">全部地点 ↗</button>
+    </div>
+  </header>
+  <section class="main">
+    <div class="left">
+      <div class="edition mono">
+        <span class="dot"></span> PRIVATE COLLECTION / 100 DESTINATIONS
+      </div>
+      <h1 class="mast">Earth.<i> &amp; us.</i></h1>
+      <p class="intro">
+        地球上有些地方，值得把时间留给它。<br />这是一本还没有走完的、只属于我们的地图。
+      </p>
+      <div class="chapter" id="chapter">
+        <div class="mono">
+          <span>NOW IN FOCUS</span><span id="type">COAST / OCEAN</span>
+        </div>
+        <div class="num" id="num">001</div>
+        <div class="place-en" id="place-en"></div>
+        <div class="place-cn" id="place-cn"></div>
+        <div class="location" id="location"></div>
+        <button class="enter" id="enter">
+          <span>抵达这一站<span class="mono">ENTER DESTINATION</span></span
+          ><span>↗</span>
+        </button>
+        <div class="navrow">
+          <button id="prev">← 上一站</button
+          ><button id="random">随机漫游</button
+          ><button id="next">下一站 →</button>
+        </div>
+      </div>
+    </div>
+    <section class="field" id="field" aria-label="可旋转的地球档案">
+      <div class="field-head">
+        <div>
+          <strong>EARTH / 01</strong>
+          <div class="mono">ORTHOGRAPHIC ATLAS</div>
+        </div>
+        <div class="mono">N ↑<br />LIVE POSITION</div>
+      </div>
+      <div class="instrument" id="instrument">
+        <div class="ring r4"></div>
+        <div class="ring r2"></div>
+        <div class="ring"></div>
+        <div class="ring r3"></div>
+        <div class="ticks"></div>
+        <div class="cross"></div>
+        <canvas
+          id="globe"
+          role="img"
+          tabindex="0"
+          aria-label="单指拖动旋转地球，双指缩放，也可使用方向键"
+        ></canvas>
+        <div class="pin-layer" id="pins"></div>
+      </div>
+      <div class="field-foot">
+        <div>
+          <div class="mono">CURRENT COORDINATES</div>
+          <div class="coords" id="coords"></div>
+        </div>
+        <div class="field-tools">
+          <button id="zoomout" aria-label="缩小">−</button
+          ><button id="zoomin" aria-label="放大">+</button
+          ><button id="recenter" aria-label="定位当前地点">⊕</button>
+        </div>
+      </div>
+    </section>
+  </section>
+  <footer class="foot">
+    <span class="mono">DRAG TO ROTATE / SELECT TO EXPLORE</span>
+    <div class="dial">
+      <b id="dial-num">001/100</b
+      ><input
+        type="range"
+        min="0"
+        max="99"
+        value="0"
+        id="dial"
+        aria-label="浏览地点编号"
+      />
+    </div>
+    <span class="mono">MADE FOR WINTER · GWEN</span>
+  </footer>
+</main>
+<section class="overlay" id="index" hidden>
+  <header class="overlay-top">
+    <button class="exit-world" data-exit-world type="button">
+      返回生日网页</button
+    ><span class="mono">INDEX / ALL 100 PLACES</span
+    ><button class="close" id="index-close">返回地球 ×</button>
+  </header>
+  <div class="index-wrap">
+    <h2>Somewhere<i> on Earth.</i></h2>
+    <input
+      class="search"
+      id="search"
+      placeholder="搜索地点、国家、行政区…"
+      aria-label="搜索地点"
+    />
+    <div class="filters" id="filters"></div>
+    <div class="mono" id="result"></div>
+    <div class="index-list" id="list"></div>
+  </div>
+</section>
+<section class="overlay destination" id="destination" hidden>
+  <header class="overlay-top">
+    <button class="exit-world" data-exit-world type="button">
+      返回生日网页</button
+    ><button class="close" id="dest-close">← 返回地球</button
+    ><span class="mono" id="dest-index"></span
+    ><button class="close" id="save-wish">♡ 想去</button>
+  </header>
+  <article>
+    <div class="dest-hero" id="hero">
+      <div class="map-art" id="map-art"></div>
+      <img class="dest-image" id="photo" alt="" hidden />
+      <div class="hero-number" id="hero-num"></div>
+      <div class="hero-top">
+        <span class="mono" id="hero-kind"></span
+        ><span class="mono" id="photo-state"></span>
+      </div>
+      <div class="hero-bottom">
+        <div>
+          <h2 class="hero-title" id="hero-en"></h2>
+          <div class="hero-cn" id="hero-cn"></div>
+          <div class="hero-location" id="hero-location"></div>
+        </div>
+        <div>
+          <div class="photo-control">
+            <button id="photo-prev" aria-label="上一张照片">←</button
+            ><span class="mono" id="photo-count">0/0</span
+            ><button id="photo-next" aria-label="下一张照片">→</button>
+          </div>
+          <div class="photo-credit" id="credit"></div>
+        </div>
+      </div>
+    </div>
+    <div class="dest-body">
+      <aside>
+        <div class="mono">FIELD NOTES / 地理档案</div>
+        <div class="geo-facts" id="geo-facts"></div>
+      </aside>
+      <div>
+        <div class="mono" style="color: var(--signal)">
+          A CURATOR'S NOTE / 风景推荐
+        </div>
+        <h3 id="dest-subtitle"></h3>
+        <p id="dest-copy"></p>
+        <div class="status" id="asset-note"></div>
+        <div class="dest-actions">
+          <button class="primary" id="draw" disabled>
+            自动生成摄影明信片 ↗</button
+          ><button id="view-original" disabled>查看原始照片 ↗</button>
+        </div>
+      </div>
+    </div>
+    <button class="next-chapter" id="dest-next">
+      <div>
+        <span class="mono">NEXT DESTINATION / 继续旅行</span><br /><strong
+          id="next-name"
+        ></strong>
+      </div>
+      <span>↗</span>
+    </button>
+  </article>
+</section>
+<section class="overlay" id="paint" hidden>
+  <header class="overlay-top">
+    <button class="exit-world" data-exit-world type="button">
+      返回生日网页</button
+    ><span class="mono">WINTER / POSTAL STUDIO</span
+    ><button class="close" id="paint-close">返回景点 ×</button>
+  </header>
+  <div class="paint-wrap postal">
+    <div class="postal-title">
+      <div>
+        <span class="mono" id="post-place"></span>
+        <h2 id="paint-title"></h2>
+        <p>一张实景照片，一封来自远方的信。</p>
+      </div>
+      <div class="post-tabs">
+        <button id="front-tab" class="chosen" aria-pressed="true">正面</button
+        ><button id="back-tab" aria-pressed="false">反面</button>
+      </div>
+    </div>
+    <div class="post-stage">
+      <canvas
+        id="paper"
+        width="2400"
+        height="1440"
+        aria-label="高清摄影明信片预览"
+      ></canvas>
+    </div>
+    <div class="paint-tools" id="paint-tools">
+      <div id="front-controls">
+        <div class="post-group">
+          <span class="post-label">选择摄影</span
+          ><span id="post-resolution" class="photo-resolution"></span>
+        </div>
+        <div id="photo-options" class="photo-options"></div>
+        <p class="post-hint">
+          系统已自动设计好正反面。不需要画画，只需选择你最喜欢的真实风景。
+        </p>
+        <p class="post-credit" id="post-credit"></p>
+      </div>
+      <div id="back-controls" hidden>
+        <div class="post-fields">
+          <label>收件人<input id="post-to" maxlength="28" /></label
+          ><label>寄件人<input id="post-from" maxlength="28" /></label
+          ><label class="post-address"
+            >地址区<textarea
+              id="post-address"
+              maxlength="100"
+              rows="2"
+              placeholder="地址或想寄达的地方"
+            ></textarea></label
+          ><label class="post-message"
+            >写给她的话<textarea
+              id="post-message"
+              maxlength="140"
+              rows="3"
+            ></textarea>
+          </label>
+        </div>
+      </div>
+      <div class="post-save">
+        <button id="export">保存当前面</button
+        ><button id="export-both">保存正反两面 ↗</button>
+      </div>
+    </div>
+  </div>
+</section>
+<div class="flight" id="flight">
+  <div id="flight-text">Somewhere on Earth.</div>
+</div>
+<div class="toast" id="toast" hidden></div>
+<section class="overlay" id="export-panel" hidden>
+  <header class="overlay-top">
+    <button class="exit-world" data-exit-world type="button">
+      返回生日网页</button
+    ><span class="mono">A PRINT TO KEEP</span
+    ><button class="close" id="export-close">返回明信片</button>
+  </header>
+  <div class="export-wrap">
+    <img id="export-preview" alt="生成的高清摄影明信片" />
+    <div class="export-options">
+      <button id="export-share">分享 / 存入相册</button
+      ><a id="export-download" download>下载 PNG</a>
+    </div>
+    <p id="export-status" class="world-feedback" role="status">
+      高清文件已生成。iPad 可点「分享 / 存入相册」，在系统菜单里选择存储图像。
+    </p>
+  </div>
+</section>

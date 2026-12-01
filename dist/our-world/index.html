@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1, viewport-fit=cover"
+    />
+    <meta
+      name="description"
+      content="Our World — 给 Winter 的私人地球摄影旅行册。100 个自然景点，真实高清摄影与可寄出的明信片。"
+    />
+    <title>Our World · Winter Birthday</title>
+    <style>
+      html,
+      body {
+        margin: 0;
+        min-height: 100%;
+        background: #f5f5f7;
+      }
+      #world {
+        display: block;
+        height: 100dvh;
+      }
+      #loading {
+        padding: 40px;
+        font: 16px system-ui;
+        color: #323b3c;
+      }
+    </style>
+  </head>
+  <body>
+    <div id="world"><p id="loading" role="status">正在展开我们的地图…</p></div>
+    <script type="module">
+      import { mountOurWorld } from "./index.js";
+      const host = document.getElementById("world");
+      try {
+        const world = await mountOurWorld(host, {
+          onExit: () => {
+            location.href = "../#home";
+          },
+          onLocationChange: (id) =>
+            history.replaceState(
+              null,
+              "",
+              id ? "#world/" + encodeURIComponent(id) : "#world",
+            ),
+        });
+        window.WINTER_WORLD = world;
+        world.setActive(true);
+        const id = decodeURIComponent(
+          location.hash.replace(/^#(?:world\/)?/, ""),
+        );
+        if (id) world.openPlace(id);
+        addEventListener("pagehide", () => world.setActive(false));
+        addEventListener("pageshow", () => world.setActive(true));
+      } catch (error) {
+        console.error(error);
+        const message = document.createElement("p");
+        message.id = "loading";
+        message.textContent = "地图暂时未能载入，请刷新重试。";
+        (host.shadowRoot || host).replaceChildren(message);
+      }
+    </script>
+  </body>
+</html>
