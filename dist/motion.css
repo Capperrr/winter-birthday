@@ -37,7 +37,7 @@
 
 
 .app-shell[data-motion-paused='true'] .landscape img,
-.app-shell[data-motion-paused='true'] .letter-glow,
+.app-shell[data-motion-paused='true'] .letter-glow { animation-play-state:paused; }
 
 @keyframes winter-reveal { from { opacity: 0; translate: 0 12px; } to { opacity: 1; translate: 0 0; } }
 @keyframes winter-paper-place { from { opacity: 0; translate: 0 8px; } to { opacity: 1; translate: 0 0; } }

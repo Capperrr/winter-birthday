@@ -38,7 +38,10 @@
 }
 @keyframes room-air { from { transform:translate3d(-1.6%,.6%,0); opacity:.16; } to { transform:translate3d(2.7%,-1%,0); opacity:.36; } }
 @keyframes window-passage { from { transform:translate3d(-2%,0,0); opacity:.17; } to { transform:translate3d(4%,1%,0); opacity:.35; } }
-.film-viewport[data-paused="true"] .film-shot *, .film-shot[data-exposure="out"] * { animation-play-state:paused!important; }
+.film-viewport[data-paused="true"] .film-shot *,
+.film-viewport[data-paused="true"] .film-shot::after,
+.film-shot[data-exposure="out"] *,
+.film-shot[data-exposure="out"]::after { animation-play-state:paused!important; }
 
 /* Midnight gallery. Its architecture remains legible behind the photographic planes. */
 .film-shot[data-shot="about"] .film-reading-light { background:linear-gradient(90deg,#081222ed 1%,#081222b8 30%,#07152393 72%,#050d18cc),linear-gradient(0deg,#070f1ceb,transparent 53%); }
