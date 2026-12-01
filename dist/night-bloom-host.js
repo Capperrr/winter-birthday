@@ -2,7 +2,6 @@ import { setupHomePrints } from './home-prints.js';
 
 const shell = document.getElementById('main');
 const frame = document.getElementById('night-bloom-frame');
-const curtain = document.getElementById('home-chapter-transition');
 const album = document.getElementById('home-photographs');
 const viewer = document.getElementById('home-photo-viewer');
 const openPhotos = document.getElementById('home-photos-toggle');
@@ -102,8 +101,6 @@ window.addEventListener('pagehide', event => {
   URL.revokeObjectURL(voiceURL);
 });
 
-let wasHome = shell.dataset.page === 'home';
-let fade;
 function syncScene() {
   const isHome = shell.dataset.page === 'home';
   if (isHome && !frame.getAttribute('src')) frame.src = frame.dataset.src;
@@ -112,15 +109,7 @@ function syncScene() {
     if (viewer.open) viewer.close();
     if (album.open) album.close();
   }
-  if (isHome !== wasHome) {
-    fade?.cancel();
-    if (!isHome && !motionOff()) {
-      fade = curtain.animate([{ opacity: 1 }, { opacity: 0 }], {
-        duration: 480, easing: 'cubic-bezier(.25,.65,.32,1)'
-      });
-    }
-    wasHome = isHome;
-  }
+
 }
 new MutationObserver(syncScene).observe(shell, { attributes: true, attributeFilter: ['data-page'] });
 frame.addEventListener('load', () => { syncScene(); syncVoice(); });

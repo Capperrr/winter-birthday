@@ -68,43 +68,29 @@
   async function createBirthdayPhoto(){
     const canvas=document.createElement('canvas');canvas.width=720;canvas.height=1360;
     const c=canvas.getContext('2d');const W=canvas.width,H=canvas.height;
-    const bg=c.createLinearGradient(0,0,0,H);
-    bg.addColorStop(0,'#f4ebdf');bg.addColorStop(.55,'#eee2d6');bg.addColorStop(1,'#b6a4ab');
-    c.fillStyle=bg;c.fillRect(0,0,W,H);
-    // Quiet film-grain marks and generous paper framing, like the actual finale.
-    c.save();c.globalAlpha=.13;c.strokeStyle='#aa9182';c.lineWidth=1;
-    for(let i=0;i<55;i++){
-      const px=(i*101+23)%W,py=(i*179+65)%H;
-      c.beginPath();c.moveTo(px,py);c.lineTo(px+8,py+2);c.stroke();
-    }c.restore();
-    c.fillStyle='#f8f3e7';
-    roundRect(c,39,118,642,1042,9);c.fill();
-    c.strokeStyle='#b7a793';c.lineWidth=3;roundRect(c,39,118,642,1042,9);c.stroke();
-    c.fillStyle='#745e52';c.textAlign='center';
-    c.font='40px Georgia,serif';c.fillText('THE WINTER CHRONICLE',360,201);
-    c.fillStyle='#9d8877';c.font='16px Georgia,serif';c.fillText('A STORY IN TWO PIECES · 25',360,244);
-    c.strokeStyle='#b6a48c';c.lineWidth=2;c.beginPath();c.moveTo(82,224);c.lineTo(638,224);c.stroke();
-    // Snapshot of the local childhood celebration image (same artwork as the joined page).
+    const environment=await loadImage('assets/winter-v2/childhood/still.webp');
+    c.fillStyle='#e9e4df';c.fillRect(0,0,W,H);
+    if(environment){c.globalAlpha=.45;drawImageCover(c,environment,0,0,W,H);c.globalAlpha=1;}
+    c.fillStyle='#f0e5d5d6';c.fillRect(0,0,W,H);
+    c.fillStyle='#43434b';c.textAlign='center';
+    c.font='37px Georgia,serif';c.fillText('原来我们会这样相遇。',W/2,186);
     const photo=(await loadImage('assets/finale-duo-cutout.avif')) || (await loadImage('assets/finale-childhood-crisp.avif')) || (await loadImage('assets/finale-childhood.webp'));
     if(photo){
-      c.save();roundRect(c,80,287,560,480,5);c.clip();drawImageCover(c,photo,80,287,560,480);c.restore();
-    } else {
-      const fallback=c.createLinearGradient(0,287,0,767);
-      fallback.addColorStop(0,'#cbb5bc');fallback.addColorStop(1,'#83676e');
-      c.fillStyle=fallback;c.fillRect(80,287,560,480);
+      const fit=Math.min(640/photo.width,540/photo.height);
+      const width=photo.width*fit,height=photo.height*fit;
+      c.drawImage(photo,(W-width)/2,300+(540-height)/2,width,height);
     }
-    c.strokeStyle='#c5ada8';c.lineWidth=5;c.strokeRect(78,285,564,484);
-    c.fillStyle='#6d5455';c.textAlign='center';c.font='22px Georgia,serif';c.fillText('THEN & NOW · SIDE BY SIDE',360,811);
-    // Gwen's original handwriting, unmodified, on the photographed page.
+    c.fillStyle='#62585a';c.font='19px Georgia,serif';
+    c.fillText('这一次，我们在同一张照片里。',360,861);
     const writing=await loadImage('assets/handwriting/gwen-birthday.png');
-    if(writing){c.save();c.globalAlpha=.96;c.drawImage(writing,76,864,568,93);c.restore();}
-    else {c.font='30px serif';c.fillText('我很荣幸，能够参与你的25岁。',360,933);}
-    c.fillStyle='#90727c';c.font='italic 23px Georgia,serif';
-    c.fillText('How lucky I am to be here.',360,1021);
+    if(writing)c.drawImage(writing,68,930,584,96);
+    else {c.font='28px serif';c.fillText('我很荣幸，能够参与你的25岁。',360,988);}
+    c.fillStyle='#796168';c.font='italic 23px Georgia,serif';
+    c.fillText('How lucky I am to be here.',360,1098);
     const everyBirthday=await loadImage('assets/handwriting/gwen-every-birthday.png');
-    if(everyBirthday){c.save();c.globalAlpha=.90;c.drawImage(everyBirthday,97,1060,526,68);c.restore();}
-    c.fillStyle='#9d8a81';c.font='15px Georgia,serif';c.fillText('FOR WINTER · WITH LOVE · GWEN',360,1206);
-    c.fillStyle='#fff9ef';c.font='24px Georgia,serif';c.fillText('A little piece of fate, kept forever.',360,1304);
+    if(everyBirthday)c.drawImage(everyBirthday,97,1155,526,68);
+    c.fillStyle='#74686a';c.font='15px Georgia,serif';
+    c.fillText('FOR WINTER · WITH LOVE · GWEN',360,1300);
     return canvas.toDataURL('image/png');
   }
   const quiet=()=>reduced?.matches||main?.dataset.motion==='off';

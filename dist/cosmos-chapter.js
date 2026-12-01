@@ -73,7 +73,14 @@
  document.getElementById('cosmos-lightbox-prev').addEventListener('click',()=>openPhoto(selected-1));
  document.getElementById('cosmos-lightbox-next').addEventListener('click',()=>openPhoto(selected+1));
  preview.addEventListener('click',e=>{if(e.target===preview)closePhoto()});
- function showStage(n){
+ function showStage(n, commitTransition=false){
+   const names=['universe','universe','universe','gallery','creator','closing'];
+   if (!commitTransition && window.WINTER_TRANSITIONS && stages[current].classList.contains('is-active')) {
+     return window.WINTER_TRANSITIONS.navigate({
+       from:names[current],to:names[n],element:stages[current],
+       commit:()=>showStage(n,true)
+     });
+   }
    clearTimeout(introTimer);
     current=n;
     dialog.dataset.filmScene=n===3?'gallery':n===4?'creator':n===5?'closing':'universe';

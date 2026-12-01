@@ -29,6 +29,7 @@
   // Interaction feedback remains visual only; background music is controlled separately.
   let celebrated = false, animationId = 0, particles = [], lastFrame = 0, effectEnd = 0, activeDrag = null;
   const pieces = {left:false,right:false};
+  const pieceClickUntil = {left:0,right:0};
   const palette = ['#ef889c','#eeb868','#8db8a5','#b5a0d1','#95bed4','#f1d5a1','#e5aabb'];
   function quietMotion(){ return reduced.matches || shell?.dataset.motion === 'off'; }
   document.addEventListener('pointerdown',event=>{
@@ -87,11 +88,12 @@
   function resetFinale(){
     cancelAnimationFrame(animationId);animationId=0;particles=[];celebrated=false;
     pieces.left=false;pieces.right=false;activeDrag=null;
+    pieceClickUntil.left=pieceClickUntil.right=0;
     for(const el of [left,right]){
       el.classList.remove('is-found');el.style.removeProperty('--piece-dx');el.style.removeProperty('--piece-dy');
       el.disabled=false;el.setAttribute('aria-pressed','false');
     }
-    newspaper.dataset.joined='false';surprise.hidden=true;
+    newspaper.dataset.joined='false';shell.dataset.finaleJoined='false';surprise.hidden=true;
     help.innerHTML='照片被时光撕成了两半。<strong>拖动或点击两边的照片，让我们重新站到一起。</strong>';
     balloonLayer.replaceChildren();
     const c=confettiCanvas.getContext('2d');if(c)c.clearRect(0,0,confettiCanvas.width,confettiCanvas.height);
@@ -124,11 +126,17 @@
     });
     el.addEventListener('pointerup',e=>{
       if(!activeDrag||activeDrag.which!==which||activeDrag.id!==e.pointerId)return;
-      const moved=activeDrag.moved;activeDrag=null;
-      if(moved)choosePiece(which);
+      const moved=activeDrag.moved;
+      const toward=(e.clientX-activeDrag.startX)*(which==='left'?1:-1);
+      activeDrag=null;
+      if(moved)pieceClickUntil[which]=performance.now()+400;
+      if(moved&&toward>25)choosePiece(which);
+      else {
+        el.style.removeProperty('--piece-dx');el.style.removeProperty('--piece-dy');
+      }
     });
     el.addEventListener('pointercancel',()=>{activeDrag=null;el.style.removeProperty('--piece-dx');el.style.removeProperty('--piece-dy')});
-    el.addEventListener('click',()=>choosePiece(which));
+    el.addEventListener('click',()=>{if(performance.now()>=pieceClickUntil[which])choosePiece(which);});
   }
   document.getElementById('finale-replay')?.addEventListener('click',()=>{
     resetFinale();
@@ -278,6 +286,7 @@
     celebrated=true;
     
     newspaper.dataset.joined='true';
+    shell.dataset.finaleJoined='true';
     help.innerHTML='拼好了。<strong>原来有些缘分，真的会把我们带到彼此面前。</strong>';
     left.disabled=right.disabled=true;
     surprise.hidden=false;

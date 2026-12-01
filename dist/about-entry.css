@@ -24,15 +24,6 @@
   min-height: min(690px,100%);
   margin-inline: auto;
 }
-.winter-about-entry::before {
-  content: "";
-  position: absolute;
-  z-index: -1;
-  pointer-events: none;
-  inset: -8% -1% -8% 16%;
-  background: radial-gradient(ellipse at 62% 43%, #526c9c6b, #31496c33 35%, transparent 73%);
-  opacity: .52;
-}
 .winter-about-context {
   position: relative;
   z-index: 3;

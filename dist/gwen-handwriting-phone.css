@@ -4,11 +4,7 @@
 .gwen-note-signatures img:last-child{width:33%;max-width:117px;height:auto;transform:rotate(8deg);filter:contrast(1.25) sepia(.13)}
 .gwen-afterword-ink{width:min(530px,92%);margin:20px auto 5px;transform:rotate(-2.5deg);opacity:.9}
 .gwen-afterword-ink img{display:block;width:100%;height:auto;filter:brightness(0) invert(92%) sepia(11%) saturate(500%) hue-rotate(340deg);opacity:.84}
-.app-shell[data-destination='afterword'] .gwen-afterword-ink{animation:gwen-write-appear .9s 4.5s both}
-@keyframes gwen-write-appear{from{opacity:0;transform:translateY(16px) rotate(-3deg);filter:blur(3px)}to{opacity:.9;transform:translateY(0) rotate(-2.5deg);filter:blur(0)}}
 .gwen-final-birthday{display:block;width:min(660px,100%);height:auto;margin:8px auto 4px;padding:0 10px;object-fit:contain;filter:contrast(1.15) sepia(.28) saturate(.65)}
-.finale-surprise .gwen-final-birthday{animation:gwen-ink-rise .85s .16s backwards}
-@keyframes gwen-ink-rise{from{opacity:0;transform:translateY(17px)}to{opacity:1;transform:translateY(0)}}
 .finale-phone-start{background:#7d586b!important;color:white!important;border-color:#7d586b!important;box-shadow:0 5px 15px #5d334338!important}
 .finale-phone-start[hidden]{display:none!important}
 @media(max-width:800px){.gwen-note-signatures{width:min(300px,80%)}.gwen-final-birthday{width:min(560px,100%)}.gwen-afterword-ink{width:min(380px,94%)}}

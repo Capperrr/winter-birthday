@@ -12,7 +12,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Allura&amp;family=Cormorant+Garamond:wght@400;500&amp;family=DM+Sans:wght@400;500;600&amp;family=Caveat:wght@400&amp;family=Noto+Serif+SC:wght@400;500&amp;display=swap" rel="stylesheet">
   <link rel="stylesheet" href="style.css?v=winter-world">
-  <link rel="stylesheet" href="motion.css?v=journey-1">
+  <link rel="stylesheet" href="motion.css?v=living-scenes-1">
   <link rel="stylesheet" href="celebration.css?v=winter-world">
   <link rel="stylesheet" href="cake-scene.css?v=cake-scene-stable-2">
   <link rel="stylesheet" href="memory-notes.css?v=three-pages-1">
@@ -21,44 +21,45 @@
   <link rel="stylesheet" href="journey.css?v=journey-text-nav">
   <link rel="stylesheet" href="music.css?v=gentle-eight-1">
   <link rel="stylesheet" href="personal-album.css?v=living-gallery-20261122">
-  <link rel="stylesheet" href="interactive-finale.css?v=journey-text-nav">
+  <link rel="stylesheet" href="interactive-finale.css?v=living-scenes-1">
   <link rel="stylesheet" href="portrait-coverflow.css?v=coverflow-3d-20261118-2">
-  <link rel="stylesheet" href="gwen-handwriting-phone.css?v=living-gallery-20261122">
+  <link rel="stylesheet" href="gwen-handwriting-phone.css?v=living-scenes-1">
   <link rel="stylesheet" href="cosmos-chapter.css?v=art-touch-20261116">
   <link rel="stylesheet" href="gesture-controls.css?v=gesture-01">
   <link rel="stylesheet" href="winter-refinement.css?v=about-journey">
   <link rel="stylesheet" href="living-water.css?v=depth-20261122">
   <link rel="stylesheet" href="cake-five-candles.css?v=cake-scene-stable">
   <link rel="stylesheet" href="journey-coverflow.css?v=about-journey">
-  <link rel="stylesheet" href="journey-sticky-story.css?v=journey-text-nav">
-  <link rel="stylesheet" href="about-entry.css?v=about-journey">
-  <link rel="stylesheet" href="cosmos-glass-album.css?v=depth-20261122">
+  <link rel="stylesheet" href="journey-sticky-story.css?v=living-scenes-1">
+  <link rel="stylesheet" href="about-entry.css?v=living-scenes-1">
+  <link rel="stylesheet" href="cosmos-glass-album.css?v=living-scenes-1">
   <link rel="stylesheet" href="gallery.css?v=living-gallery-20261122">
-  <link rel="stylesheet" href="ambient.css?v=about-journey">
-  <script src="app.js?v=night-bloom-1" defer></script>
+  <link rel="stylesheet" href="ambient.css?v=living-scenes-1">
+  <script src="app.js?v=living-scenes-1" defer></script>
   <script src="cake-scene.js?v=cake-scene-stable-2" defer></script>
   <script src="memory-notes.js?v=three-pages-1" defer></script>
   <script src="journey.js?v=journey-text-nav" defer></script>
   <script src="journey-coverflow.js?v=about-journey" defer></script>
-  <script src="motion.js?v=three-tier-1" defer></script>
+  <script src="motion.js?v=living-scenes-1" defer></script>
   <script src="living-water.js?v=depth-20261122" defer></script>
   <script src="music.js?v=night-bloom-1" defer></script>
-  <script src="interactive-finale.js?v=coverflow-integration-20261118" defer></script>
+  <script src="interactive-finale.js?v=living-scenes-1" defer></script>
   <script src="portrait-coverflow.js?v=ipad-touch-20261118" defer></script>
-  <script src="about-entry.js?v=about-journey" defer></script>
-  <script src="gwen-handwriting-phone.js?v=art-touch-20261116" defer></script>
-  <script src="cosmos-chapter.js?v=winter-v2" defer></script>
+  <script src="about-entry.js?v=living-scenes-1" defer></script>
+  <script src="gwen-handwriting-phone.js?v=living-scenes-1" defer></script>
+  <script src="cosmos-chapter.js?v=living-scenes-1" defer></script>
   <script src="cosmos-glass-album.js?v=living-gallery-20261122-2" defer></script>
   <script src="gesture-controls.js?v=cake-scene-stable" defer></script>
   <script src="creator-studio.js?v=cake-scene-stable" defer></script>
   <script src="cake-five-candles.js?v=cake-scene-stable" defer></script>
-  <script src="ambient.js?v=about-journey" defer></script>
+  <script src="ambient.js?v=living-scenes-1" defer></script>
   <link rel="stylesheet" href="cinematic-scenes.css?v=winter-world-1">
   <script src="cinematic-scenes.js?v=winter-world-1" defer></script>
-  <link rel="stylesheet" href="winter-film.css?v=cake-scene-stable">
+  <link rel="stylesheet" href="winter-film.css?v=living-scenes-1">
   <link rel="stylesheet" href="night-bloom.css?v=1">
-  <script src="winter-film.js?v=cake-scene-stable" defer></script>
-  <script type="module" src="night-bloom-host.js?v=2"></script>
+  <script src="winter-film.js?v=living-scenes-1" defer></script>
+  <script src="scene-transitions.js?v=1" defer></script>
+  <script type="module" src="night-bloom-host.js?v=scene-transitions-1"></script>
 </head>
 <body>
   <a class="skip-link" href="#page-content">跳到主要内容</a>
@@ -191,7 +192,6 @@
         <button class="home-photo-viewer-close" type="button" aria-label="关闭照片" autofocus>×</button>
         <img alt="">
       </dialog>
-      <div class="home-chapter-transition" id="home-chapter-transition" aria-hidden="true"></div>
 
       <section class="page-panel about-panel" id="panel-about" role="tabpanel" aria-labelledby="tab-about" tabindex="0" hidden>
         <div class="album-corner-mark" aria-hidden="true"><span>THE WINTER COLLECTION</span><span>VOL. 25 · A NEW CHAPTER</span></div>
@@ -444,15 +444,13 @@
   </div>
 </section>
 <section class="birthday-finale" id="birthday-finale" aria-labelledby="birthday-finale-title" hidden>
-  <div class="finale-paper-noise" aria-hidden="true"></div>
+
   <header class="finale-top"><span>THE LITTLE THINGS THAT BROUGHT US TOGETHER · NO. 25</span><button type="button" id="finale-back">← 回到那封信</button></header>
   <div class="finale-story">
     <p class="finale-index">A TINY PIECE OF FATE · OUR BIRTHDAY PAGE</p>
     <h2 id="birthday-finale-title">原来我们会这样相遇。</h2>
     <p class="finale-help" id="finale-help" role="status" aria-live="polite">照片被时光撕成了两半。<strong>拖动或点击两边的照片，让我们重新站到一起。</strong></p>
     <div class="finale-newspaper" id="finale-newspaper" data-joined="false" aria-label="互动撕页合照：拼合两半照片">
-      <span class="news-headline" aria-hidden="true">THE WINTER CHRONICLE</span>
-      <span class="news-date" aria-hidden="true">A STORY IN TWO PIECES · 25</span>
       <div class="finale-polaroid-mat">
         <div class="finale-photo-pieces" id="finale-pieces">
           <button type="button" id="finale-piece-left" class="finale-piece left-piece" aria-label="左半张照片，拖到一起或点按拼合"><span aria-hidden="true">Ⅰ</span></button>
@@ -461,7 +459,6 @@
         </div>
         <div class="finale-caption"><span>THEN & NOW · SIDE BY SIDE</span><span>这一次，我们在同一张照片里。</span></div>
       </div>
-      <p class="news-footline" aria-hidden="true">Some encounters feel written in the stars · for winter, with love</p>
     </div>
     <div class="finale-surprise" id="finale-surprise" aria-live="polite" hidden>
       <p>WITH ALL MY HEART</p>
