@@ -3,7 +3,7 @@ from pathlib import Path
 from urllib.parse import unquote
 from concurrent.futures import ThreadPoolExecutor
 from PIL import Image,ImageOps,ImageCms
-import io,json,hashlib,os
+import io,json,hashlib,os,math
 ROOT=Path(__file__).resolve().parents[1]/'dist/our-world'
 credits=json.loads((ROOT/'photo-credits.json').read_text())
 def optimize(item):
@@ -16,6 +16,8 @@ def optimize(item):
         rel=m['image'].rsplit('.',1)[0]+'-'+kind+'.webp';target=ROOT/unquote(rel)
         if not target.exists():break
         with Image.open(target) as im:width,height=im.size
+        # Preserve the print's 2288 × 1080 photo aperture, including panoramas.
+        if kind=='display' and (height<min(1080,m['height']) or width<min(2288,m['width'])):break
         data=target.read_bytes();cached.append({'kind':kind,'image':rel,'width':width,'height':height,'bytes':len(data),'sha256':hashlib.sha256(data).hexdigest(),'license':m['license']})
     if len(cached)==2:
         m['preview']=m['print']=cached[0]['image'];m['thumbnail']=cached[1]['image'];m['derivatives']=cached
@@ -27,10 +29,11 @@ def optimize(item):
             except Exception:image=image.convert('RGB')
         else:image=image.convert('RGB')
         variants=[]
-        for kind,limit,quality in [('display',2400,88),('thumb',420,78)]:
+        display_limit=min(3840,max(2400,math.ceil(image.width*1080/image.height)))
+        for kind,limit,quality in [('display',display_limit,88),('thumb',420,78)]:
             rel=m['image'].rsplit('.',1)[0]+'-'+kind+'.webp';target=ROOT/unquote(rel)
             output=image.copy();output.thumbnail((limit,limit),Image.Resampling.LANCZOS)
-            if not target.exists():output.save(target,'WEBP',quality=quality,method=4)
+            output.save(target,'WEBP',quality=quality,method=4)
             data=target.read_bytes()
             variants.append({'kind':kind,'image':rel,'width':output.width,'height':output.height,'bytes':len(data),'sha256':hashlib.sha256(data).hexdigest(),'license':m['license']})
     m['preview']=m['print']=variants[0]['image'];m['thumbnail']=variants[1]['image'];m['derivatives']=variants

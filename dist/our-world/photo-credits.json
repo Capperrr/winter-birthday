@@ -96,10 +96,10 @@
           {
             "kind": "display",
             "image": "photos/lofoten/3-display.webp",
-            "width": 2400,
-            "height": 905,
-            "bytes": 519964,
-            "sha256": "38264ca38c73e2e3415823a8c66e4677a18f200fe738ace78aacc1591698ed48",
+            "width": 2865,
+            "height": 1080,
+            "bytes": 704334,
+            "sha256": "11b177a771083a6e2020fd318a58e5a86beca34edcbf89e10ab8047907e04255",
             "license": "CC BY-SA 2.0"
           },
           {
@@ -602,10 +602,10 @@
           {
             "kind": "display",
             "image": "photos/milford/1-display.webp",
-            "width": 2400,
-            "height": 985,
-            "bytes": 430800,
-            "sha256": "21bb122781cdb0390cdee79115ee76e4b411a7bc321d6d405ea9f2c1915d1a49",
+            "width": 2631,
+            "height": 1080,
+            "bytes": 517708,
+            "sha256": "18817cfbd1ea92316034c8e8226d0de0e97be83ad0f60adf49db896c70ab97ff",
             "license": "CC BY-SA 4.0"
           },
           {
@@ -639,10 +639,10 @@
           {
             "kind": "display",
             "image": "photos/milford/2-display.webp",
-            "width": 2400,
-            "height": 869,
-            "bytes": 285036,
-            "sha256": "06e410a128354ce1d17cda0afd0333d057bfe46007d5eeda98ed6806be97f776",
+            "width": 2984,
+            "height": 1080,
+            "bytes": 413428,
+            "sha256": "c3af90eb6cc078c835c9e504a0b8aaa2b6db94387bed5468788eb0c90f02cad7",
             "license": "CC BY-SA 3.0"
           },
           {
@@ -908,10 +908,10 @@
           {
             "kind": "display",
             "image": "photos/bled/3-display.webp",
-            "width": 2400,
-            "height": 947,
-            "bytes": 292408,
-            "sha256": "c39b4536b806aa47e5ca03521be50b8dfdabb095e35bae089d5bb420a4f1f5f0",
+            "width": 2737,
+            "height": 1080,
+            "bytes": 379192,
+            "sha256": "b8a634483ab0d1aadd09bbe605e55146f55f2bbe524e1e4e0d2869e89e609610",
             "license": "CC BY-SA 3.0"
           },
           {
@@ -1184,10 +1184,10 @@
           {
             "kind": "display",
             "image": "photos/dolomites/1-display.webp",
-            "width": 2400,
-            "height": 946,
-            "bytes": 501714,
-            "sha256": "fe3d4562716f057fe74feb2dd6e278e26f236c44c79f78befcb23b839557ee14",
+            "width": 2740,
+            "height": 1080,
+            "bytes": 641108,
+            "sha256": "c292f1ba0edadc70a382d778dfdfa06d0eebbec8a413481775169f120cc700b9",
             "license": "CC BY-SA 4.0"
           },
           {
@@ -1722,10 +1722,10 @@
           {
             "kind": "display",
             "image": "photos/len%C3%A7ois/3-display.webp",
-            "width": 2400,
-            "height": 1061,
-            "bytes": 69182,
-            "sha256": "75a277e8b2272682139c82e34d75552f5664b5b70b6869d2442631e1e3e80479",
+            "width": 2444,
+            "height": 1080,
+            "bytes": 72750,
+            "sha256": "10ee85101c082027622f231480df32c7b6d61b7a06699e7ea83d3677817ea27b",
             "license": "CC BY-SA 4.0"
           },
           {
@@ -5060,10 +5060,10 @@
           {
             "kind": "display",
             "image": "photos/kanas/2-display.webp",
-            "width": 2400,
-            "height": 738,
-            "bytes": 367474,
-            "sha256": "d30c7452a503726bb1beba2ee8185984d2f77e2a335060636fea8bce05c836d3",
+            "width": 3513,
+            "height": 1080,
+            "bytes": 599186,
+            "sha256": "78e23e4708376838f15ec94163fc467ede14e4b787e46d1203e304eb3e807db9",
             "license": "CC BY-SA 4.0"
           },
           {
@@ -6107,10 +6107,10 @@
           {
             "kind": "display",
             "image": "photos/kanchenjunga/2-display.webp",
-            "width": 2400,
-            "height": 758,
-            "bytes": 80136,
-            "sha256": "fc67d1dc68052f85b1f500c6426c921d6decde6662552bbe1744171c79263e05",
+            "width": 3418,
+            "height": 1080,
+            "bytes": 138314,
+            "sha256": "3a5ad79a7493daaec212ba5f7c3dfcd72cd213a34a3ea7ed117b8511a0a0d58e",
             "license": "CC BY-SA 4.0"
           },
           {
@@ -6492,10 +6492,10 @@
           {
             "kind": "display",
             "image": "photos/kerala/3-display.webp",
-            "width": 2400,
-            "height": 990,
-            "bytes": 566912,
-            "sha256": "56e9496a6e2c157b946023f27d65bac4624c99a1ee652c6cd7a2503636fe6c66",
+            "width": 2619,
+            "height": 1080,
+            "bytes": 657748,
+            "sha256": "ef480c2111aa8ad6ca765ef6283f12dfca18e5bbe1d4a5231ca37ec1b277a6ea",
             "license": "CC BY 2.0"
           },
           {
@@ -6840,10 +6840,10 @@
           {
             "kind": "display",
             "image": "photos/wanaka/3-display.webp",
-            "width": 2400,
-            "height": 878,
-            "bytes": 344412,
-            "sha256": "a98c9b22062bdd465a5b09e03460ff2ff5d3f320b4699033f5a963f32e32cf5e",
+            "width": 2953,
+            "height": 1080,
+            "bytes": 506652,
+            "sha256": "08e60efe2c1d895465beb6682acba466871c9a6c52a2e68d9bbfaa7f0b77f8e1",
             "license": "CC BY-SA 4.0"
           },
           {
@@ -7346,10 +7346,10 @@
           {
             "kind": "display",
             "image": "photos/whitehaven/1-display.webp",
-            "width": 2400,
-            "height": 769,
-            "bytes": 205104,
-            "sha256": "f99f12ea79b116df0d35bb4385a67ad2ef55d47e25edc27ff68d44444e8e41f9",
+            "width": 3371,
+            "height": 1080,
+            "bytes": 360164,
+            "sha256": "99186ec7627afd8318dc9093a6ac746dae708a1fe8b2ea29a3354f3c8e359c65",
             "license": "CC BY-SA 4.0"
           },
           {
@@ -7383,10 +7383,10 @@
           {
             "kind": "display",
             "image": "photos/whitehaven/2-display.webp",
-            "width": 2400,
-            "height": 1070,
-            "bytes": 323328,
-            "sha256": "8823b14878f23cd07e3df2a8757a90b2e1eacae10f7de3757ee459b3f0ee96ea",
+            "width": 2423,
+            "height": 1080,
+            "bytes": 331706,
+            "sha256": "8543c82de47fb3b1945c8d86732cd55fc354a46a32dccb9be2a2da884dda7dd1",
             "license": "CC BY 3.0"
           },
           {
@@ -8392,10 +8392,10 @@
           {
             "kind": "display",
             "image": "photos/grand-canyon/1-display.webp",
-            "width": 2400,
-            "height": 766,
-            "bytes": 363706,
-            "sha256": "8d0c0ef926e474fd93a4599eb946c5c14df031bb9f520bf6ea927da64e8602db",
+            "width": 3384,
+            "height": 1080,
+            "bytes": 641914,
+            "sha256": "d8417171311fc37a2d74e164bd023c125dcd0858d2c81bb0f111d8aeecc847ae",
             "license": "CC0"
           },
           {
@@ -8930,10 +8930,10 @@
           {
             "kind": "display",
             "image": "photos/peyto/3-display.webp",
-            "width": 2400,
-            "height": 1013,
-            "bytes": 563038,
-            "sha256": "32b06b9a1fedf60ff58a1e97947773e9784aaf5f732faf72d2c5c6905130e3ac",
+            "width": 2560,
+            "height": 1080,
+            "bytes": 614098,
+            "sha256": "a16a0427d5916b148acca1d87293c9f2d07d5c8ac7ccf7ac23d0c7adeef633a0",
             "license": "CC BY 2.0"
           },
           {
@@ -8972,10 +8972,10 @@
           {
             "kind": "display",
             "image": "photos/canada-gros-morne/1-display.webp",
-            "width": 2400,
-            "height": 954,
-            "bytes": 485198,
-            "sha256": "a9d82449e9da9f9da19d21a8ace50e4d838bb8586357d3fde087d4f6e236ea40",
+            "width": 2719,
+            "height": 1080,
+            "bytes": 573302,
+            "sha256": "930933a5c462c629608cdd55f69063cf0ff5a0a1b9da09115f8ef361b15704c5",
             "license": "CC BY-SA 3.0"
           },
           {
@@ -9473,10 +9473,10 @@
           {
             "kind": "display",
             "image": "photos/norway-geiranger/2-display.webp",
-            "width": 2400,
-            "height": 985,
-            "bytes": 797562,
-            "sha256": "ff7081a7849799f42a29e36dd96cd4aede3f4c3fae4ba3e36d282572c9c654b0",
+            "width": 2631,
+            "height": 1080,
+            "bytes": 940090,
+            "sha256": "894bfd780b7f60f8dab0a159d67f6fe287fba19fd42c74904de8c9bdb95c003c",
             "license": "CC BY-SA 4.0"
           },
           {

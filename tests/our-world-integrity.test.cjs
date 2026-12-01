@@ -91,8 +91,15 @@ test("31 supplements and all 600 optimized images have verified hashes; no upsca
         assert.equal(bytes.length, d.bytes);
         assert.ok(Math.max(d.width, d.height) <= Math.max(m.width, m.height));
         assert.ok(
-          Math.max(d.width, d.height) <= (d.kind === "thumb" ? 420 : 2400),
+          Math.max(d.width, d.height) <= (d.kind === "thumb" ? 420 : 3840),
         );
+        if (d.kind === "display") {
+          assert.ok(
+            d.height >= Math.min(1080, m.height),
+            "Print photograph must not upscale its short edge: " + d.image,
+          );
+          assert.ok(d.width >= Math.min(2288, m.width));
+        }
         assert.equal(d.license, m.license);
         derivatives++;
       }

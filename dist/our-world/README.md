@@ -10,7 +10,7 @@ The original deployed archive was downloaded from `https://winter-earth-atlas-ph
 
 Every original is stored under `photos/`, with its original JPEG data intact. URL-escaped paths are decoded on disk. `photo-credits.json` contains full per-file provenance and SHA-256 values. Licenses vary by photograph; see the individual `license`, `licenseUrl` and `source` fields. Public-domain files retain their source page where the older manifest supplies no license URL. No blanket license is asserted over the photography.
 
-`*-display.webp` (at most 2400 pixels on the long edge) and `*-thumb.webp` (420 pixels) are color-managed derivatives; they inherit the original file's license. No derivative is upscaled. The original remains accessible from **查看原始照片**. Photographer credit and source/license links appear in the destination, postcard controls and generated print.
+`*-display.webp` (normally 2400 pixels on the long edge; wide panoramas up to 3840 pixels so the postcard photo aperture retains at least 1080 pixels of actual image height) and `*-thumb.webp` (420 pixels) are color-managed derivatives; they inherit the original file's license. No derivative is upscaled. The original remains accessible from **查看原始照片**. Photographer credit and source/license links appear in the destination, postcard controls and generated print.
 
 `assets/earth-map.webp` is the identical 2048 × 1024 globe texture extracted from the existing owner-provided atlas; it is not a newly generated map or a third-party model.
 
