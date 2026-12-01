@@ -275,7 +275,9 @@
       if (!birthdayDialog.open) tabs[target].focus();
     });
   });
-  window.addEventListener('popstate', () => showPage(location.hash.slice(1)));
+  // Our World's host owns its history entry without re-running the birthday scene.
+  const atlasOwnsHistory = () => /^#our-world(?:\/|$)/.test(location.hash) || window.WINTER_OUR_WORLD?.handlesHistory?.();
+  window.addEventListener('popstate', () => { if (!atlasOwnsHistory()) showPage(location.hash.slice(1)); });
   document.getElementById('letter-next').addEventListener('click', () => {
     if (currentRoute !== 'letter') return;
     showPage('afterword', true);
@@ -286,7 +288,7 @@
   document.getElementById('finale-back')?.addEventListener('click',()=>showPage('afterword',true));
   document.getElementById('finale-home')?.addEventListener('click',()=>showPage('home',true));
   document.getElementById('afterword-home')?.addEventListener('click',()=>showPage('home',true));
-  window.addEventListener('hashchange', () => showPage(location.hash.slice(1)));
+  window.addEventListener('hashchange', () => { if (!atlasOwnsHistory()) showPage(location.hash.slice(1)); });
 
   const storageKey = 'winter-about-notes-v1';
   const noteButtons = Array.from(document.querySelectorAll('[data-note-id]'));

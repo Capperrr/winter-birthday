@@ -313,6 +313,8 @@ window.addEventListener("pageshow", () => {
 window.WINTER_OUR_WORLD = {
   open: () => openWorld(),
   close: () => closeWorld(),
+  handlesHistory: () =>
+    phase !== "closed" || Boolean(skipHash && skipHash === url()),
   diagnostics: () => ({
     phase,
     sourceRoute: shell.dataset.route,
