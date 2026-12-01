@@ -266,6 +266,7 @@ dialog.addEventListener("cancel", (event) => {
   event.preventDefault();
   if (!world?.dismissTop()) closeWorld();
 });
+dialog.addEventListener("keydown", (event) => event.stopPropagation());
 window.addEventListener(
   "hashchange",
   (event) => {

@@ -310,6 +310,8 @@ button:disabled {
     transform 1.25s var(--ease),
     opacity 0.7s;
   will-change: transform;
+  user-select: none;
+  -webkit-user-select: none;
 }
 .instrument canvas {
   position: absolute;
@@ -318,6 +320,7 @@ button:disabled {
   inset: 0;
   touch-action: none;
   cursor: grab;
+  -webkit-touch-callout: none;
   z-index: 2;
 }
 .instrument canvas:active {
@@ -838,7 +841,7 @@ button:disabled {
   background: #f7f2e5;
   width: 100%;
   height: auto;
-  touch-action: none;
+  touch-action: pan-y;
   box-shadow: 0 5px 40px #3332;
 }
 .paint-tools {
@@ -1707,7 +1710,7 @@ button:disabled {
 .post-fields input,
 .post-fields textarea {
   font: inherit;
-  font-size: 15px;
+  font-size: 16px;
   background: #fff;
   color: #222;
   border: 1px solid #d8d8df;

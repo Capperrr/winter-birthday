@@ -1,0 +1,10 @@
+{
+  "checks": [
+    "Synthetic test camera initialized actual MediaPipe; 2/5 retained while Our World blocked hand events; 5/5 completes after returning; cake/slab geometry unchanged",
+    "Original blow-out and letter continuation",
+    "Nested Cosmos access restores original modal and stage",
+    "Unchanged flower WebGL stops under atlas and resumes on return"
+  ],
+  "syntheticCamera": true,
+  "physicalHands": false
+}

@@ -1,0 +1,13 @@
+{
+  "checks": [
+    "Failed manifest load shows retry; retry creates one renderer and preserves About",
+    "Actual WebGL context loss/restoration rebuilds the renderer without duplicating the atlas",
+    "Missing display image preserves original-file access; another real photo restores postcard generation",
+    "A second explicit share tap carries a real PNG File with fresh user activation (share API mocked; OS destination unverified)",
+    "Escape dismisses export, postcard and destination before restoring the underlying page",
+    "Six repeated openings retain one atlas/renderer; JS heap delta after forced GC 58620 bytes (GPU/process memory not measured)",
+    "WebGL unavailable: existing spherical CPU fallback remains interactive; all 300 photographs stay available"
+  ],
+  "shareApiMocked": true,
+  "systemPhotosVerified": false
+}
