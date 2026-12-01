@@ -50,10 +50,16 @@
     innerLetter?.removeAttribute('data-transferred');
   }
 
-  function showPage(requestedRoute, updateHistory = false) {
+  function showPage(requestedRoute, updateHistory = false, commitTransition = false) {
     let route = ['home', 'about', 'destination', 'unlock', 'cake', 'letter', 'journey', 'afterword', 'finale'].includes(requestedRoute) ? requestedRoute : 'home';
     if (['cake', 'letter', 'afterword', 'finale'].includes(route) && !memoryUnlocked) route = 'unlock';
     else if (['letter', 'afterword', 'finale'].includes(route) && !celebrationCompleted) route = 'cake';
+    if (!commitTransition && window.WINTER_TRANSITIONS && currentRoute !== null) {
+      return window.WINTER_TRANSITIONS.navigate({
+        from:currentRoute, to:route,
+        commit:() => showPage(route, updateHistory, true)
+      });
+    }
     const previousRoute = currentRoute;
     const wasAbout = previousRoute === 'about' || previousRoute === 'journey';
     const page = route === 'journey' ? 'about' : destinationRoutes.includes(route) ? 'destination' : route;
@@ -63,6 +69,7 @@
     if (route !== 'unlock' && cakeDialog.open) cakeDialog.close();
     shell.dataset.page = page;
     currentRoute = route;
+    shell.dataset.route = route;
     tabs.forEach((tab, index) => {
       const selected = tab.dataset.page === page;
       tab.setAttribute('aria-selected', String(selected));

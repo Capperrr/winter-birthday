@@ -25,22 +25,23 @@ fs.mkdirSync(out,{recursive:true});
  p.on('response',r=>{if(r.status()>=400&&r.url().startsWith(base)){assetErrors.push(r.url());console.log('HTTP',r.status(),r.url());}});
  let shots = 0;
  async function shot(key,extra='') {
-  const projection=['unlock','universe'].includes(key);
-  await p.locator('#main[data-film-ready="'+key+'"][data-film-mode="'+(projection||key==='cake'?'projection':'plaster')+'"]').waitFor({state:'attached'});
-  if (projection) {
-    const frame=p.locator('.film-shot[data-shot="'+key+'"][data-exposure="in"]');
-    await frame.waitFor({state:'attached'});
-    const layers=await frame.locator('.film-plane').evaluateAll(elements=>elements.map(el=>[
-      el.dataset.role,el.querySelector('img').naturalWidth
-    ]));
-    for(const role of ['background','midground','foreground','atmosphere']) {
-      assert.ok(layers.some(([layer,width])=>layer===role&&width>0),key+': '+role);
+  const cosmic=['universe','gallery','creator','closing'].includes(key);
+  const parent=cosmic?'#cosmos-root':'#main';
+  if(key!=='home') {
+    await p.locator(parent+'[data-film-ready="'+key+'"][data-film-mode="living"]').waitFor({state:'attached'});
+    if(key!=='cake') {
+      const frame=p.locator(parent+' .film-shot[data-shot="'+key+'"][data-exposure="in"]');
+      await frame.waitFor({state:'attached'});
+      const layers=await frame.locator('.film-plane').evaluateAll(elements=>elements.map(el=>[
+        el.dataset.role,el.querySelector('img').naturalWidth
+      ]));
+      assert.ok(layers.some(([role,width])=>role==='distance'&&width>0),key+' decoded background');
     }
   }
   assert.ok(await p.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1),key+' no horizontal overflow');
   await p.waitForTimeout(1050);
   await p.screenshot({path:out+'/'+key+extra+'-'+run+(wpe?'-webkit':'')+'.jpg',quality:89});
-  console.log('SCENE',key,projection?'projection':'plaster');shots++;
+  console.log('SCENE',key,'living scene');shots++;
  }
  async function go(route) {
   await p.goto(base+'#'+route,{waitUntil:'domcontentloaded'});

@@ -1,6 +1,6 @@
 /* The C constellation uses the original photos and lightbox. Only the card planes move. */
 #cosmos-gallery.cosmos-constellation-album {
-  background: #162741;
+  background: transparent;
   padding: clamp(64px,9svh,100px) clamp(21px,5vw,84px) 38px;
 }
 #cosmos-gallery .cosmos-gallery-head {

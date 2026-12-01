@@ -36,7 +36,6 @@ html:has(#main[data-page="home"]) { background: #000; }
 #main[data-page="home"] .glass-nav { grid-area: auto; }
 #main[data-page="home"] .home-panel { display: block; animation: none; }
 #night-bloom-frame { display: block; width: 100%; height: 100%; border: 0; background: #000; }
-.home-chapter-transition { position: fixed; z-index: 6; inset: 0; background: #000; opacity: 0; pointer-events: none; }
 .home-photos-toggle { display: none; }
 #main[data-page="home"] .home-photos-toggle {
   display: grid;

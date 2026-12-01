@@ -286,12 +286,19 @@
     heading?.setAttribute('tabindex','-1');
     requestAnimationFrame(()=>heading?.focus({preventScroll:true}));
   }
-  toNotes.addEventListener('click',()=>showNotes());
+  toNotes.addEventListener('click',()=>{
+    if (!window.WINTER_TRANSITIONS) {showNotes();return;}
+    window.WINTER_TRANSITIONS.navigate({from:'about',to:'notes',element:intro,commit:()=>showNotes()});
+  });
   about.addEventListener('winter:about-journey-enter',()=>{
     if (about.dataset.aboutMode !== 'notes') showNotes(false);
   });
   about.addEventListener('winter:about-start',()=>showIntro(false));
-  back.addEventListener('click',()=>{showIntro(false);requestAnimationFrame(()=>intro.querySelector('h2')?.focus({preventScroll:true}))});
+  back.addEventListener('click',()=>{
+    const commit=()=>{showIntro(false);requestAnimationFrame(()=>intro.querySelector('h2')?.focus({preventScroll:true}));};
+    if (window.WINTER_TRANSITIONS) window.WINTER_TRANSITIONS.navigate({from:'notes',to:'about',element:notesHeading,commit});
+    else commit();
+  });
   let wasAbout=false;
   function syncRoute(){
     const now=shell.dataset.page==='about'&&!about.hidden;
