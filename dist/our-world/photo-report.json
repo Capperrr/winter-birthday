@@ -1,0 +1,518 @@
+{
+  "places": 100,
+  "photos": 300,
+  "hd": 300,
+  "complete": 100,
+  "originalBytes": 1056041492,
+  "derivativeBytes": 189199180,
+  "missing": [],
+  "migration": {
+    "archivedOriginals": 269,
+    "checksumVerifiedOriginals": 269,
+    "supplements": 31,
+    "noAIImages": true
+  },
+  "visualReview": "31 new photographs reviewed against the actual landmark and photographic composition. The original 269-file archive is preserved byte-for-byte; original historical and lower-resolution works are retained with their source metadata.",
+  "details": [
+    {
+      "id": "lofoten",
+      "photos": 3,
+      "hd": 3
+    },
+    {
+      "id": "godafoss",
+      "photos": 3,
+      "hd": 3
+    },
+    {
+      "id": "torres",
+      "photos": 3,
+      "hd": 3
+    },
+    {
+      "id": "sossusvlei",
+      "photos": 3,
+      "hd": 3
+    },
+    {
+      "id": "moraine",
+      "photos": 3,
+      "hd": 3
+    },
+    {
+      "id": "milford",
+      "photos": 3,
+      "hd": 3
+    },
+    {
+      "id": "uyuni",
+      "photos": 3,
+      "hd": 3
+    },
+    {
+      "id": "bled",
+      "photos": 3,
+      "hd": 3
+    },
+    {
+      "id": "zhangjiajie",
+      "photos": 3,
+      "hd": 3
+    },
+    {
+      "id": "fuji",
+      "photos": 3,
+      "hd": 3
+    },
+    {
+      "id": "dolomites",
+      "photos": 3,
+      "hd": 3
+    },
+    {
+      "id": "faroe",
+      "photos": 3,
+      "hd": 3
+    },
+    {
+      "id": "patagonia-fitz",
+      "photos": 3,
+      "hd": 3
+    },
+    {
+      "id": "iguazu",
+      "photos": 3,
+      "hd": 3
+    },
+    {
+      "id": "lençois",
+      "photos": 3,
+      "hd": 3
+    },
+    {
+      "id": "chapada",
+      "photos": 3,
+      "hd": 3
+    },
+    {
+      "id": "atacama",
+      "photos": 3,
+      "hd": 3
+    },
+    {
+      "id": "laguna-colorada",
+      "photos": 3,
+      "hd": 3
+    },
+    {
+      "id": "vinicunca",
+      "photos": 3,
+      "hd": 3
+    },
+    {
+      "id": "quilotoa",
+      "photos": 3,
+      "hd": 3
+    },
+    {
+      "id": "angel",
+      "photos": 3,
+      "hd": 3
+    },
+    {
+      "id": "galapagos",
+      "photos": 3,
+      "hd": 3
+    },
+    {
+      "id": "wadi-rum",
+      "photos": 3,
+      "hd": 3
+    },
+    {
+      "id": "petra-desert",
+      "photos": 3,
+      "hd": 3
+    },
+    {
+      "id": "wadi-bani",
+      "photos": 3,
+      "hd": 3
+    },
+    {
+      "id": "liwa",
+      "photos": 3,
+      "hd": 3
+    },
+    {
+      "id": "fish-river",
+      "photos": 3,
+      "hd": 3
+    },
+    {
+      "id": "etosha",
+      "photos": 3,
+      "hd": 3
+    },
+    {
+      "id": "victoria",
+      "photos": 3,
+      "hd": 3
+    },
+    {
+      "id": "kilimanjaro",
+      "photos": 3,
+      "hd": 3
+    },
+    {
+      "id": "ngorongoro",
+      "photos": 3,
+      "hd": 3
+    },
+    {
+      "id": "namib-skeleton",
+      "photos": 3,
+      "hd": 3
+    },
+    {
+      "id": "tsingy",
+      "photos": 3,
+      "hd": 3
+    },
+    {
+      "id": "seychelles",
+      "photos": 3,
+      "hd": 3
+    },
+    {
+      "id": "mauritius",
+      "photos": 3,
+      "hd": 3
+    },
+    {
+      "id": "seoraksan",
+      "photos": 3,
+      "hd": 3
+    },
+    {
+      "id": "jeju",
+      "photos": 3,
+      "hd": 3
+    },
+    {
+      "id": "taroko",
+      "photos": 3,
+      "hd": 3
+    },
+    {
+      "id": "yushan",
+      "photos": 3,
+      "hd": 3
+    },
+    {
+      "id": "huangshan",
+      "photos": 3,
+      "hd": 3
+    },
+    {
+      "id": "daoxiang",
+      "photos": 3,
+      "hd": 3
+    },
+    {
+      "id": "yulong",
+      "photos": 3,
+      "hd": 3
+    },
+    {
+      "id": "yili",
+      "photos": 3,
+      "hd": 3
+    },
+    {
+      "id": "kanas",
+      "photos": 3,
+      "hd": 3
+    },
+    {
+      "id": "pinghai",
+      "photos": 3,
+      "hd": 3
+    },
+    {
+      "id": "fansipan",
+      "photos": 3,
+      "hd": 3
+    },
+    {
+      "id": "angkor-jungle",
+      "photos": 3,
+      "hd": 3
+    },
+    {
+      "id": "komodo",
+      "photos": 3,
+      "hd": 3
+    },
+    {
+      "id": "bromo",
+      "photos": 3,
+      "hd": 3
+    },
+    {
+      "id": "iyjen",
+      "photos": 3,
+      "hd": 3
+    },
+    {
+      "id": "chocolate",
+      "photos": 3,
+      "hd": 3
+    },
+    {
+      "id": "palawan",
+      "photos": 3,
+      "hd": 3
+    },
+    {
+      "id": "kanchenjunga",
+      "photos": 3,
+      "hd": 3
+    },
+    {
+      "id": "annapurna",
+      "photos": 3,
+      "hd": 3
+    },
+    {
+      "id": "ladakh",
+      "photos": 3,
+      "hd": 3
+    },
+    {
+      "id": "kerala",
+      "photos": 3,
+      "hd": 3
+    },
+    {
+      "id": "maldives",
+      "photos": 3,
+      "hd": 3
+    },
+    {
+      "id": "tekapo",
+      "photos": 3,
+      "hd": 3
+    },
+    {
+      "id": "wanaka",
+      "photos": 3,
+      "hd": 3
+    },
+    {
+      "id": "wai-o-tapu",
+      "photos": 3,
+      "hd": 3
+    },
+    {
+      "id": "great-barrier",
+      "photos": 3,
+      "hd": 3
+    },
+    {
+      "id": "twelve-apostles",
+      "photos": 3,
+      "hd": 3
+    },
+    {
+      "id": "cradle",
+      "photos": 3,
+      "hd": 3
+    },
+    {
+      "id": "whitehaven",
+      "photos": 3,
+      "hd": 3
+    },
+    {
+      "id": "moorea",
+      "photos": 3,
+      "hd": 3
+    },
+    {
+      "id": "hawaii-napali",
+      "photos": 3,
+      "hd": 3
+    },
+    {
+      "id": "yosemite",
+      "photos": 3,
+      "hd": 3
+    },
+    {
+      "id": "yellowstone",
+      "photos": 3,
+      "hd": 3
+    },
+    {
+      "id": "antelope",
+      "photos": 3,
+      "hd": 3
+    },
+    {
+      "id": "monument",
+      "photos": 3,
+      "hd": 3
+    },
+    {
+      "id": "redwood",
+      "photos": 3,
+      "hd": 3
+    },
+    {
+      "id": "glacier-us",
+      "photos": 3,
+      "hd": 3
+    },
+    {
+      "id": "grand-canyon",
+      "photos": 3,
+      "hd": 3
+    },
+    {
+      "id": "kenai",
+      "photos": 3,
+      "hd": 3
+    },
+    {
+      "id": "banff",
+      "photos": 3,
+      "hd": 3
+    },
+    {
+      "id": "niagara",
+      "photos": 3,
+      "hd": 3
+    },
+    {
+      "id": "peyto",
+      "photos": 3,
+      "hd": 3
+    },
+    {
+      "id": "canada-gros-morne",
+      "photos": 3,
+      "hd": 3
+    },
+    {
+      "id": "quebec-fjord",
+      "photos": 3,
+      "hd": 3
+    },
+    {
+      "id": "swiss-zermatt",
+      "photos": 3,
+      "hd": 3
+    },
+    {
+      "id": "swiss-olar",
+      "photos": 3,
+      "hd": 3
+    },
+    {
+      "id": "norway-geiranger",
+      "photos": 3,
+      "hd": 3
+    },
+    {
+      "id": "norway-lyse",
+      "photos": 3,
+      "hd": 3
+    },
+    {
+      "id": "norway-senja",
+      "photos": 3,
+      "hd": 3
+    },
+    {
+      "id": "ice-jokul",
+      "photos": 3,
+      "hd": 3
+    },
+    {
+      "id": "ice-skog",
+      "photos": 3,
+      "hd": 3
+    },
+    {
+      "id": "ice-land",
+      "photos": 3,
+      "hd": 3
+    },
+    {
+      "id": "ice-aurora",
+      "photos": 3,
+      "hd": 3
+    },
+    {
+      "id": "scotland-glencoe",
+      "photos": 3,
+      "hd": 3
+    },
+    {
+      "id": "ireland-moher",
+      "photos": 3,
+      "hd": 3
+    },
+    {
+      "id": "portugal-azores",
+      "photos": 3,
+      "hd": 3
+    },
+    {
+      "id": "spain-tenerife",
+      "photos": 3,
+      "hd": 3
+    },
+    {
+      "id": "spain-picos",
+      "photos": 3,
+      "hd": 3
+    },
+    {
+      "id": "france-verd",
+      "photos": 3,
+      "hd": 3
+    },
+    {
+      "id": "germany-saxon",
+      "photos": 3,
+      "hd": 3
+    },
+    {
+      "id": "austria-dach",
+      "photos": 3,
+      "hd": 3
+    },
+    {
+      "id": "slovenia-soca",
+      "photos": 3,
+      "hd": 3
+    },
+    {
+      "id": "montenegro-kotor",
+      "photos": 3,
+      "hd": 3
+    },
+    {
+      "id": "greece-zante",
+      "photos": 3,
+      "hd": 3
+    },
+    {
+      "id": "turkey-cappa",
+      "photos": 3,
+      "hd": 3
+    }
+  ]
+}
