@@ -117,8 +117,9 @@
 .gesture-panel-head{letter-spacing:.06em}
 #main[data-destination='cake'] .winter-gesture-status{font-size:10px}
 /* The studio: desktop side tools; a collapsible bottom drawer on touch screens. */
-.cosmos-stage-creator{position:relative;justify-content:flex-start;gap:0;padding:clamp(66px,9vh,90px) 16px 20px;background:#121c25;overflow:hidden}
-.creator-stage-background{position:absolute;inset:0;z-index:0;background:radial-gradient(ellipse at 50% 30%,#506370,#1a2732 65%,#101820)}
+.cosmos-stage-creator{position:relative;justify-content:flex-start;gap:0;padding:clamp(66px,9vh,90px) 16px 20px;background:transparent;overflow:hidden}
+.creator-stage-background{position:absolute;inset:0;z-index:0;background:transparent}
+.cosmos-root:not([data-film-ready='creator']) .creator-stage-background{background:radial-gradient(ellipse at 50% 30%,#506370,#1a2732 65%,#101820)}
 .creator-stage-background video{width:100%;height:100%;object-fit:cover;transform:scaleX(-1);opacity:0;filter:saturate(.86) contrast(1.02) brightness(.72);transition:opacity 600ms}
 .cosmos-stage-creator[data-camera='on'] .creator-stage-background video{opacity:1}
 .creator-stage-background::after{content:'';position:absolute;inset:0;background:linear-gradient(180deg,#0d1b29bb,transparent 40%,#0b172488)}
