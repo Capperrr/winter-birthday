@@ -9,60 +9,18 @@ const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)');
 const motionOff = () => reducedMotion.matches || shell.dataset.motion === 'off';
 const printedPhotos = setupHomePrints(album, motionOff);
 const voice = new Audio();
-voice.preload = 'none';
+voice.preload = 'metadata';
 voice.setAttribute('playsinline', '');
-const endpoint = './api/gwen-voice';
-const lockedMessage = '这段录音需要 Gwen 分享的私人预览链接。';
-let voiceFailure = '';
-let unlockVoice;
-let loadingVoice;
-let voiceURL;
-
-function prepareVoice() {
-  if (voiceURL) return Promise.resolve(true);
-  if (!loadingVoice) {
-    loadingVoice = fetch(endpoint, { cache: 'no-store' }).then(async response => {
-      if (response.status === 403) { voiceFailure = lockedMessage; return false; }
-      if (!response.ok) throw new Error(`Voice HTTP ${response.status}`);
-      const recording = await response.blob();
-      if (!recording.size || recording.type !== 'audio/mp4') throw new Error('Unexpected voice format');
-      // The original M4A keeps its movie metadata at the end. Give WebKit the
-      // complete file so it can seek to that metadata before it starts playing.
-      voiceURL = URL.createObjectURL(recording);
-      voice.src = voiceURL;
-      return true;
-    }).catch(() => {
-      voiceFailure = '录音暂时无法加载，请再试一次。';
-      return false;
-    }).finally(() => { loadingVoice = null; });
-  }
-  return loadingVoice;
-}
-
-// The share capability stays out of HTTP URLs and browser referrers.
-function authorizeSharedVoice() {
+// Range-aware audio delivery lets Safari seek the original M4A metadata directly.
+// play() runs in the tap itself, without waiting for an authentication fetch.
+voice.src = './api/gwen-voice';
+function discardLegacyVoiceLink() {
   if (!location.hash.startsWith('#home?')) return;
-  const capability = new URLSearchParams(location.hash.slice(6)).get('voice');
-  if (!capability) return;
-  history.replaceState(history.state, '', '#home');
-  if (!/^[A-Za-z0-9_-]{43}$/.test(capability)) {
-    voiceFailure = lockedMessage;
-    return;
-  }
-  voiceFailure = '';
-  unlockVoice = fetch(endpoint, {
-    method: 'POST', headers: { Authorization: `Bearer ${capability}` }, cache: 'no-store'
-  }).then(response => {
-    if (response.status === 204) return prepareVoice();
-    voiceFailure = lockedMessage;
-    return false;
-  }).catch(() => {
-    voiceFailure = '暂时连不上录音，请重新打开私人链接。';
-    return false;
-  }).finally(() => { unlockVoice = null; });
+  if (new URLSearchParams(location.hash.slice(6)).has('voice'))
+    history.replaceState(history.state, '', '#home');
 }
-authorizeSharedVoice();
-window.addEventListener('hashchange', authorizeSharedVoice);
+discardLegacyVoiceLink();
+window.addEventListener('hashchange', discardLegacyVoiceLink);
 
 const scene = () => frame.contentWindow?.winterBloom;
 function syncVoice() {
@@ -70,21 +28,21 @@ function syncVoice() {
   scene()?.setVoicePlaying(playing);
   document.dispatchEvent(new CustomEvent('winter:voice-playing', { detail: playing }));
 }
-for (const event of ['play', 'pause', 'ended', 'error']) {
+for (const event of ['play', 'pause', 'ended']) {
   voice.addEventListener(event, syncVoice);
 }
+voice.addEventListener('error', () => {
+  voice.pause();
+  syncVoice();
+  scene()?.voiceNotice('录音暂时无法加载，请再点一次重试。');
+});
 let startingVoice = false;
 document.addEventListener('winter:voice-toggle', async () => {
   if (!voice.paused && !voice.ended) { voice.pause(); return; }
   if (startingVoice) return;
   startingVoice = true;
   try {
-    // With a share link the file is usually ready before the first tap, so
-    // play() can run directly in the browser's user activation.
-    if (!voiceURL && !await (unlockVoice || prepareVoice())) {
-      scene()?.voiceNotice(voiceFailure);
-      return;
-    }
+    if (voice.error) voice.load();
     if (voice.ended) voice.currentTime = 0;
     await voice.play();
   } catch (error) {
@@ -96,9 +54,8 @@ document.addEventListener('winter:voice-toggle', async () => {
   }
 });
 window.addEventListener('pagehide', event => {
-  if (event.persisted || !voiceURL) return;
+  if (event.persisted) return;
   voice.pause();
-  URL.revokeObjectURL(voiceURL);
 });
 
 function syncScene() {
