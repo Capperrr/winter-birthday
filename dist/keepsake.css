@@ -23,11 +23,11 @@
 .note-index { position:absolute; bottom:7%; left:9%; font:400 clamp(5px,.65vw,8px)/1 var(--sans); color:#5c62494d; letter-spacing:.4px; }
 .notes-footnote { position:relative; z-index:1; max-width:100%; flex-shrink:0; margin-top:20px; text-align:center; }
 .notes-footnote p { margin:0; }
-.notes-footnote > p:first-child { color:#7a7f6b; font-size:9px; letter-spacing:1px; }
+.notes-footnote > p:first-child { color:#53604d; font-size:12px; letter-spacing:.6px; }
 .notes-footnote strong { color:#5c6c50; font-weight:400; }
 .footnote-dot { margin-inline:9px; opacity:.55; }
-.notes-footnote .birthday-thanks { max-width:600px; margin:12px auto 2px; color:#4e6249; font:400 12px/1.9 var(--cn-serif); letter-spacing:.7px; text-wrap:balance; }
-.notes-instruction { padding-top:8px; color:#7b816d; font-size:9px; letter-spacing:.4px; }
+.notes-footnote .birthday-thanks { max-width:600px; margin:12px auto 2px; color:#3b5137; font:400 13px/1.9 var(--cn-serif); letter-spacing:.7px; text-wrap:balance; }
+.notes-instruction { padding-top:8px; color:#59664f; font-size:12px; letter-spacing:.4px; }
 .note-status { min-height:14px; padding-top:6px; color:#537042; font-size:9px; }
 .album-corner-mark { position:absolute; top:35px; left:5.5%; display:flex; flex-direction:column; gap:7px; color:#90917c; font-size:5px; letter-spacing:1.6px; line-height:1.6; }
 .keepsake-photo { position:absolute; z-index:-1; margin:0; padding:7px 7px 11px; width:clamp(115px,12vw,170px); background:#f2eddf; box-shadow:2px 7px 15px -9px #5d584f66; pointer-events:none; opacity:.72; }
@@ -48,9 +48,9 @@
   .note-text { font-size:9px; line-height:1.2; -webkit-line-clamp:3; }
   .note-index { font-size:5px; }
   .notes-footnote { margin-top:20px; }
-  .notes-footnote > p:first-child { font-size:8px; }
-  .notes-footnote .birthday-thanks { max-width:310px; font-size:10px; letter-spacing:.3px; }
-  .notes-instruction { font-size:8px; }
+  .notes-footnote > p:first-child { font-size:11px; }
+  .notes-footnote .birthday-thanks { max-width:310px; font-size:12px; letter-spacing:.3px; }
+  .notes-instruction { font-size:11px; }
   .note-status { max-width:270px; font-size:8px; line-height:1.5; }
   .album-corner-mark { display:none; }
 }

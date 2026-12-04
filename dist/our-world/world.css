@@ -54,6 +54,7 @@ button:disabled {
   letter-spacing: 0.08em;
   text-transform: uppercase;
 }
+.field-head .field-gesture-hint { margin-top: 6px; color: #e0e7ec; font: 400 12px/1.5 -apple-system,BlinkMacSystemFont,"PingFang SC",sans-serif; letter-spacing: .02em; }
 .app {
   min-height: 100svh;
   display: flex;
@@ -61,6 +62,18 @@ button:disabled {
   max-width: 2000px;
   margin: auto;
   padding: 0 3.6vw;
+}
+/* The integrated chapter shares WINTER's primary navigation. Keep atlas controls local. */
+:host([data-embedded]) .app { min-height: calc(100dvh - 84px); }
+:host([data-embedded]) .app > .top { min-height: 52px; justify-content: flex-end; }
+:host([data-embedded]) .app > .top :is(.mark,.top-center,[data-exit-world]) { display: none; }
+:host([data-embedded]) .app > .top .top-actions button { min-height: 44px; }
+@media(min-width:1100px) {
+  :host([data-embedded]) .main { min-height: calc(100dvh - 84px - 126px); }
+  :host([data-embedded]) .field { max-height: calc(100dvh - 84px - 150px); }
+}
+@media(max-width:900px) {
+  :host([data-embedded]) .app { min-height: calc(100dvh - 118px - env(safe-area-inset-top)); }
 }
 .top {
   display: flex;

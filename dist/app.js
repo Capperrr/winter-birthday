@@ -2,7 +2,7 @@
   const shell = document.getElementById('main');
   const navigation = document.getElementById('page-tabs');
   const tabs = Array.from(navigation.querySelectorAll('[role="tab"]'));
-  const panels = Array.from(document.querySelectorAll('[role="tabpanel"]'));
+  const panels = Array.from(document.querySelectorAll('[role="tabpanel"]')).filter(panel => panel.id !== 'panel-our-world');
   const dreamPhoto = document.getElementById('dream-photo');
   const editor = document.getElementById('note-editor');
   const birthdayDialog = document.getElementById('birthday-dialog');
@@ -240,8 +240,25 @@
   document.getElementById('open-journey').addEventListener('click', event => {
     event.preventDefault();
     if (shell.dataset.page !== 'about') return;
+    if (currentRoute === 'journey') {
+      aboutPanel.dispatchEvent(new CustomEvent('winter:about-journey-enter'));
+      journeyPage.scrollIntoView({block:'start',behavior:reducedMotion.matches?'instant':'smooth'});
+      return;
+    }
     showPage('journey', true);
     journeyTitle.focus({ preventScroll: true });
+  });
+  document.addEventListener('winter:about-section-request', event => {
+    const section=event.detail;
+    if(shell.dataset.page!=='about'||!['photos','notes'].includes(section))return;
+    const commit=()=>{
+      if(currentRoute==='journey')showPage('about',true,true);
+      aboutPanel.dispatchEvent(new CustomEvent('winter:about-section-show',{detail:{section,transitioned:true}}));
+    };
+    if(currentRoute==='journey'){
+      if(window.WINTER_TRANSITIONS)window.WINTER_TRANSITIONS.navigate({from:'journey',to:'about',commit});
+      else commit();
+    }else aboutPanel.dispatchEvent(new CustomEvent('winter:about-section-show',{detail:{section,transitioned:false}}));
   });
   function returnToAbout() {
     if (shell.dataset.page !== 'about') return;
@@ -262,7 +279,10 @@
   selectCountry(null);
 
   tabs.forEach((tab, index) => {
-    tab.addEventListener('click', () => showPage(tab.dataset.page, true));
+    // Our World is a primary chapter; its host retains the birthday scene underneath.
+    tab.addEventListener('click', () => {
+      if (tab.dataset.page !== 'our-world') showPage(tab.dataset.page, true);
+    });
     tab.addEventListener('keydown', event => {
       let target;
       if (event.key === 'ArrowRight') target = (index + 1) % tabs.length;
@@ -271,9 +291,20 @@
       else if (event.key === 'End') target = tabs.length - 1;
       else return;
       event.preventDefault();
-      showPage(tabs[target].dataset.page, true);
+      if (tabs[target].dataset.page === 'our-world') window.WINTER_OUR_WORLD?.open();
+      else showPage(tabs[target].dataset.page, true);
       if (!birthdayDialog.open) tabs[target].focus();
     });
+  });
+  // The atlas has already performed the outgoing transition and released its native dialog.
+  // Commit synchronously before the host reveals the new content; never stack an unrelated
+  // birthday dialog or create a Home iframe while that top layer is still closing.
+  document.addEventListener('winter:chapter-navigate', event => {
+    if (!['home','about','destination'].includes(event.detail)) return;
+    showPage(event.detail,false,true);
+    // Replace the atlas session, rather than leaving its obsolete return URL in history.
+    history.replaceState(null,'','#'+event.detail);
+    window.WINTER_SCENES?.sync();
   });
   // Our World's host owns its history entry without re-running the birthday scene.
   const atlasOwnsHistory = () => /^#our-world(?:\/|$)/.test(location.hash) || window.WINTER_OUR_WORLD?.handlesHistory?.();

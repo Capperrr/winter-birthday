@@ -60,8 +60,11 @@ window.addEventListener('pagehide', event => {
 
 function syncScene() {
   const isHome = shell.dataset.page === 'home';
-  if (isHome && !frame.getAttribute('src')) frame.src = frame.dataset.src;
-  scene()?.setActive(isHome && !album.open);
+  const covered = document.body.dataset.ourWorldOpen === 'true';
+  // Do not create a new Home WebGL/iframe surface behind a closing atlas top layer.
+  // The body observer starts it after the chapter transition actually releases it.
+  if (isHome && !covered && !frame.getAttribute('src')) frame.src = frame.dataset.src;
+  scene()?.setActive(isHome && !album.open && !covered);
   if (!isHome) {
     if (viewer.open) viewer.close();
     if (album.open) album.close();
@@ -69,6 +72,7 @@ function syncScene() {
 
 }
 new MutationObserver(syncScene).observe(shell, { attributes: true, attributeFilter: ['data-page'] });
+new MutationObserver(syncScene).observe(document.body, { attributes: true, attributeFilter: ['data-our-world-open'] });
 frame.addEventListener('load', () => { syncScene(); syncVoice(); });
 
 let printLayout = 0;

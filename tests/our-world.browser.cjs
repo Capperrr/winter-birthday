@@ -80,7 +80,7 @@ async function exercise(browser, name) {
       scroll: document.getElementById("page-content").scrollTop,
       birthday: sessionStorage.getItem("winter-birthday-word-solved"),
     }));
-    await tap(page.locator(".header-actions [data-open-our-world]"));
+    await tap(page.locator("#tab-our-world"));
     await page.waitForFunction(() => window.WINTER_WORLD?.diagnostics().engine);
     assert.equal((await state()).photos, 300);
     assert.equal((await state()).sourceRoute, "about");
@@ -392,7 +392,7 @@ async function exercise(browser, name) {
     const stopped = (await state()).frames;
     await page.waitForTimeout(400);
     assert.equal((await state()).frames, stopped);
-    await tap(page.locator(".header-actions [data-open-our-world]"));
+    await tap(page.locator("#tab-our-world"));
     await page.waitForFunction(
       () => WINTER_OUR_WORLD.diagnostics().phase === "open",
     );

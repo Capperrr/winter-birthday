@@ -35,7 +35,7 @@ await tap(page.locator('#winter-music-close'));await tap(home.locator('#sound'))
 await page.waitForFunction(()=>{const a=audioProbe.find(a=>a.src.includes('/api/gwen-voice'));return !a.paused&&gainProbe.some(g=>g.gain.value<.02);});
 const muted=await page.evaluate(()=>gainProbe.map(g=>g.gain.value));
 const before=(await voiceState()).time;await tap(page.locator('#tab-about'));await page.locator('#main[data-route="about"]').waitFor({state:'attached'});await page.waitForTimeout(1000);assert.ok((await voiceState()).time>before+.5);
-await tap(page.locator('.header-actions [data-open-our-world]'));await page.waitForFunction(()=>WINTER_OUR_WORLD.diagnostics().phase==='open');assert.equal((await voiceState()).paused,false);
+await tap(page.locator('#tab-our-world'));await page.waitForFunction(()=>WINTER_OUR_WORLD.diagnostics().phase==='open');assert.equal((await voiceState()).paused,false);
 await page.evaluate(()=>WINTER_OUR_WORLD.close());await page.locator('#winter-our-world-dialog:not([open])').waitFor({state:'attached'});
 // Native seeking tests the M4A tail/range path, and the real ended event restores music.
 await page.evaluate(()=>{const a=audioProbe.find(a=>a.src.includes('/api/gwen-voice'));a.currentTime=a.duration-.75;});

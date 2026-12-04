@@ -28,6 +28,7 @@
   letter-spacing: -.045em;
 }
 .journey-prologue { margin: 12px 0 0; color: #4f5757; font: .92rem/1.65 var(--cn-serif); }
+.journey-reading-cue { margin: 10px 0 0; color: #496075; font: 400 12px/1.7 var(--sans); }
 .about-panel .journey-return { color: #3e5a71; border-color: #4d6b8247; font-size: .81rem; }
 .about-panel .journey-page[data-sticky-story="on"] .journey-layout {
   display: grid;
@@ -43,7 +44,7 @@
   grid-area: photo;
   align-self: start;
   position: sticky;
-  top: 12px;
+  top: 64px;
   isolation: isolate;
   z-index: 3;
   min-width: 0;

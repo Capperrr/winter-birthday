@@ -17,7 +17,7 @@
   <link rel="stylesheet" href="cake-scene.css?v=cake-scene-stable-2">
   <link rel="stylesheet" href="memory-notes.css?v=three-pages-1">
   <link rel="stylesheet" href="nature-atlas.css?v=cake-scene-stable">
-  <link rel="stylesheet" href="keepsake.css?v=art-touch-20261116">
+  <link rel="stylesheet" href="keepsake.css?v=reading-path-1">
   <link rel="stylesheet" href="journey.css?v=journey-text-nav">
   <link rel="stylesheet" href="music.css?v=gentle-eight-1">
   <link rel="stylesheet" href="personal-album.css?v=living-gallery-20261122">
@@ -30,12 +30,12 @@
   <link rel="stylesheet" href="living-water.css?v=depth-20261122">
   <link rel="stylesheet" href="cake-five-candles.css?v=cake-scene-stable">
   <link rel="stylesheet" href="journey-coverflow.css?v=about-journey">
-  <link rel="stylesheet" href="journey-sticky-story.css?v=living-scenes-1">
-  <link rel="stylesheet" href="about-entry.css?v=living-scenes-1">
+  <link rel="stylesheet" href="journey-sticky-story.css?v=reading-path-1">
+  <link rel="stylesheet" href="about-entry.css?v=reading-path-1">
   <link rel="stylesheet" href="cosmos-glass-album.css?v=living-scenes-1">
-  <link rel="stylesheet" href="gallery.css?v=living-gallery-20261122">
+  <link rel="stylesheet" href="gallery.css?v=chapter-navigation-1">
   <link rel="stylesheet" href="ambient.css?v=living-scenes-1">
-  <script src="app.js?v=our-world-routing-1" defer></script>
+  <script src="app.js?v=chapter-navigation-1" defer></script>
   <script src="cake-scene.js?v=cake-scene-stable-2" defer></script>
   <script src="memory-notes.js?v=three-pages-1" defer></script>
   <script src="journey.js?v=journey-text-nav" defer></script>
@@ -45,7 +45,7 @@
   <script src="music.js?v=night-bloom-1" defer></script>
   <script src="interactive-finale.js?v=living-scenes-1" defer></script>
   <script src="portrait-coverflow.js?v=ipad-touch-20261118" defer></script>
-  <script src="about-entry.js?v=living-scenes-1" defer></script>
+  <script src="about-entry.js?v=reading-path-1" defer></script>
   <script src="gwen-handwriting-phone.js?v=living-scenes-1" defer></script>
   <script src="cosmos-chapter.js?v=living-scenes-1" defer></script>
   <script src="cosmos-glass-album.js?v=living-gallery-20261122-2" defer></script>
@@ -56,12 +56,12 @@
   <link rel="stylesheet" href="cinematic-scenes.css?v=winter-world-1">
   <script src="cinematic-scenes.js?v=winter-world-1" defer></script>
   <link rel="stylesheet" href="winter-film.css?v=living-scenes-1">
-  <link rel="stylesheet" href="night-bloom.css?v=1">
+  <link rel="stylesheet" href="night-bloom.css?v=chapter-navigation-1">
   <script src="winter-film.js?v=living-scenes-1" defer></script>
   <script src="scene-transitions.js?v=1" defer></script>
-  <script type="module" src="night-bloom-host.js?v=direct-voice-1"></script>
-  <link rel="stylesheet" href="our-world-integration.css?v=1">
-  <script type="module" src="our-world-host.js?v=1"></script>
+  <script type="module" src="night-bloom-host.js?v=chapter-navigation-2"></script>
+  <link rel="stylesheet" href="our-world-integration.css?v=chapter-navigation-1">
+  <script type="module" src="our-world-host.js?v=chapter-navigation-1"></script>
 </head>
 <body>
   <a class="skip-link" href="#page-content">跳到主要内容</a>
@@ -80,25 +80,29 @@
         <span>WINTER.</span>
         <span class="night-bloom-brand">Winter Birthday<small> / 12.15</small></span>
       </a>
-      <nav class="glass-nav scene-copy" id="page-tabs" role="tablist" aria-label="页面导航" style="--active-index:1">
+      <nav class="glass-nav scene-copy" id="page-tabs" role="tablist" aria-label="网站四个主板块" style="--active-index:0">
         <span class="glass-lens" aria-hidden="true"></span>
-        <button type="button" role="tab" id="tab-about" aria-controls="panel-about" aria-selected="false" tabindex="-1" data-page="about">
-          <svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="6" r="2.8"/><path d="M4.5 16v-1.3c0-2.4 2.2-4 5.5-4s5.5 1.6 5.5 4V16"/></svg><span>About me</span>
-        </button>
         <button type="button" role="tab" id="tab-home" aria-controls="panel-home" aria-selected="true" tabindex="0" data-page="home">
-          <svg viewBox="0 0 20 20" aria-hidden="true"><path d="m3 9 7-6 7 6v7.5H12v-5H8v5H3V9Z"/></svg><span>Home</span>
+          <span class="chapter-nav-label">Home<small>夜间花海</small></span>
+        </button>
+        <button type="button" role="tab" id="tab-about" aria-controls="panel-about" aria-selected="false" tabindex="-1" data-page="about">
+          <span class="chapter-nav-label">About me<small>关于你的故事</small></span>
         </button>
         <button type="button" role="tab" id="tab-destination" aria-controls="panel-destination" aria-selected="false" tabindex="-1" data-page="destination">
-          <svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="7"/><path d="m13.2 6.8-1.8 4.6-4.6 1.8 1.8-4.6 4.6-1.8Z"/></svg><span>Destination</span>
+          <span class="chapter-nav-label">Destination<small>生日与来信</small></span>
+        </button>
+        <button type="button" role="tab" id="tab-our-world" aria-controls="panel-our-world" aria-selected="false" tabindex="-1" data-page="our-world" data-open-our-world>
+          <span class="chapter-nav-label">Our World<small>一起看世界</small></span>
         </button>
       </nav>
       <div class="header-actions">
-      <button type="button" class="our-world-entry" data-open-our-world aria-haspopup="dialog" aria-controls="winter-our-world-dialog" aria-expanded="false">Our World</button>
       <button type="button" id="home-photos-toggle" class="home-photos-toggle" aria-label="查看我们一起走过的风景和四张照片" aria-haspopup="dialog" aria-controls="home-photographs" title="摄影展品">
         <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="m4 17 5-5 4 4 2-2 5 4"/><circle cx="16" cy="9" r="1.5"/></svg>
+        <span class="action-label">照片</span>
       </button>
       <button type="button" id="winter-music-toggle" class="winter-music-toggle" aria-label="播放背景音乐" aria-pressed="false" aria-expanded="false" aria-controls="winter-music-panel" title="播放音乐" data-playing="false">
         <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 18V6l11-2v12"/><path d="M9 8 20 6"/><ellipse cx="6" cy="18" rx="3" ry="2"/><ellipse cx="17" cy="16" rx="3" ry="2"/></svg>
+        <span class="action-label">音乐</span>
       </button>
       <button class="motion-toggle" id="motion-toggle" type="button" aria-pressed="false" aria-label="暂停氛围动效" title="暂停氛围动效" hidden>
         <svg class="motion-pause-icon" viewBox="0 0 20 20" aria-hidden="true"><path d="M7 5v10M13 5v10"/></svg>
@@ -199,7 +203,7 @@
       <section class="page-panel about-panel" id="panel-about" role="tabpanel" aria-labelledby="tab-about" tabindex="0" hidden>
         <div class="album-corner-mark" aria-hidden="true"><span>THE WINTER COLLECTION</span><span>VOL. 25 · A NEW CHAPTER</span></div>
         <div class="about-heading"><p class="page-eyebrow">TO MY TWENTY-FIVE-YEAR-OLD SELF</p><h2>Dear me<span class="heading-dot">.</span></h2><svg class="album-flourish" viewBox="0 0 180 23" fill="none" aria-hidden="true"><path d="M8 13h44m76 0h44M57 13c17 0 22-11 33-11s16 11 33 11M70 15c10 0 13 5 20 5s10-5 20-5" stroke="currentColor" stroke-width=".8"/><path d="m90 7 3 5-3 5-3-5 3-5Z" fill="currentColor"/><path d="m41 13-7-5-1 5 6 3m107-3 7-5 1 5-6 3" stroke="currentColor" stroke-width=".7"/></svg></div>
-        <div class="keepsake-mosaic" aria-label="25 张便利贴和你珍藏的照片">
+        <div class="keepsake-mosaic" aria-label="22 张便利贴和你珍藏的照片">
         <div class="notes-board" role="group" aria-label="22 张带有不同折痕的便利贴，拼成数字 25">
           <div class="note-digit" role="group" aria-label="数字 2"><button type="button" class="sticky-note butter" data-note-id="1" style="--paper-scale:0.983;--rotation:-2.3deg;--offset-x:-0.8px;--offset-y:-0.1px;--paper-texture:url('assets/paper/note-01.svg');--curl-size:11%;--curl-left:0;--curl-right:auto;--curl-top:auto;--curl-bottom:0;--curl-flip-x:-1;--curl-flip-y:1;--paper-lift:5.8px;--paper-light:108deg;--paper-origin:41%;--paper-radius:3px 2px 6px 2px" aria-label="第 1 张便利贴，点击写字"><span class="note-text"></span><span class="note-index" aria-hidden="true">01</span></button>
 <button type="button" class="sticky-note sage" data-note-id="2" style="--paper-scale:1.017;--rotation:1.5deg;--offset-x:0.2px;--offset-y:1.4px;--paper-texture:url('assets/paper/note-02.svg');--curl-size:9%;--curl-left:auto;--curl-right:0;--curl-top:auto;--curl-bottom:0;--curl-flip-x:1;--curl-flip-y:1;--paper-lift:5.2px;--paper-light:149deg;--paper-origin:62%;--paper-radius:2px 2px 3px 2px" aria-label="第 2 张便利贴，点击写字"><span class="note-text"></span><span class="note-index" aria-hidden="true">02</span></button>
@@ -258,7 +262,7 @@
         </section>
         <section class="journey-page" id="journey-page" aria-labelledby="journey-title" data-stop="0">
           <header class="journey-heading">
-            <div><p class="journey-eyebrow">THE WAY TO YOU · GWEN'S FIELD NOTES</p><h2 id="journey-title" tabindex="-1">你走过的路，我陪你再走一遍。</h2><p class="journey-prologue">从达州到南安普顿，再走到我们相遇的地方。</p></div>
+            <div><p class="journey-eyebrow">THE WAY TO YOU · GWEN'S FIELD NOTES</p><h2 id="journey-title" tabindex="-1">你走过的路，我陪你再走一遍。</h2><p class="journey-prologue">从达州到南安普顿，再走到我们相遇的地方。</p><p class="journey-reading-cue">向下阅读故事，也可以左右轻扫照片切换地点。</p></div>
             <button type="button" class="journey-return" id="journey-return"><span aria-hidden="true">↶</span> 回到 About Me</button>
           </header>
           <div class="journey-layout">
@@ -684,12 +688,24 @@
     <div id="winter-gesture-cursor" class="gesture-air-cursor" aria-hidden="true" hidden><span>✦</span></div>
   </aside>
   <dialog id="winter-our-world-dialog" class="our-world-dialog" aria-label="Our World · 我们的地球旅行册">
+    <section id="panel-our-world" class="our-world-chapter" role="tabpanel" aria-labelledby="tab-our-world">
+    <header class="world-section-header" tabindex="-1" aria-label="Our World · 一起看世界的主导航">
+      <a class="world-section-brand" href="#home" data-world-route="home">WINTER.</a>
+      <nav class="world-chapter-nav" aria-label="网站四个主板块">
+        <button type="button" data-world-route="home"><span class="chapter-nav-label">Home<small>夜间花海</small></span></button>
+        <button type="button" data-world-route="about"><span class="chapter-nav-label">About me<small>关于你的故事</small></span></button>
+        <button type="button" data-world-route="destination"><span class="chapter-nav-label">Destination<small>生日与来信</small></span></button>
+        <button type="button" aria-current="page" data-world-current><span class="chapter-nav-label">Our World<small>一起看世界</small></span></button>
+      </nav>
+      <button type="button" class="world-section-return" data-return-from-world><span aria-hidden="true">←</span><span>返回刚才</span></button>
+    </header>
     <div id="winter-our-world-surface" class="our-world-surface"></div>
     <div id="winter-our-world-loading" class="our-world-loading">
       <p id="winter-our-world-status" role="status">正在展开我们的地图…</p>
       <button type="button" id="winter-world-retry" hidden>重试</button>
       <button type="button" id="winter-world-loading-close">返回刚才的页面</button>
     </div>
+    </section>
   </dialog>
 </body>
 </html>

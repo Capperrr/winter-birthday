@@ -104,7 +104,7 @@ const base = process.env.WINTER_PREVIEW_URL || "http://127.0.0.1:4304/";
       "2 / 5",
     );
     before = await geometry();
-    await p.locator(".header-actions [data-open-our-world]").click();
+    await p.locator("#tab-our-world").click();
     await p.waitForFunction(
       () =>
         window.WINTER_WORLD && WINTER_OUR_WORLD.diagnostics().phase === "open",
@@ -178,7 +178,7 @@ const base = process.env.WINTER_PREVIEW_URL || "http://127.0.0.1:4304/";
         document.getElementById("night-bloom-frame").contentWindow.winterBloom,
     );
     await p.waitForTimeout(800);
-    await p.locator(".header-actions [data-open-our-world]").click();
+    await p.locator("#tab-our-world").click();
     await p.waitForFunction(
       () => WINTER_OUR_WORLD.diagnostics().phase === "open",
     );

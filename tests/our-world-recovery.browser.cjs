@@ -56,7 +56,7 @@ const out =
     await page
       .locator('#main[data-film-ready="about"]')
       .waitFor({ state: "attached" });
-    await page.locator(".header-actions [data-open-our-world]").click();
+    await page.locator("#tab-our-world").click();
     await page.locator("#winter-world-retry:not([hidden])").waitFor();
     assert.equal(
       await page.locator("#main").getAttribute("data-route"),
@@ -184,7 +184,7 @@ const out =
     });
     const p = await fallback.newPage();
     await p.goto(new URL("#about", base).href);
-    await p.locator(".header-actions [data-open-our-world]").click();
+    await p.locator("#tab-our-world").click();
     await p.waitForFunction(
       () => window.WINTER_WORLD?.diagnostics().engine === "canvas",
     );

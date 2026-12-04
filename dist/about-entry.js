@@ -19,14 +19,47 @@
       '<h2 tabindex="-1">关于你，先从这些瞬间开始。</h2>'+
       '<p class="winter-about-current-name" aria-hidden="true"></p>'+
       '<p class="winter-about-stage-status" aria-live="polite"></p>'+
+      '<p class="winter-about-gesture-hint">左右轻扫换一张，轻点中间看大图。</p>'+
       '<div class="winter-about-entry-nav" aria-label="切换照片">'+
         '<button type="button" class="winter-about-previous" aria-label="上一张照片">‹</button>'+
         '<button type="button" class="winter-about-next" aria-label="下一张照片">›</button>'+
       '</div>'+
-      '<button type="button" class="winter-about-to-notes">写给 25 岁的自己 <span aria-hidden="true">↗</span></button>'+
+      '<button type="button" class="winter-about-to-notes">写给 25 岁的自己 <span aria-hidden="true">↓</span></button>'+
     '</div>'+
     '<div class="winter-about-stage" role="region" aria-label="七张生活照片，左右滑动或点击旁边照片切换"></div>';
-  about.prepend(intro);
+  const chapterNav=document.createElement('nav');
+  chapterNav.className='about-chapter-nav';
+  chapterNav.setAttribute('aria-label','About Me 的三个部分，可直接前往');
+  chapterNav.innerHTML='<button type="button" data-about-section="photos"><span>01</span> 七个瞬间</button>'+
+    '<button type="button" data-about-section="notes"><span>02</span> 写给25岁的自己</button>'+
+    '<button type="button" data-about-section="journey"><span>03</span> 走过的路</button>';
+  about.prepend(chapterNav,intro);
+  const readingHint=document.createElement('button');
+  readingHint.type='button';
+  readingHint.className='about-reading-hint';
+  readingHint.hidden=true;
+  readingHint.innerHTML='<span class="about-reading-hint-copy"></span><span class="about-reading-arrow" aria-hidden="true">↓</span>';
+  // Put the invitation in the heading's normal flow, never over a photo or private text.
+  notesHeading.append(readingHint);
+  let readingFrame=0;
+  function updateReading(){
+    readingFrame=0;
+    if(about.hidden||shell.dataset.page!=='about'){readingHint.hidden=true;return;}
+    const isIntro=about.dataset.aboutMode==='intro';
+    const bounds=about.getBoundingClientRect();
+    const journeyBounds=document.getElementById('journey-page').getBoundingClientRect();
+    const inJourney=!isIntro&&journeyBounds.top<bounds.top+Math.min(240,bounds.height*.3);
+    const current=isIntro?'photos':inJourney?'journey':'notes';
+    chapterNav.querySelectorAll('button').forEach(button=>{
+      if(button.dataset.aboutSection===current)button.setAttribute('aria-current','step');
+      else button.removeAttribute('aria-current');
+    });
+    readingHint.hidden=isIntro;
+    readingHint.querySelector('.about-reading-hint-copy').textContent='继续往下，还有你走过的路';
+    readingHint.setAttribute('aria-label','往下看看，前往有个小主意和你走过的路');
+  }
+  function scheduleReading(){if(!readingFrame)readingFrame=requestAnimationFrame(updateReading);}
+  about.addEventListener('scroll',scheduleReading,{passive:true});
   const stage=intro.querySelector('.winter-about-stage');
   const status=intro.querySelector('.winter-about-stage-status');
   const currentName=intro.querySelector('.winter-about-current-name');
@@ -275,11 +308,13 @@
     shell.dataset.aboutTheme='night';
     about.scrollTop=0;
     setCardPositions();
+    scheduleReading();
   }
   function showNotes(focusHeading = true){
     stopSettle();
     about.dataset.aboutMode='notes';
     shell.dataset.aboutTheme='paper';
+    scheduleReading();
     if (!focusHeading) return;
     about.scrollTop=0;
     const heading=notesHeading.querySelector('h2');
@@ -289,6 +324,24 @@
   toNotes.addEventListener('click',()=>{
     if (!window.WINTER_TRANSITIONS) {showNotes();return;}
     window.WINTER_TRANSITIONS.navigate({from:'about',to:'notes',element:intro,commit:()=>showNotes()});
+  });
+  chapterNav.addEventListener('click',event=>{
+    const button=event.target.closest('[data-about-section]');
+    if(!button)return;
+    if(button.dataset.aboutSection==='journey')document.getElementById('open-journey').click();
+    else document.dispatchEvent(new CustomEvent('winter:about-section-request',{detail:button.dataset.aboutSection}));
+  });
+  about.addEventListener('winter:about-section-show',event=>{
+    if(event.detail.section==='photos'){
+      showIntro(false);
+      intro.querySelector('h2')?.focus({preventScroll:true});
+    }else if(event.detail.transitioned)showNotes();
+    else toNotes.click();
+  });
+  readingHint.addEventListener('click',()=>{
+    if(about.dataset.aboutMode==='intro'){toNotes.click();return;}
+    const bridge=document.getElementById('about-journey-bridge');
+    bridge.scrollIntoView({block:'center',behavior:reduce.matches||shell.dataset.motion==='off'?'instant':'smooth'});
   });
   about.addEventListener('winter:about-journey-enter',()=>{
     if (about.dataset.aboutMode !== 'notes') showNotes(false);
@@ -311,10 +364,11 @@
       }else showIntro(true);
     }
     else if(!now)stopSettle();
+    scheduleReading();
     wasAbout=now;
   }
   new MutationObserver(syncRoute).observe(shell,{attributes:true,attributeFilter:['data-page']});
-  window.addEventListener('resize',()=>{if(!about.hidden)setCardPositions()},{passive:true});
+  window.addEventListener('resize',()=>{if(!about.hidden){setCardPositions();scheduleReading();}},{passive:true});
   if(reduce.addEventListener)reduce.addEventListener('change',()=>{if(!about.hidden)choose(selected)});
   syncRoute();
 
