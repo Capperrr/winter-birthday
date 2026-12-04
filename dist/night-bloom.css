@@ -38,20 +38,21 @@ html:has(#main[data-page="home"]) { background: #000; }
 #night-bloom-frame { display: block; width: 100%; height: 100%; border: 0; background: #000; }
 .home-photos-toggle { display: none; }
 #main[data-page="home"] .home-photos-toggle {
-  display: grid;
+  display: inline-flex;
   place-items: center;
-  width: 44px;
+  gap: 7px;
+  width: auto;
   min-height: 44px;
-  padding: 0;
+  padding: 8px;
   border: 0;
   background: transparent;
   color: inherit;
 }
 .home-photos-toggle svg { width: 21px; height: 21px; fill: none; stroke: currentColor; stroke-width: 1.35; }
 #main[data-page="home"] .winter-music-toggle { border: 0; }
-@media (max-width: 580px) {
+@media (max-width: 900px) {
   #main[data-page="home"] > .site-header {
-    height: auto;
+    height: var(--gallery-header);
     grid-template-columns: 1fr auto;
     gap: 0 8px;
     padding-top: max(8px,env(safe-area-inset-top));

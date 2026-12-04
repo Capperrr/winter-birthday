@@ -1,7 +1,7 @@
 /* The exhibition frame shared by the original routes. Navigation stays in one place. */
 :root {
   --gallery-edge: clamp(20px,4.4vw,90px);
-  --gallery-header: 70px;
+  --gallery-header: 84px;
   --gallery-ink: #25364a;
   --gallery-rule: #283c4e30;
 }
@@ -22,7 +22,7 @@ body { padding: 0; }
   height: var(--gallery-header);
   min-height: var(--gallery-header);
   padding: 0 var(--gallery-edge);
-  gap: 10px;
+  gap: clamp(12px,2vw,28px);
   align-content: center;
   border-bottom: 1px solid var(--gallery-rule);
   color: var(--gallery-ink);
@@ -40,7 +40,7 @@ body { padding: 0; }
 .app-shell .glass-nav {
   display: flex;
   justify-content: center;
-  gap: clamp(8px,2.45vw,39px);
+  gap: clamp(12px,2vw,30px);
   min-width: 0;
   width: auto;
   padding: 0;
@@ -55,34 +55,49 @@ body { padding: 0; }
 .app-shell .glass-nav button {
   position: relative;
   padding: 0 5px;
-  min-height: 44px;
+  min-width: 80px;
+  min-height: 64px;
   border-radius: 0;
   background: none;
   color: inherit;
-  font: 500 .83rem/1.3 var(--sans);
+  font: 500 .9rem/1.3 var(--sans);
   letter-spacing: 0;
 }
-.app-shell .glass-nav button[aria-selected="true"]::after {
+.app-shell .glass-nav button::after {
   content: "";
   position: absolute;
-  inset: auto 5px 7px;
+  inset: auto 5px 2px;
   height: 1px;
   background: currentColor;
+  opacity: 0;
+  transform: scaleX(.35);
+  transition: opacity 260ms ease,transform 360ms cubic-bezier(.2,.7,.2,1);
 }
+.app-shell .glass-nav button[aria-selected="true"]::after { opacity: 1; transform: scaleX(1); }
+.chapter-nav-label { display: grid; justify-items: center; gap: 6px; white-space: nowrap; }
+.chapter-nav-label small { font: 400 11px/1.3 var(--sans); letter-spacing: .025em; opacity: .72; }
 .app-shell .header-actions { gap: 6px; color: inherit; }
-.app-shell .header-actions :is(.winter-music-toggle,.motion-toggle) {
-  width: 44px;
+.app-shell .header-actions :is(.winter-music-toggle,.motion-toggle,.home-photos-toggle) {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  width: auto;
   height: 44px;
   min-width: 44px;
   min-height: 44px;
-  padding: 10px;
-  border: 1px solid var(--gallery-rule);
+  padding: 8px;
+  border: 0;
+  border-radius: 0;
   background: transparent;
   color: inherit;
   box-shadow: none;
   -webkit-backdrop-filter: none;
   backdrop-filter: none;
 }
+.app-shell .header-actions .home-photos-toggle { display: none; }
+.app-shell .header-actions svg { flex: none; width: 18px; height: 18px; }
+.action-label { font: 400 12px/1.4 var(--sans); white-space: nowrap; }
 .app-shell .header-actions .motion-toggle { border-color: transparent; }
 .app-shell :is(button,a,[tabindex]):focus-visible { outline-color: currentColor; }
 
@@ -259,17 +274,24 @@ body { padding: 0; }
 @media (max-width: 720px) {
   .app-shell[data-destination="letter"] .memory-layout { grid-template-columns: minmax(0,1fr); grid-template-areas: "countries" "notes" "lake"; gap: 17px; }
 }
+@media (max-width: 900px) {
+  :root { --gallery-header: calc(118px + env(safe-area-inset-top)); }
+  .app-shell .site-header { grid-template-columns: 1fr auto; grid-template-rows: 44px 64px; gap: 0 8px; padding: max(10px,env(safe-area-inset-top)) var(--gallery-edge) 0; }
+  .app-shell .glass-nav { grid-area: 2 / 1 / auto / -1; justify-self: stretch; justify-content: space-between; width: 100%; gap: 0; }
+  .app-shell .glass-nav button { flex: 1; min-width: 0; padding-inline: 5px; }
+  .app-shell .header-actions { grid-area: 1 / 2; }
+}
 @media (max-width: 600px) {
-  :root { --gallery-edge: 16px; --gallery-header: 57px; }
-  .app-shell .site-header { grid-template-columns: auto minmax(0,1fr) auto; gap: 3px; padding-inline: 9px; }
+  :root { --gallery-edge: 16px; }
   .app-shell .brand-symbol { display: none; }
-  .app-shell .brand > span { font-size: .67rem; letter-spacing: .08em; }
-  .app-shell .glass-nav { gap: 3px; }
-  .app-shell .glass-nav button { font-size: .70rem; padding-inline: 3px; }
-  .app-shell .header-actions { gap: 1px; }
+  .app-shell .brand > span { font-size: .8rem; letter-spacing: .08em; }
+  .app-shell .glass-nav button { font-size: .8rem; }
+  .chapter-nav-label small { font-size: 10px; }
+  .app-shell .header-actions { gap: 0; }
 }
 @media (prefers-reduced-motion: reduce) {
   .home-retouch, .app-shell[data-page="home"] .home-art .landscape img { transition: none; }
+  .app-shell .glass-nav button::after { transition: none; }
 }
 
 /* Make the invitation the only initial interaction affordance near the cake. */

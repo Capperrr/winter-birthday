@@ -1,0 +1,202 @@
+[
+  {
+    "name": "ipad-landscape",
+    "viewport": {
+      "width": 1376,
+      "height": 1032
+    },
+    "engine": "WebKit",
+    "checks": [
+      "independent entry, no unlock, native mount, lazy photography, responsive bounds",
+      "native drag and release inertia",
+      "native two-finger pinch",
+      "vertical scrollport/range verified; WPE native default-pan unavailable (tested separately in Chromium)",
+      "100-place search/categories, accented query, three real photos, persisted wish",
+      "postcard flip, address/message draft, actual 2400×1440 and 2400×2928 PNG downloads",
+      "return restores About scroll/state; closed renderer stops; browser back/forward",
+      "direct place deep link; returns Home without bypassing birthday gates"
+    ],
+    "diagnostics": {
+      "phase": "closed",
+      "sourceRoute": "home",
+      "engine": "webgl",
+      "dpr": 2,
+      "pixels": [
+        1236,
+        1236
+      ],
+      "frames": 0,
+      "lost": false,
+      "texture": [
+        2048,
+        1024
+      ],
+      "active": false,
+      "selected": "fuji",
+      "lon": 0.23753931119642824,
+      "lat": 1.1885692206081384,
+      "targetLon": 2.421853776652373,
+      "targetLat": 0.6197140575056266,
+      "velocity": [
+        0,
+        0
+      ],
+      "zoom": 1,
+      "zoomTarget": 1,
+      "fps": 0,
+      "photos": 300
+    },
+    "photoRequests": 7,
+    "errors": []
+  },
+  {
+    "name": "ipad-portrait",
+    "viewport": {
+      "width": 1032,
+      "height": 1376
+    },
+    "engine": "WebKit",
+    "checks": [
+      "independent entry, no unlock, native mount, lazy photography, responsive bounds",
+      "native drag and release inertia",
+      "native two-finger pinch",
+      "vertical scrollport/range verified; WPE native default-pan unavailable (tested separately in Chromium)",
+      "100-place search/categories, accented query, three real photos, persisted wish",
+      "postcard flip, address/message draft, actual 2400×1440 and 2400×2928 PNG downloads",
+      "return restores About scroll/state; closed renderer stops; browser back/forward",
+      "direct place deep link; returns Home without bypassing birthday gates"
+    ],
+    "diagnostics": {
+      "phase": "closed",
+      "sourceRoute": "home",
+      "engine": "webgl",
+      "dpr": 2,
+      "pixels": [
+        993,
+        993
+      ],
+      "frames": 0,
+      "lost": false,
+      "texture": [
+        2048,
+        1024
+      ],
+      "active": false,
+      "selected": "fuji",
+      "lon": 0.23753931119642824,
+      "lat": 1.1885692206081384,
+      "targetLon": 2.421853776652373,
+      "targetLat": 0.6197140575056266,
+      "velocity": [
+        0,
+        0
+      ],
+      "zoom": 1,
+      "zoomTarget": 1,
+      "fps": 0,
+      "photos": 300
+    },
+    "photoRequests": 7,
+    "errors": []
+  },
+  {
+    "name": "ipad-split",
+    "viewport": {
+      "width": 688,
+      "height": 1032
+    },
+    "engine": "WebKit",
+    "checks": [
+      "independent entry, no unlock, native mount, lazy photography, responsive bounds",
+      "native drag and release inertia",
+      "native two-finger pinch",
+      "vertical scrollport/range verified; WPE native default-pan unavailable (tested separately in Chromium)",
+      "100-place search/categories, accented query, three real photos, persisted wish",
+      "postcard flip, address/message draft, actual 2400×1440 and 2400×2928 PNG downloads",
+      "return restores About scroll/state; closed renderer stops; browser back/forward",
+      "direct place deep link; returns Home without bypassing birthday gates"
+    ],
+    "diagnostics": {
+      "phase": "closed",
+      "sourceRoute": "home",
+      "engine": "webgl",
+      "dpr": 2,
+      "pixels": [
+        987,
+        987
+      ],
+      "frames": 0,
+      "lost": false,
+      "texture": [
+        2048,
+        1024
+      ],
+      "active": false,
+      "selected": "fuji",
+      "lon": 0.23753931119642824,
+      "lat": 1.1885692206081384,
+      "targetLon": 2.421853776652373,
+      "targetLat": 0.6197140575056266,
+      "velocity": [
+        0,
+        0
+      ],
+      "zoom": 1,
+      "zoomTarget": 1,
+      "fps": 0,
+      "photos": 300
+    },
+    "photoRequests": 7,
+    "errors": []
+  },
+  {
+    "name": "iphone",
+    "viewport": {
+      "width": 390,
+      "height": 844
+    },
+    "engine": "WebKit",
+    "checks": [
+      "independent entry, no unlock, native mount, lazy photography, responsive bounds",
+      "native drag and release inertia",
+      "native two-finger pinch",
+      "vertical scrollport/range verified; WPE native default-pan unavailable (tested separately in Chromium)",
+      "100-place search/categories, accented query, three real photos, persisted wish",
+      "postcard flip, address/message draft, actual 2400×1440 and 2400×2928 PNG downloads",
+      "return restores About scroll/state; closed renderer stops; browser back/forward",
+      "direct place deep link; returns Home without bypassing birthday gates"
+    ],
+    "diagnostics": {
+      "phase": "closed",
+      "sourceRoute": "home",
+      "engine": "webgl",
+      "dpr": 2,
+      "pixels": [
+        558,
+        558
+      ],
+      "frames": 0,
+      "lost": false,
+      "texture": [
+        2048,
+        1024
+      ],
+      "active": false,
+      "selected": "fuji",
+      "lon": 0.23753931119642824,
+      "lat": 1.1885692206081384,
+      "targetLon": 2.421853776652373,
+      "targetLat": 0.6197140575056266,
+      "velocity": [
+        0,
+        0
+      ],
+      "zoom": 1,
+      "zoomTarget": 1,
+      "fps": 0,
+      "photos": 300
+    },
+    "photoRequests": 7,
+    "errors": []
+  }
+]

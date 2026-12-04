@@ -210,6 +210,7 @@ function classify(hand){
 function track(t){
  if(!stream || mode!=='camera'){frame=0;return}
  frame=requestAnimationFrame(track);
+ if(document.getElementById('winter-our-world-dialog')?.open)return;
  if(t-lastDetect<85 || video.readyState<2 || video.currentTime===lastVideoTime)return;
  lastDetect=t;lastVideoTime=video.currentTime;
  let result;

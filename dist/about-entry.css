@@ -11,7 +11,7 @@
   overflow: auto;
   background: transparent;
 }
-#panel-about[data-about-mode="intro"] > :not(.winter-about-entry):not(#portrait-lightbox),
+#panel-about[data-about-mode="intro"] > :not(.winter-about-entry):not(.about-chapter-nav):not(#portrait-lightbox),
 #panel-about[data-about-mode="notes"] > .winter-about-entry { display: none !important; }
 .winter-about-entry {
   position: relative;
@@ -23,7 +23,65 @@
   width: min(1420px,100%);
   min-height: min(690px,100%);
   margin-inline: auto;
+  flex: 1;
 }
+.about-chapter-nav {
+  position: sticky;
+  top: 0;
+  z-index: 6;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: clamp(14px,3vw,40px);
+  flex: none;
+  width: min(800px,100%);
+  margin: 0 auto 20px;
+  border-bottom: 1px solid #54665730;
+  background: #f2eee3f2;
+  color: #53604f;
+}
+.about-chapter-nav button {
+  min-height: 48px;
+  padding: 7px 0;
+  border: 0;
+  border-bottom: 1px solid transparent;
+  color: inherit;
+  background: transparent;
+  font: 400 12px/1.5 var(--sans);
+  white-space: nowrap;
+}
+.about-chapter-nav button > span { font-size: 10px; margin-right: 6px; opacity: .65; }
+.about-chapter-nav [aria-current="step"] { border-bottom-color: currentColor; font-weight: 600; }
+#panel-about[data-about-mode="intro"] .about-chapter-nav { color: #dae5ec; background: #101d2bbd; border-bottom-color: #d6e4ee30; }
+.about-reading-hint {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 16px;
+  min-height: 44px;
+  max-width: 100%;
+  margin: 14px auto 0;
+  padding: 4px 0;
+  border: 0;
+  border-bottom: 1px solid #65745545;
+  border-radius: 0;
+  color: #42543e;
+  background: transparent;
+  font: 400 13px/1.5 var(--cn-serif);
+  white-space: nowrap;
+  box-shadow: none;
+}
+.about-reading-arrow { font: 400 20px/1 var(--sans); }
+.app-shell:not([data-motion="off"]) .about-reading-arrow { animation: reading-direction 2.8s ease-in-out 3; }
+@keyframes reading-direction { 0%,100% {transform:translateY(-2px)} 45%,65% {transform:translateY(3px)} }
+@media(max-width:600px) {
+  .about-chapter-nav { gap: 12px; margin-bottom: 15px; }
+  .about-chapter-nav button { font-size: 11px; }
+  .about-chapter-nav button > span { margin-right: 3px; font-size: 9px; }
+  .about-reading-hint { gap: 16px; font-size: 12px; }
+}
+@media(prefers-reduced-motion:reduce) { .about-reading-arrow { animation: none !important; } }
 .winter-about-context {
   position: relative;
   z-index: 3;
@@ -42,6 +100,7 @@
 }
 .winter-about-current-name { margin: 21px 0 2px; color: #f2eee6; font: italic 500 clamp(1.35rem,2.3vw,2rem)/1.1 var(--serif); }
 .winter-about-stage-status { min-height: 22px; margin: 8px 0 12px; color: #b8cadd; font: .71rem/1.55 var(--cn-serif); }
+.winter-about-gesture-hint { margin: 0 0 16px; color: #c6d5e0; font: 400 12px/1.7 var(--sans); }
 .winter-about-stage {
   position: relative;
   min-width: 0;
@@ -115,7 +174,8 @@
   font: .84rem/1.45 var(--cn-serif);
 }
 .winter-about-to-notes { margin-top: 12px; color: #c5dced; }
-.winter-about-notes-back { margin: 0 auto 12px; color: #436079; }
+/* The chapter path now provides this return action without a duplicate control. */
+.winter-about-notes-back { display: none; }
 @media (max-width: 900px) and (orientation: portrait), (max-width: 730px) {
   #panel-about[data-about-mode="intro"] { justify-content: start; }
   .winter-about-entry { grid-template-columns: minmax(0,1fr); gap: 11px; min-height: 0; }
