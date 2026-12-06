@@ -6,17 +6,16 @@ const smooth = (from, to, value) => {
 const slop = 8;
 const scrollProperties = ['landscape-travel','landscape-depth','moment-travel','couple-depth','sand-travel','sand-depth'];
 
-export function setupReliefPrints(rail, {reducedMotion, onInput}) {
-  const gallery = rail.querySelector('.relief-window');
-  const landscapePanel = gallery.closest('.relief-panel');
-  const momentPanel = rail.querySelector('.relief-moment');
-  const landscape = [...gallery.querySelectorAll('.relief-print')];
-  const controls = [...rail.querySelectorAll('[data-print-step]')];
-  const surfaces = new Map([...rail.querySelectorAll('[data-print-surface]')]
+export function setupHomePrints(album, reducedMotion) {
+  const gallery = album.querySelector('.home-photo-window');
+  const landscapePanel = gallery.closest('.home-photo-section');
+  const momentPanel = album.querySelector('.home-photo-moment');
+  const landscape = [...gallery.querySelectorAll('.home-photo-print')];
+  const controls = [...album.querySelectorAll('[data-print-step]')];
+  const surfaces = new Map([...album.querySelectorAll('[data-print-surface]')]
     .map(element => [element, {element, x:0, y:0, frame:0}]));
   let gesture = null;
   let clickBlock = null;
-  let chapter = -1;
   let selected = null;
   let active = -1;
   let mix = 0;
@@ -25,7 +24,7 @@ export function setupReliefPrints(rail, {reducedMotion, onInput}) {
 
   function setMix(value) {
     mix = value;
-    rail.style.setProperty('--road', value.toFixed(3));
+    album.style.setProperty('--road', value.toFixed(3));
     const index = value >= .5 ? 1 : 0;
     if (index === active) return;
     const hasFocus = document.activeElement === landscape[active];
@@ -79,7 +78,6 @@ export function setupReliefPrints(rail, {reducedMotion, onInput}) {
     if (index < 0 || index >= landscape.length || index === active) return false;
     stopSlide();
     selected = index;
-    onInput();
     if (reducedMotion()) {
       setMix(index);
       if (surface) offset(surface, 0, 0);
@@ -122,8 +120,8 @@ export function setupReliefPrints(rail, {reducedMotion, onInput}) {
     spring(drag.surface);
   }
 
-  rail.addEventListener('pointerdown', event => {
-    const print = event.target.closest?.('.relief-print:enabled');
+  album.addEventListener('pointerdown', event => {
+    const print = event.target.closest?.('.home-photo-print:enabled');
     if (!print || print.inert || !event.isPrimary || event.button !== 0) return;
     if (gesture) finish(null, true);
     const element = print.closest('[data-print-surface]');
@@ -144,10 +142,9 @@ export function setupReliefPrints(rail, {reducedMotion, onInput}) {
       width:rect.width, left:clamp(rect.left - 5, 0, 140), right:clamp(innerWidth - rect.right - 5, 0, 140)
     };
     print.setPointerCapture(event.pointerId);
-    onInput();
   }, {passive:true});
 
-  rail.addEventListener('pointermove', event => {
+  album.addEventListener('pointermove', event => {
     const drag = gesture;
     if (!drag || event.pointerId !== drag.id) return;
     const dx = event.clientX - drag.x;
@@ -165,13 +162,12 @@ export function setupReliefPrints(rail, {reducedMotion, onInput}) {
     const follow = Math.min(horizontal, reach);
     const limited = follow - follow * follow * .13 / Math.max(reach, 1);
     offset(drag.surface, clamp(drag.startingX + Math.sign(dx) * limited, -drag.left, drag.right), clamp(dy * .18, -9, 9));
-    onInput();
   }, {passive:true});
-  rail.addEventListener('pointerup', event => finish(event, false), {passive:true});
+  album.addEventListener('pointerup', event => finish(event, false), {passive:true});
   for (const name of ['pointercancel','lostpointercapture']) {
-    rail.addEventListener(name, event => finish(event, true), {passive:true});
+    album.addEventListener(name, event => finish(event, true), {passive:true});
   }
-  rail.addEventListener('click', event => {
+  album.addEventListener('click', event => {
     const step = event.target.closest('[data-print-step]');
     if (step && !step.disabled) selectPrint(active + Number(step.dataset.printStep));
   });
@@ -182,7 +178,7 @@ export function setupReliefPrints(rail, {reducedMotion, onInput}) {
   });
 
   function clearScrollPose() {
-    for (const name of scrollProperties) rail.style.removeProperty(`--${name}`);
+    for (const name of scrollProperties) album.style.removeProperty(`--${name}`);
   }
 
   function panelOffset(panel, height) {
@@ -205,7 +201,6 @@ export function setupReliefPrints(rail, {reducedMotion, onInput}) {
         offset(surface, 0, 0);
       }
       selected = null;
-      chapter = -1;
       setMix(0);
       clearScrollPose();
     },
@@ -214,31 +209,12 @@ export function setupReliefPrints(rail, {reducedMotion, onInput}) {
       const landscape = panelOffset(landscapePanel, height);
       const moment = panelOffset(momentPanel, height);
       // The panels already move with the document. Offset part of that travel on the prints.
-      rail.style.setProperty('--landscape-travel', `${(.28 * landscape * height).toFixed(2)}px`);
-      rail.style.setProperty('--landscape-depth', (1.012 - .093 * Math.abs(landscape)).toFixed(4));
-      rail.style.setProperty('--moment-travel', `${(.22 * moment * height).toFixed(2)}px`);
-      rail.style.setProperty('--couple-depth', (1.004 - .062 * Math.abs(moment)).toFixed(4));
-      rail.style.setProperty('--sand-travel', `${(.07 * moment * height).toFixed(2)}px`);
-      rail.style.setProperty('--sand-depth', (1 - .08 * Math.abs(moment)).toFixed(4));
-    },
-    project(p, nextChapter, height) {
-      if (chapter === 1 && nextChapter !== 1) {
-        finish(null, true);
-        selected = null;
-        stopSlide();
-      }
-      chapter = nextChapter;
-      if (selected === null) setMix(smooth(.438, .532, p));
-      const landscapePhase = clamp((p - .30) / .35);
-      const momentArrival = smooth(.65, .796, p);
-      const sandArrival = smooth(.783, .932, p);
-      const chapterExit = smooth(.833, .995, p);
-      rail.style.setProperty('--landscape-travel', `${((.5 - landscapePhase) * .59 * height).toFixed(2)}px`);
-      rail.style.setProperty('--landscape-depth', (1.015 - .189 * Math.abs(landscapePhase - .5)).toFixed(4));
-      rail.style.setProperty('--moment-travel', `${((.21 * (1 - momentArrival) - .038 * chapterExit) * height).toFixed(2)}px`);
-      rail.style.setProperty('--couple-depth', (.939 + .064 * momentArrival).toFixed(4));
-      rail.style.setProperty('--sand-travel', `${((1 - sandArrival) * .057 * height).toFixed(2)}px`);
-      rail.style.setProperty('--sand-depth', (.93 + .07 * sandArrival).toFixed(4));
+      album.style.setProperty('--landscape-travel', `${(.28 * landscape * height).toFixed(2)}px`);
+      album.style.setProperty('--landscape-depth', (1.012 - .093 * Math.abs(landscape)).toFixed(4));
+      album.style.setProperty('--moment-travel', `${(.22 * moment * height).toFixed(2)}px`);
+      album.style.setProperty('--couple-depth', (1.004 - .062 * Math.abs(moment)).toFixed(4));
+      album.style.setProperty('--sand-travel', `${(.07 * moment * height).toFixed(2)}px`);
+      album.style.setProperty('--sand-depth', (1 - .08 * Math.abs(moment)).toFixed(4));
     }
   };
 }

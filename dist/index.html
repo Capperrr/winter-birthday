@@ -2,13 +2,12 @@
 <html lang="zh-CN">
 <head>
   <meta charset="utf-8">
-  <meta name="winter-build" content="winter-birthday-alabaster">
+  <meta name="winter-build" content="winter-birthday-night-bloom">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-  <meta name="theme-color" content="#193b31">
+  <meta name="theme-color" content="#000000">
   <meta name="description" content="For you, WINTER. 把你喜欢的山野，和想对你说的话，做成一份25岁的生日礼物。">
   <title>For WINTER — 生日快乐</title>
   <link rel="icon" href="favicon.svg" type="image/svg+xml">
-  <link rel="preload" href="assets/winter-v2/plaster/cover.webp" as="image">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Allura&amp;family=Cormorant+Garamond:wght@400;500&amp;family=DM+Sans:wght@400;500;600&amp;family=Caveat:wght@400&amp;family=Noto+Serif+SC:wght@400;500&amp;display=swap" rel="stylesheet">
@@ -36,15 +35,14 @@
   <link rel="stylesheet" href="cosmos-glass-album.css?v=depth-20261122">
   <link rel="stylesheet" href="gallery.css?v=living-gallery-20261122">
   <link rel="stylesheet" href="ambient.css?v=about-journey">
-  <script src="app.js?v=about-journey" defer></script>
+  <script src="app.js?v=night-bloom-1" defer></script>
   <script src="cake-scene.js?v=cake-scene-stable-2" defer></script>
   <script src="memory-notes.js?v=three-pages-1" defer></script>
   <script src="journey.js?v=journey-text-nav" defer></script>
   <script src="journey-coverflow.js?v=about-journey" defer></script>
   <script src="motion.js?v=three-tier-1" defer></script>
-  <script src="living-home.js?v=moonlit-mural" defer></script>
   <script src="living-water.js?v=depth-20261122" defer></script>
-  <script src="music.js?v=gentle-eight-1" defer></script>
+  <script src="music.js?v=night-bloom-1" defer></script>
   <script src="interactive-finale.js?v=coverflow-integration-20261118" defer></script>
   <script src="portrait-coverflow.js?v=ipad-touch-20261118" defer></script>
   <script src="about-entry.js?v=about-journey" defer></script>
@@ -58,13 +56,13 @@
   <link rel="stylesheet" href="cinematic-scenes.css?v=winter-world-1">
   <script src="cinematic-scenes.js?v=winter-world-1" defer></script>
   <link rel="stylesheet" href="winter-film.css?v=cake-scene-stable">
-  <link rel="stylesheet" href="winter-relief.css?v=continuous-relief">
+  <link rel="stylesheet" href="night-bloom.css?v=1">
   <script src="winter-film.js?v=cake-scene-stable" defer></script>
-  <script type="module" src="winter-relief.js?v=carved-snow"></script>
+  <script type="module" src="night-bloom-host.js?v=2"></script>
 </head>
 <body>
   <a class="skip-link" href="#page-content">跳到主要内容</a>
-  <main class="app-shell" id="main" data-page="home" data-view="cover" aria-label="送给 WINTER 的25岁生日礼物">
+  <main class="app-shell" id="main" data-page="home" aria-label="送给 WINTER 的25岁生日礼物">
     <picture class="dream-landscape" id="dream-photo" aria-hidden="true">
       <source media="(max-width: 760px)" srcset="assets/destination-dream-small.webp">
       <img src="assets/destination-dream.webp" alt="梦里的山野：暮色雪峰、雾蓝色松林、花草和微光，月亮在淡紫色的天空里。" width="1586" height="992" decoding="async">
@@ -77,6 +75,7 @@
       <a class="brand scene-copy" href="#home" aria-label="WINTER 首页">
         <svg class="brand-symbol" viewBox="0 0 38 32" fill="none" aria-hidden="true"><path d="m2 27 10-17 7 10 6-15 11 22H2Z"/><path d="m9 16 3 4 3-3m7-5 3 4 3-5"/></svg>
         <span>WINTER.</span>
+        <span class="night-bloom-brand">Winter Birthday<small> / 12.15</small></span>
       </a>
       <nav class="glass-nav scene-copy" id="page-tabs" role="tablist" aria-label="页面导航" style="--active-index:1">
         <span class="glass-lens" aria-hidden="true"></span>
@@ -91,6 +90,9 @@
         </button>
       </nav>
       <div class="header-actions">
+      <button type="button" id="home-photos-toggle" class="home-photos-toggle" aria-label="查看我们一起走过的风景和四张照片" aria-haspopup="dialog" aria-controls="home-photographs" title="摄影展品">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="m4 17 5-5 4 4 2-2 5 4"/><circle cx="16" cy="9" r="1.5"/></svg>
+      </button>
       <button type="button" id="winter-music-toggle" class="winter-music-toggle" aria-label="播放背景音乐" aria-pressed="false" aria-expanded="false" aria-controls="winter-music-panel" title="播放音乐" data-playing="false">
         <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 18V6l11-2v12"/><path d="M9 8 20 6"/><ellipse cx="6" cy="18" rx="3" ry="2"/><ellipse cx="17" cy="16" rx="3" ry="2"/></svg>
       </button>
@@ -117,8 +119,9 @@
         <button type="button" data-winter-song="wheresmylove" aria-pressed="false"><span>Where's My Love (Acoustic)</span><small>SYML · 3:59</small></button>
       </div>
       <p class="winter-music-service-label">APPLE MUSIC · 官方试听 / 订阅可完整播放</p>
+      <button type="button" id="winter-pretty-preview" class="winter-pretty-preview" aria-pressed="false">播放《pretty》官方试听</button>
       <iframe id="winter-music-frame" class="winter-music-player" title="Apple Music · JVKE · pretty" allow="autoplay *; encrypted-media *; fullscreen *" referrerpolicy="strict-origin-when-cross-origin" loading="lazy"></iframe>
-      <p class="winter-music-hint">点击上方播放器中的播放按钮。未登录一般只能试听约 30 秒。完整播放需要相应的 Apple Music 订阅，并受地区授权与网络访问限制。</p>
+      <p class="winter-music-hint">网页内试听和本机音乐可随录音淡入淡出。也可以在 Apple Music 播放器里播放。未登录一般只能试听约 30 秒。完整播放需要相应的 Apple Music 订阅，并受地区授权与网络访问限制。</p>
       <div class="winter-music-local">
         <label class="winter-music-local-label" for="winter-local-file">从本机选择音频文件 · 完整播放</label>
         <input id="winter-local-file" type="file" accept="audio/*,.mp3,.m4a,.wav,.aac,.ogg">
@@ -131,113 +134,64 @@
 
     <div class="page-content" id="page-content" tabindex="-1">
       <section class="page-panel home-panel" id="panel-home" role="tabpanel" aria-labelledby="tab-home" tabindex="0">
-        <div class="relief-rail" id="relief-rail">
-          <div class="relief-stage" id="relief-stage" aria-hidden="true">
-            <div class="relief-fallback">
-              <picture id="scene-photo">
-                <source media="(orientation: portrait)" srcset="assets/home/wall-portrait.webp?v=quiet-plaster">
-                <img src="assets/home/wall-wide.webp?v=quiet-plaster" width="1680" height="1120" alt="" decoding="async">
-              </picture>
-              <picture class="relief-garden-poster">
-                <source media="(max-aspect-ratio: 11/20)" srcset="assets/home/secret-garden-phone.webp?v=carved-snow">
-                <source media="(orientation: portrait)" srcset="assets/home/secret-garden-portrait.webp?v=carved-snow 1x, assets/home/secret-garden-portrait-2x.webp?v=carved-snow 2x">
-                <img src="assets/home/secret-garden-wide.webp?v=carved-snow"
-                  srcset="assets/home/secret-garden-wide.webp?v=carved-snow 1x, assets/home/secret-garden-wide-2x.webp?v=carved-snow 2x"
-                  width="1920" height="1080" alt="" fetchpriority="high" decoding="async">
-              </picture>
-            </div>
-            <div class="relief-fallback relief-fallback-night">
-              <picture class="relief-garden-poster">
-                <source media="(max-aspect-ratio: 11/20)" srcset="assets/home/secret-garden-night-phone.webp?v=carved-snow">
-                <source media="(orientation: portrait)" srcset="assets/home/secret-garden-night-portrait.webp?v=carved-snow 1x, assets/home/secret-garden-night-portrait-2x.webp?v=carved-snow 2x">
-                <img src="assets/home/secret-garden-night-wide.webp?v=carved-snow"
-                  srcset="assets/home/secret-garden-night-wide.webp?v=carved-snow 1x, assets/home/secret-garden-night-wide-2x.webp?v=carved-snow 2x"
-                  width="1920" height="1080" alt="" fetchpriority="low" decoding="async">
-              </picture>
-            </div>
-            <div class="relief-archive-wall relief-archive-gallery"></div>
-            <div class="relief-archive-wall relief-archive-moment"></div>
-          </div>
-
-          <div class="relief-chapters">
-            <section class="relief-panel relief-cover" aria-labelledby="relief-title">
-              <div class="relief-cover-content scene-copy">
-                <p class="relief-for-you" lang="en">For you,</p>
-                <h1 class="relief-title" id="relief-title">
-                  <span>WINTER</span>
-                  <img class="relief-lettering" src="assets/winter-v2/plaster/winter-lettering.webp" width="1680" height="430" alt="" decoding="async">
-                </h1>
-                <p class="relief-artwork-title" lang="en">A Secret Winter Garden</p>
-                <p class="relief-poem"><span>像阵风掠过就无踪影</span><span>像束光温暖地照耀你</span></p>
-                <button class="relief-link relief-next" type="button" data-relief-progress=".38" aria-controls="relief-landscapes">向下滑动 <span aria-hidden="true">↓</span></button>
-              </div>
-            </section>
-
-            <section class="relief-panel relief-landscapes" id="relief-landscapes" aria-labelledby="relief-landscapes-title">
-              <div class="relief-landscape-content scene-copy">
-                <h2 id="relief-landscapes-title">一起走过的风景</h2>
-                <div class="relief-window" id="relief-landscape-prints" data-print-surface>
-                  <button class="relief-print relief-bay" type="button" data-photo="bay" aria-label="查看东澳岛海湾原图" disabled>
-                    <img src="assets/home/bay-original.jpeg" alt="东澳岛的海湾、远山与灰蓝色的天空" width="1525" height="1016" fetchpriority="low" decoding="async" draggable="false">
-                    <span class="relief-photo-error" role="status" hidden>海湾照片加载失败，请刷新后重试。</span>
-                  </button>
-                  <button class="relief-print relief-road" type="button" data-photo="road" aria-label="查看海边路上的回头照原图" disabled inert>
-                    <img src="assets/home/road-original.jpeg" alt="走在海边路上的 Winter 回过头，身后是树林与天空" width="2048" height="1152" fetchpriority="low" decoding="async" draggable="false">
-                    <span class="relief-photo-error" role="status" hidden>回头照加载失败，请刷新后重试。</span>
-                  </button>
-                </div>
-                <p class="relief-bay-caption" lang="en">The wind on Dong’ao Island was so strong, I found myself leaning right into your arms.</p>
-                <div class="relief-print-controls" role="group" aria-label="风景照片切换">
-                  <button type="button" data-print-step="-1" aria-controls="relief-landscape-prints" aria-label="上一张照片" disabled><span aria-hidden="true">←</span></button>
-                  <span>左右滑动切换</span>
-                  <button type="button" data-print-step="1" aria-controls="relief-landscape-prints" aria-label="下一张照片"><span aria-hidden="true">→</span></button>
-                </div>
-              </div>
-            </section>
-
-            <section class="relief-panel relief-moment" id="relief-moment" aria-labelledby="relief-moment-title">
-              <div class="relief-moment-content scene-copy">
-                <h2 id="relief-moment-title" lang="en">Our moment</h2>
-                <div class="relief-couple-frame" data-print-surface>
-                  <button class="relief-print relief-couple" type="button" data-photo="couple" aria-label="查看我们的夜景合照原图" disabled>
-                    <img src="assets/home/couple-original.jpeg" alt="夜色里，Winter 与 Gwen 的双人合照" width="1920" height="1080" fetchpriority="low" decoding="async" draggable="false">
-                    <span class="relief-photo-error" role="status" hidden>夜景合照加载失败，请刷新后重试。</span>
-                  </button>
-                </div>
-                <div class="relief-postscript">
-                  <div class="relief-sand-frame" data-print-surface>
-                    <button class="relief-print relief-sand" type="button" data-photo="sand" aria-label="查看沙滩上的手写字迹原图" disabled>
-                      <img src="assets/home/sand-original.jpeg" alt="沙滩上的真实手写字迹" width="2048" height="1152" fetchpriority="low" decoding="async" draggable="false">
-                      <span class="relief-photo-error" role="status" hidden>沙滩照片加载失败，请刷新后重试。</span>
-                    </button>
-                  </div>
-                  <div class="relief-goodbye" lang="en">
-                    <p class="relief-letter">I wish we had more photos of us already, and I know we’ll take many more in the years to come.</p>
-                    <p class="relief-subtitle">A little universe made for you.</p>
-                    <button class="relief-link relief-enter" id="relief-enter" type="button" data-relief-route="destination">Enter Winter’s World <span aria-hidden="true">↗</span></button>
-                  </div>
-                </div>
-              </div>
-            </section>
-          </div>
-          <div class="relief-scroll-track" aria-hidden="true"></div>
-
-          <footer class="relief-tools" id="scene-footer">
-            <button class="view-toggle" id="view-toggle" type="button" aria-pressed="false" aria-label="隐藏文字，只看浮雕">
-              <svg viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M7 3H3v4m10-4h4v4M3 13v4h4m10-4v4h-4"/></svg>
-              <span id="view-label">只看浮雕</span>
-            </button>
-            <div class="relief-light-switch scene-copy" role="group" aria-label="Morning / Night 昼夜切换">
-              <button type="button" id="living-morning" aria-pressed="true">Morning</button>
-              <button type="button" id="living-night" aria-pressed="false">Night</button>
-            </div>
-          </footer>
-        </div>
-        <dialog class="relief-viewer" id="relief-viewer" aria-label="摄影展品">
-          <button class="relief-viewer-close" type="button" aria-label="关闭照片">×</button>
-          <img alt="">
-        </dialog>
+        <iframe id="night-bloom-frame" title="WINTER — 可触摸的夜间花海" data-src="night-bloom.html?v=1"></iframe>
       </section>
+
+      <dialog class="home-photographs" id="home-photographs" aria-label="摄影展品">
+        <button class="home-photographs-close" type="button" aria-label="返回夜间花海" autofocus>×</button>
+        <p class="home-photo-poem">像阵风掠过就无踪影<br>像束光温暖地照耀你</p>
+        <section class="home-photo-section home-photo-landscapes" id="home-photo-landscapes" aria-labelledby="home-photo-landscapes-title">
+          <div class="home-photo-landscape-content">
+            <h2 id="home-photo-landscapes-title">一起走过的风景</h2>
+            <div class="home-photo-window" id="home-photo-landscape-prints" data-print-surface>
+              <button class="home-photo-print home-photo-bay" type="button" data-photo="bay" aria-label="查看东澳岛海湾原图" disabled>
+                <img src="assets/home/bay-original.jpeg" alt="东澳岛的海湾、远山与灰蓝色的天空" width="1525" height="1016" fetchpriority="low" decoding="async" draggable="false">
+                <span class="home-photo-error" role="status" hidden>海湾照片加载失败，请刷新后重试。</span>
+              </button>
+              <button class="home-photo-print home-photo-road" type="button" data-photo="road" aria-label="查看海边路上的回头照原图" disabled inert>
+                <img src="assets/home/road-original.jpeg" alt="走在海边路上的 Winter 回过头，身后是树林与天空" width="2048" height="1152" fetchpriority="low" decoding="async" draggable="false">
+                <span class="home-photo-error" role="status" hidden>回头照加载失败，请刷新后重试。</span>
+              </button>
+            </div>
+            <p class="home-photo-bay-caption" lang="en">The wind on Dong’ao Island was so strong, I found myself leaning right into your arms.</p>
+            <div class="home-photo-print-controls" role="group" aria-label="风景照片切换">
+              <button type="button" data-print-step="-1" aria-controls="home-photo-landscape-prints" aria-label="上一张照片" disabled><span aria-hidden="true">←</span></button>
+              <span>左右滑动切换</span>
+              <button type="button" data-print-step="1" aria-controls="home-photo-landscape-prints" aria-label="下一张照片"><span aria-hidden="true">→</span></button>
+            </div>
+          </div>
+        </section>
+
+        <section class="home-photo-section home-photo-moment" id="home-photo-moment" aria-labelledby="home-photo-moment-title">
+          <div class="home-photo-moment-content">
+            <h2 id="home-photo-moment-title" lang="en">Our moment</h2>
+            <div class="home-photo-couple-frame" data-print-surface>
+              <button class="home-photo-print home-photo-couple" type="button" data-photo="couple" aria-label="查看我们的夜景合照原图" disabled>
+                <img src="assets/home/couple-original.jpeg" alt="夜色里，Winter 与 Gwen 的双人合照" width="1920" height="1080" fetchpriority="low" decoding="async" draggable="false">
+                <span class="home-photo-error" role="status" hidden>夜景合照加载失败，请刷新后重试。</span>
+              </button>
+            </div>
+            <div class="home-photo-postscript">
+              <div class="home-photo-sand-frame" data-print-surface>
+                <button class="home-photo-print home-photo-sand" type="button" data-photo="sand" aria-label="查看沙滩上的手写字迹原图" disabled>
+                  <img src="assets/home/sand-original.jpeg" alt="沙滩上的真实手写字迹" width="2048" height="1152" fetchpriority="low" decoding="async" draggable="false">
+                  <span class="home-photo-error" role="status" hidden>沙滩照片加载失败，请刷新后重试。</span>
+                </button>
+              </div>
+              <div class="home-photo-goodbye" lang="en">
+                <p class="home-photo-letter">I wish we had more photos of us already, and I know we’ll take many more in the years to come.</p>
+                <p class="home-photo-subtitle">A little universe made for you.</p>
+                <button class="home-photo-enter" id="home-photo-enter" type="button">Enter Winter’s World <span aria-hidden="true">↗</span></button>
+              </div>
+            </div>
+          </div>
+        </section>
+      </dialog>
+      <dialog class="home-photo-viewer" id="home-photo-viewer" aria-label="查看摄影原图">
+        <button class="home-photo-viewer-close" type="button" aria-label="关闭照片" autofocus>×</button>
+        <img alt="">
+      </dialog>
+      <div class="home-chapter-transition" id="home-chapter-transition" aria-hidden="true"></div>
 
       <section class="page-panel about-panel" id="panel-about" role="tabpanel" aria-labelledby="tab-about" tabindex="0" hidden>
         <div class="album-corner-mark" aria-hidden="true"><span>THE WINTER COLLECTION</span><span>VOL. 25 · A NEW CHAPTER</span></div>
@@ -681,7 +635,6 @@
       </section>
     </div>
 
-    <p id="view-status" class="sr-only" role="status" aria-live="polite"></p>
     <div class="unfold-sheet" id="unfold-sheet" aria-hidden="true" hidden></div>
   </main>
 

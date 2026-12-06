@@ -10,6 +10,7 @@
   const officialLink = document.getElementById('winter-music-credit');
   const filePicker = document.getElementById('winter-local-file');
   const fileStatus = document.getElementById('winter-local-file-status');
+  const prettyPreview = document.getElementById('winter-pretty-preview');
   const trackButtons = Array.from(document.querySelectorAll('[data-winter-song]'));
   if (!button || !panel || !close || !frame || !status || !title || !officialLink || !filePicker || !fileStatus) return;
 
@@ -25,21 +26,88 @@
     lalune: { title:'La Lune', artist:'Billie Marten', id:'1133221351', duration:'3 min+' },
     wheresmylove: { title:"Where's My Love (Acoustic)", artist:'SYML', id:'1606587580', duration:'3:59' }
   };
+  // Apple's published preview for song 1796262634, streamed from its own CDN.
+  const prettyURL = 'https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/82/2f/71/822f7108-b867-9ac7-ed6c-b376f692a3e8/mzaf_5371073073296748110.plus.aac.p.m4a';
+  const normalVolume = 0.36;
   let currentSong = 'pretty';
   let playing = false;
   const localSources = new Map();
   const audio = new Audio();
   audio.preload = 'metadata';
   audio.loop = true;
-  audio.volume = 0.36;
+  audio.crossOrigin = 'anonymous';
+  audio.setAttribute('playsinline', '');
+  audio.volume = normalVolume;
   let disposed = false;
+  let musicContext, gain;
+  let voicePlaying = false;
+  let restoreEmbed = false;
+  let volumeFrame = 0;
+
+  function prepareMixer() {
+    const Context = window.AudioContext || window.webkitAudioContext;
+    if (!musicContext && Context) {
+      try {
+        musicContext = new Context();
+        gain = musicContext.createGain();
+        gain.gain.value = voicePlaying ? 0 : normalVolume;
+        musicContext.createMediaElementSource(audio).connect(gain);
+        gain.connect(musicContext.destination);
+        cancelAnimationFrame(volumeFrame);
+        audio.volume = 1;
+      } catch (_) { gain = null; }
+    }
+    if (gain && musicContext.state === 'suspended') void musicContext.resume().catch(() => {});
+  }
+
+  function fadeMusic(muted) {
+    const end = muted ? 0 : normalVolume;
+    const duration = muted ? .52 : 1.15;
+    if (gain) {
+      const { currentTime } = musicContext;
+      const level = gain.gain;
+      if (typeof level.cancelAndHoldAtTime === 'function') level.cancelAndHoldAtTime(currentTime);
+      else {
+        const value = level.value;
+        level.cancelScheduledValues(currentTime);
+        level.setValueAtTime(value, currentTime);
+      }
+      level.linearRampToValueAtTime(end, currentTime + duration);
+      return;
+    }
+    cancelAnimationFrame(volumeFrame);
+    const start = performance.now();
+    const from = audio.volume;
+    function fade(now) {
+      const progress = Math.min(1, (now - start) / (duration * 1000));
+      audio.volume = from + (end - from) * progress;
+      if (progress < 1) volumeFrame = requestAnimationFrame(fade);
+    }
+    volumeFrame = requestAnimationFrame(fade);
+  }
+
+  document.addEventListener('winter:voice-playing', event => {
+    if (voicePlaying === event.detail) return;
+    voicePlaying = event.detail;
+    fadeMusic(voicePlaying);
+    // Apple owns its embedded player. Keep its playback from talking over the
+    // recording, and restore the player for manual playback when it ends.
+    if (voicePlaying && frame.hasAttribute('src')) {
+      restoreEmbed = true;
+      frame.removeAttribute('src');
+    } else if (!voicePlaying && restoreEmbed) {
+      restoreEmbed = false;
+      if (!panel.hidden) loadPreview();
+    }
+  });
 
   function announce(message) { status.textContent = message; }
   function sync() {
     button.dataset.playing = String(playing);
     button.setAttribute('aria-pressed', String(playing));
-    button.setAttribute('aria-label', playing ? '暂停本机背景音乐' : '打开背景音乐与歌曲选择');
-    button.title = playing ? '暂停本机音乐' : '打开背景音乐';
+    button.setAttribute('aria-label', playing ? '暂停背景音乐' : '打开背景音乐与歌曲选择');
+    button.title = playing ? '暂停背景音乐' : '打开背景音乐';
+    prettyPreview?.setAttribute('aria-pressed', String(playing && audio.src === prettyURL));
   }
   function showPanel() {
     panel.hidden = false;
@@ -54,6 +122,7 @@
   function loadPreview() {
     // Delayed until the panel opens, so mainland visitors do not wait for
     // blocked overseas media before seeing the birthday home page.
+    if (voicePlaying) { restoreEmbed = true; return; }
     const track = tracks[currentSong];
     const url = 'https://embed.music.apple.com/us/song/' + track.id;
     if (frame.getAttribute('src') !== url) frame.src = url;
@@ -66,6 +135,7 @@
     officialLink.textContent = 'Apple Music 打开《' + track.title + '》';
     frame.title = 'Apple Music · ' + (track.artist || 'JVKE') + ' · ' + track.title;
     trackButtons.forEach(el => el.setAttribute('aria-pressed', String(el.dataset.winterSong === currentSong)));
+    if (prettyPreview) prettyPreview.hidden = currentSong !== 'pretty';
     const hasFile = localSources.has(currentSong);
     fileStatus.textContent = hasFile
       ? '已在这台设备选择《' + track.title + '》的音乐文件；右上角音符可以播放和暂停。'
@@ -82,27 +152,30 @@
     refresh(); sync(); showPanel();
     announce('已选择《' + tracks[id].title + '》。可点击官方试听或选择本机文件。');
   }
-  async function playLocal() {
-    if (!localSources.has(currentSong)) {
+  async function playMusic(target = localSources.get(currentSong)) {
+    if (!target) {
       showPanel();
       announce('请点 Apple Music 播放器里的播放键，或选择你有权使用的本机音频文件。');
       return;
     }
-    if (audio.paused) {
-      const target = localSources.get(currentSong);
+    if (audio.paused || audio.src !== target) {
       if (audio.src !== target) audio.src = target;
+      prepareMixer();
       try { await audio.play(); } catch (_) { showPanel(); announce('浏览器没有开始播放。请重新点击播放键。'); }
     } else {
       audio.pause();
     }
   }
 
-  audio.addEventListener('play', () => { playing = true; sync(); announce('正在播放本机音乐。'); });
+  audio.addEventListener('play', () => { playing = true; sync(); announce('正在播放背景音乐。'); });
   audio.addEventListener('pause', () => { playing = false; sync(); });
-  audio.addEventListener('error', () => { playing = false; sync(); showPanel(); announce('无法读取选中的音频格式，请更换文件。'); });
+  audio.addEventListener('error', () => { playing = false; sync(); showPanel(); announce('背景音乐暂时无法播放。可以选择 Apple Music 播放器或本机文件。'); });
+  prettyPreview?.addEventListener('click', () => void playMusic(prettyURL));
   button.addEventListener('click', () => {
     if (disposed) return;
-    if (localSources.has(currentSong)) { void playLocal(); return; }
+    if (playing) { audio.pause(); return; }
+    if (audio.src === prettyURL) { void playMusic(prettyURL); return; }
+    if (localSources.has(currentSong)) { void playMusic(); return; }
     if (panel.hidden) showPanel();
     else hidePanel();
   });
@@ -121,7 +194,7 @@
     audio.src = url;
     refresh();
     fileStatus.textContent = '已选择《' + tracks[currentSong].title + '》的本机音频，正在尝试播放。';
-    void playLocal();
+    void playMusic();
   });
   trackButtons.forEach(el => el.addEventListener('click', () => chooseSong(el.dataset.winterSong)));
   close.addEventListener('click', hidePanel);
@@ -132,6 +205,8 @@
     if (event.persisted) return;
     disposed = true;
     audio.pause();
+    cancelAnimationFrame(volumeFrame);
+    if (musicContext && musicContext.state !== 'closed') void musicContext.close().catch(() => {});
     localSources.forEach(url => URL.revokeObjectURL(url));
     localSources.clear();
   });
