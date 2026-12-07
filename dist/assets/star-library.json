@@ -1,0 +1,784 @@
+{
+  "schemaVersion": 1,
+  "title": "THINGS I KEEP FOR YOU",
+  "subtitle": "未寄出的星光",
+  "description": "有些话，想留在比时间更远的地方。",
+  "footer": "宇宙很大，慢慢看。",
+  "sourcePolicy": "作者、书名、译者、页码及来源链接仅在核对后填写；supplied 保留用户提供但尚未核实的署名信息。",
+  "entries": [
+    {
+      "id": "original-wish-1",
+      "body": "蜡烛会灭，你会有黑夜，但我会为你点灯。",
+      "category": "keepsake",
+      "origin": "original-four-stars",
+      "author": null,
+      "source": {
+        "title": null,
+        "translator": null,
+        "page": null,
+        "url": null,
+        "verification": "unverified",
+        "supplied": null
+      },
+      "color": "#dce8f7",
+      "position": {
+        "x": 0.735,
+        "y": 0.839,
+        "depth": 0.35
+      },
+      "hidden": false,
+      "kind": "text"
+    },
+    {
+      "id": "original-wish-2",
+      "body": "希望比起过去的时间，未来的日子里能够更幸福。",
+      "category": "keepsake",
+      "origin": "original-four-stars",
+      "author": null,
+      "source": {
+        "title": null,
+        "translator": null,
+        "page": null,
+        "url": null,
+        "verification": "unverified",
+        "supplied": null
+      },
+      "color": "#d9d8ee",
+      "position": {
+        "x": 0.634,
+        "y": 0.125,
+        "depth": 0.47
+      },
+      "hidden": false,
+      "kind": "text"
+    },
+    {
+      "id": "original-wish-3",
+      "body": "我希望你一切都好，希望所有俗套的祝福也都在你身上灵验。",
+      "category": "keepsake",
+      "origin": "original-four-stars",
+      "author": null,
+      "source": {
+        "title": null,
+        "translator": null,
+        "page": null,
+        "url": null,
+        "verification": "unverified",
+        "supplied": null
+      },
+      "color": "#f3e4c6",
+      "position": {
+        "x": 0.613,
+        "y": 0.651,
+        "depth": 0.59
+      },
+      "hidden": false,
+      "kind": "text"
+    },
+    {
+      "id": "original-wish-4",
+      "body": "但愿你的道路漫长，充满奇迹，充满发现。",
+      "category": "keepsake",
+      "origin": "original-four-stars",
+      "author": null,
+      "source": {
+        "title": null,
+        "translator": null,
+        "page": null,
+        "url": null,
+        "verification": "unverified",
+        "supplied": null
+      },
+      "color": "#dce8f7",
+      "position": {
+        "x": 1.496,
+        "y": 0.183,
+        "depth": 0.71
+      },
+      "hidden": false,
+      "kind": "text"
+    },
+    {
+      "id": "birth-and-tomorrows",
+      "body": "感谢你的出生，感谢你的存在，感谢你幸福健康地活着，明天依旧喜欢你，每天的明天，数不尽的明天。",
+      "category": "love",
+      "origin": "gwen-provided-2026-12-07",
+      "author": null,
+      "source": {
+        "title": null,
+        "translator": null,
+        "page": null,
+        "url": null,
+        "verification": "unverified",
+        "supplied": null
+      },
+      "color": "#d9d8ee",
+      "position": {
+        "x": 1.679,
+        "y": 0.82,
+        "depth": 0.83
+      },
+      "hidden": false,
+      "kind": "text"
+    },
+    {
+      "id": "stream-in-your-name",
+      "body": "请让你的爱和眼泪流入我生命里，侵蚀成以你为名的小溪吧。",
+      "category": "love",
+      "origin": "gwen-provided-2026-12-07",
+      "author": null,
+      "source": {
+        "title": null,
+        "translator": null,
+        "page": null,
+        "url": null,
+        "verification": "unverified",
+        "supplied": null
+      },
+      "color": "#f3e4c6",
+      "position": {
+        "x": 1.627,
+        "y": 0.36,
+        "depth": 0.35
+      },
+      "hidden": false,
+      "kind": "text"
+    },
+    {
+      "id": "mobius",
+      "body": "我们的缘分就像莫比乌斯环，无头无尾，无穷无尽。",
+      "category": "love",
+      "origin": "gwen-provided-2026-12-07",
+      "author": null,
+      "source": {
+        "title": null,
+        "translator": null,
+        "page": null,
+        "url": null,
+        "verification": "unverified",
+        "supplied": null
+      },
+      "color": "#dce8f7",
+      "position": {
+        "x": 2.651,
+        "y": 0.849,
+        "depth": 0.47
+      },
+      "hidden": false,
+      "kind": "text"
+    },
+    {
+      "id": "subjectively-love",
+      "body": "我没办法客观评价你，因为我主观爱你。",
+      "category": "love",
+      "origin": "gwen-provided-2026-12-07",
+      "author": null,
+      "source": {
+        "title": null,
+        "translator": null,
+        "page": null,
+        "url": null,
+        "verification": "unverified",
+        "supplied": null
+      },
+      "color": "#d9d8ee",
+      "position": {
+        "x": 2.74,
+        "y": 0.574,
+        "depth": 0.59
+      },
+      "hidden": false,
+      "kind": "text"
+    },
+    {
+      "id": "meant-to-meet",
+      "body": "你的出现是天意，是天命。",
+      "category": "love",
+      "origin": "gwen-provided-2026-12-07",
+      "author": null,
+      "source": {
+        "title": null,
+        "translator": null,
+        "page": null,
+        "url": null,
+        "verification": "unverified",
+        "supplied": null
+      },
+      "color": "#f3e4c6",
+      "position": {
+        "x": 2.901,
+        "y": 0.109,
+        "depth": 0.71
+      },
+      "hidden": false,
+      "kind": "text"
+    },
+    {
+      "id": "what-matters",
+      "body": "生命中最重要的东西我找到了。",
+      "category": "love",
+      "origin": "gwen-provided-2026-12-07",
+      "author": null,
+      "source": {
+        "title": null,
+        "translator": null,
+        "page": null,
+        "url": null,
+        "verification": "unverified",
+        "supplied": null
+      },
+      "color": "#dce8f7",
+      "position": {
+        "x": 3.449,
+        "y": 0.531,
+        "depth": 0.83
+      },
+      "hidden": false,
+      "kind": "text"
+    },
+    {
+      "id": "same-moon",
+      "body": "以前觉得千里共婵娟太过矫情，直到我和你相隔千里万里，我居然也抬头看向天空。",
+      "category": "memory",
+      "origin": "gwen-provided-2026-12-07",
+      "author": null,
+      "source": {
+        "title": null,
+        "translator": null,
+        "page": null,
+        "url": null,
+        "verification": "unverified",
+        "supplied": null
+      },
+      "color": "#d9d8ee",
+      "position": {
+        "x": 3.835,
+        "y": 0.123,
+        "depth": 0.35
+      },
+      "hidden": false,
+      "kind": "text"
+    },
+    {
+      "id": "seen-soul",
+      "body": "如果爱是看见灵魂，那天大地大，除你之外我不想要第二个人懂我。",
+      "category": "love",
+      "origin": "gwen-provided-2026-12-07",
+      "author": null,
+      "source": {
+        "title": null,
+        "translator": null,
+        "page": null,
+        "url": null,
+        "verification": "unverified",
+        "supplied": null
+      },
+      "color": "#f3e4c6",
+      "position": {
+        "x": 3.296,
+        "y": 0.328,
+        "depth": 0.47
+      },
+      "hidden": true,
+      "kind": "text"
+    },
+    {
+      "id": "your-years",
+      "body": "很荣幸，我占据了你最美好的年华。",
+      "category": "memory",
+      "origin": "gwen-provided-2026-12-07",
+      "author": null,
+      "source": {
+        "title": null,
+        "translator": null,
+        "page": null,
+        "url": null,
+        "verification": "unverified",
+        "supplied": null
+      },
+      "color": "#dce8f7",
+      "position": {
+        "x": 4.753,
+        "y": 0.408,
+        "depth": 0.59
+      },
+      "hidden": true,
+      "kind": "text"
+    },
+    {
+      "id": "give-to-now",
+      "body": "对未来真正的慷慨是把一切献给现在。",
+      "category": "time",
+      "origin": "gwen-provided-2026-12-07",
+      "author": null,
+      "source": {
+        "title": null,
+        "translator": null,
+        "page": null,
+        "url": null,
+        "verification": "unverified",
+        "supplied": null
+      },
+      "color": "#d9d8ee",
+      "position": {
+        "x": 4.787,
+        "y": 0.749,
+        "depth": 0.71
+      },
+      "hidden": false,
+      "kind": "text"
+    },
+    {
+      "id": "born-with-nothing",
+      "body": "人赤裸出生，谁得到什么都是赚到。",
+      "category": "life",
+      "origin": "gwen-provided-2026-12-07",
+      "author": null,
+      "source": {
+        "title": null,
+        "translator": null,
+        "page": null,
+        "url": null,
+        "verification": "unverified",
+        "supplied": null
+      },
+      "color": "#f3e4c6",
+      "position": {
+        "x": 4.493,
+        "y": 0.142,
+        "depth": 0.83
+      },
+      "hidden": false,
+      "kind": "text"
+    },
+    {
+      "id": "like-a-tree",
+      "body": "像一棵树一样，坚毅又旷然。",
+      "category": "growth",
+      "origin": "gwen-provided-2026-12-07",
+      "author": null,
+      "source": {
+        "title": null,
+        "translator": null,
+        "page": null,
+        "url": null,
+        "verification": "unverified",
+        "supplied": null
+      },
+      "color": "#dce8f7",
+      "position": {
+        "x": 5.389,
+        "y": 0.222,
+        "depth": 0.35
+      },
+      "hidden": false,
+      "kind": "text"
+    },
+    {
+      "id": "your-hands",
+      "body": "不要相信掌纹的走向，要相信双手攥拳的力量。",
+      "category": "freedom",
+      "origin": "gwen-provided-2026-12-07",
+      "author": null,
+      "source": {
+        "title": null,
+        "translator": null,
+        "page": null,
+        "url": null,
+        "verification": "unverified",
+        "supplied": null
+      },
+      "color": "#d9d8ee",
+      "position": {
+        "x": 5.466,
+        "y": 0.534,
+        "depth": 0.47
+      },
+      "hidden": false,
+      "kind": "text"
+    },
+    {
+      "id": "desire-and-destiny",
+      "body": "灵魂的欲望是命运的先知，直面自己的野心，任由它带你下出重围，过上你想过的生活。",
+      "category": "freedom",
+      "origin": "gwen-provided-2026-12-07",
+      "author": null,
+      "source": {
+        "title": null,
+        "translator": null,
+        "page": null,
+        "url": null,
+        "verification": "unverified",
+        "supplied": null
+      },
+      "color": "#f3e4c6",
+      "position": {
+        "x": 5.564,
+        "y": 0.853,
+        "depth": 0.59
+      },
+      "hidden": false,
+      "kind": "text"
+    },
+    {
+      "id": "small-and-brave",
+      "body": "弱小和勇敢同时出现，我们称其为坚韧。",
+      "category": "growth",
+      "origin": "gwen-provided-2026-12-07",
+      "author": null,
+      "source": {
+        "title": null,
+        "translator": null,
+        "page": null,
+        "url": null,
+        "verification": "unverified",
+        "supplied": null
+      },
+      "color": "#dce8f7",
+      "position": {
+        "x": 6.326,
+        "y": 0.149,
+        "depth": 0.71
+      },
+      "hidden": false,
+      "kind": "text"
+    },
+    {
+      "id": "leaves-and-roots",
+      "body": "晴天长叶子，下雨长树根。",
+      "category": "growth",
+      "origin": "gwen-provided-2026-12-07",
+      "author": null,
+      "source": {
+        "title": null,
+        "translator": null,
+        "page": null,
+        "url": null,
+        "verification": "unverified",
+        "supplied": null
+      },
+      "color": "#d9d8ee",
+      "position": {
+        "x": 6.504,
+        "y": 0.809,
+        "depth": 0.83
+      },
+      "hidden": false,
+      "kind": "text"
+    },
+    {
+      "id": "sensitivity",
+      "body": "亲爱的，敏感和惶惑是天赋，说明你不会麻木。",
+      "category": "growth",
+      "origin": "gwen-provided-2026-12-07",
+      "author": null,
+      "source": {
+        "title": null,
+        "translator": null,
+        "page": null,
+        "url": null,
+        "verification": "unverified",
+        "supplied": null
+      },
+      "color": "#f3e4c6",
+      "position": {
+        "x": 6.686,
+        "y": 0.418,
+        "depth": 0.35
+      },
+      "hidden": false,
+      "kind": "text"
+    },
+    {
+      "id": "tears-and-courage",
+      "body": "频繁流泪也不会妨碍任何人成为勇敢的大人。",
+      "category": "growth",
+      "origin": "gwen-provided-2026-12-07",
+      "author": null,
+      "source": {
+        "title": null,
+        "translator": null,
+        "page": null,
+        "url": null,
+        "verification": "unverified",
+        "supplied": null
+      },
+      "color": "#dce8f7",
+      "position": {
+        "x": 7.852,
+        "y": 0.338,
+        "depth": 0.47
+      },
+      "hidden": false,
+      "kind": "text"
+    },
+    {
+      "id": "towards-spring",
+      "body": "祝你逃出苦难向春山，所有的潮湿和荆棘都是通往明天的铺垫。",
+      "category": "books",
+      "origin": "gwen-provided-2026-12-07",
+      "author": null,
+      "source": {
+        "title": null,
+        "translator": null,
+        "page": null,
+        "url": null,
+        "verification": "unverified",
+        "supplied": {
+          "author": "顾乔生",
+          "title": "我偏爱这人间荒芜"
+        }
+      },
+      "color": "#d9d8ee",
+      "position": {
+        "x": 7.367,
+        "y": 0.591,
+        "depth": 0.59
+      },
+      "hidden": false,
+      "kind": "text"
+    },
+    {
+      "id": "another-dawn",
+      "body": "亲爱的朋友，人生永远柳暗花明，正如曹雪芹的句子，开不完春柳春花满花楼，生命真是美丽，让我们珍爱每一个朝阳再起的明天。",
+      "category": "books",
+      "origin": "gwen-provided-2026-12-07",
+      "author": null,
+      "source": {
+        "title": null,
+        "translator": null,
+        "page": null,
+        "url": null,
+        "verification": "unverified",
+        "supplied": {
+          "author": "三毛",
+          "title": "挑一枝雾也是很好的"
+        }
+      },
+      "color": "#f3e4c6",
+      "position": {
+        "x": 7.71,
+        "y": 0.745,
+        "depth": 0.71
+      },
+      "hidden": false,
+      "kind": "text"
+    },
+    {
+      "id": "good-weather",
+      "body": "愿你遇见好天气，你的真诚上铺满了星星。",
+      "category": "books",
+      "origin": "gwen-provided-2026-12-07",
+      "author": null,
+      "source": {
+        "title": null,
+        "translator": null,
+        "page": null,
+        "url": null,
+        "verification": "unverified",
+        "supplied": {
+          "author": "圣，艾克苏佩里",
+          "title": "夜航"
+        }
+      },
+      "color": "#dce8f7",
+      "position": {
+        "x": 8.821,
+        "y": 0.429,
+        "depth": 0.83
+      },
+      "hidden": false,
+      "kind": "text"
+    },
+    {
+      "id": "better-than-imagined",
+      "body": "那我祝你万事顺意吧，万事顺意的意思就是一切结果都比你当初想象的还要好一点点。",
+      "category": "books",
+      "origin": "gwen-provided-2026-12-07",
+      "author": null,
+      "source": {
+        "title": null,
+        "translator": null,
+        "page": null,
+        "url": null,
+        "verification": "unverified",
+        "supplied": {
+          "author": "八月长安",
+          "title": "你好旧时光"
+        }
+      },
+      "color": "#d9d8ee",
+      "position": {
+        "x": 8.539,
+        "y": 0.877,
+        "depth": 0.35
+      },
+      "hidden": false,
+      "kind": "text"
+    },
+    {
+      "id": "a-place-to-rest",
+      "body": "往后的日子希望你总能找到一处可以安心停靠的地方，不必时时绷紧神经。",
+      "category": "books",
+      "origin": "gwen-provided-2026-12-07",
+      "author": null,
+      "source": {
+        "title": null,
+        "translator": null,
+        "page": null,
+        "url": null,
+        "verification": "unverified",
+        "supplied": {
+          "author": "玛丽·奥利弗",
+          "title": "去爱那可爱的事物"
+        }
+      },
+      "color": "#f3e4c6",
+      "position": {
+        "x": 8.912,
+        "y": 0.231,
+        "depth": 0.47
+      },
+      "hidden": false,
+      "kind": "text"
+    },
+    {
+      "id": "kept-home-photo-poem",
+      "body": "像阵风掠过就无踪影\n像束光温暖地照耀你",
+      "category": "memory",
+      "origin": "preserved-home-writing",
+      "author": null,
+      "source": {
+        "title": null,
+        "translator": null,
+        "page": null,
+        "url": null,
+        "verification": "unverified",
+        "supplied": null
+      },
+      "color": "#dce8f7",
+      "position": {
+        "x": 9.475,
+        "y": 0.631,
+        "depth": 0.59
+      },
+      "hidden": false,
+      "kind": "text"
+    },
+    {
+      "id": "kept-home-photo-bay-caption",
+      "body": "The wind on Dong’ao Island was so strong, I found myself leaning right into your arms.",
+      "category": "memory",
+      "origin": "preserved-home-writing",
+      "author": null,
+      "source": {
+        "title": null,
+        "translator": null,
+        "page": null,
+        "url": null,
+        "verification": "unverified",
+        "supplied": null
+      },
+      "color": "#d9d8ee",
+      "position": {
+        "x": 9.58,
+        "y": 0.382,
+        "depth": 0.71
+      },
+      "hidden": false,
+      "kind": "text"
+    },
+    {
+      "id": "kept-home-photo-letter",
+      "body": "I wish we had more photos of us already, and I know we’ll take many more in the years to come.",
+      "category": "memory",
+      "origin": "preserved-home-writing",
+      "author": null,
+      "source": {
+        "title": null,
+        "translator": null,
+        "page": null,
+        "url": null,
+        "verification": "unverified",
+        "supplied": null
+      },
+      "color": "#f3e4c6",
+      "position": {
+        "x": 9.542,
+        "y": 0.176,
+        "depth": 0.83
+      },
+      "hidden": false,
+      "kind": "text"
+    },
+    {
+      "id": "quiet-sky-1",
+      "body": "",
+      "category": "quiet",
+      "origin": "reserved-silence",
+      "author": null,
+      "source": {
+        "title": null,
+        "translator": null,
+        "page": null,
+        "url": null,
+        "verification": "unverified",
+        "supplied": null
+      },
+      "color": "#dce8f7",
+      "position": {
+        "x": 10.683,
+        "y": 0.576,
+        "depth": 0.35
+      },
+      "hidden": false,
+      "kind": "silent"
+    },
+    {
+      "id": "quiet-sky-2",
+      "body": "",
+      "category": "quiet",
+      "origin": "reserved-silence",
+      "author": null,
+      "source": {
+        "title": null,
+        "translator": null,
+        "page": null,
+        "url": null,
+        "verification": "unverified",
+        "supplied": null
+      },
+      "color": "#d9d8ee",
+      "position": {
+        "x": 10.539,
+        "y": 0.86,
+        "depth": 0.47
+      },
+      "hidden": false,
+      "kind": "silent"
+    },
+    {
+      "id": "quiet-sky-3",
+      "body": "",
+      "category": "quiet",
+      "origin": "reserved-silence",
+      "author": null,
+      "source": {
+        "title": null,
+        "translator": null,
+        "page": null,
+        "url": null,
+        "verification": "unverified",
+        "supplied": null
+      },
+      "color": "#f3e4c6",
+      "position": {
+        "x": 10.594,
+        "y": 0.34,
+        "depth": 0.59
+      },
+      "hidden": false,
+      "kind": "silent"
+    }
+  ]
+}

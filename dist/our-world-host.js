@@ -80,11 +80,10 @@ function resumeBackground(restorePosition = true) {
   delete document.body.dataset.ourWorldSettled;
   if (cosmos.open)
     cosmos.dataset.motion = shell.dataset.motion === "off" ? "off" : "on";
-  const photos = document.getElementById("home-photographs");
   document
     .getElementById("night-bloom-frame")
     ?.contentWindow?.winterBloom?.setActive(
-      shell.dataset.page === "home" && !photos?.open,
+      shell.dataset.page === "home" && !cosmos.open,
     );
   if (restore && restorePosition) {
     document.title = restore.title;

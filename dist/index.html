@@ -24,16 +24,16 @@
   <link rel="stylesheet" href="interactive-finale.css?v=living-scenes-1">
   <link rel="stylesheet" href="portrait-coverflow.css?v=coverflow-3d-20261118-2">
   <link rel="stylesheet" href="gwen-handwriting-phone.css?v=living-scenes-1">
-  <link rel="stylesheet" href="cosmos-chapter.css?v=art-touch-20261116">
+  <link rel="stylesheet" href="cosmos-chapter.css?v=starlight-20261207-1">
   <link rel="stylesheet" href="gesture-controls.css?v=gesture-01">
-  <link rel="stylesheet" href="winter-refinement.css?v=living-scenes-1">
+  <link rel="stylesheet" href="winter-refinement.css?v=starlight-20261207-1">
   <link rel="stylesheet" href="living-water.css?v=depth-20261122">
   <link rel="stylesheet" href="cake-five-candles.css?v=cake-scene-stable">
   <link rel="stylesheet" href="journey-coverflow.css?v=about-journey">
   <link rel="stylesheet" href="journey-sticky-story.css?v=reading-path-1">
   <link rel="stylesheet" href="about-entry.css?v=reading-path-1">
   <link rel="stylesheet" href="cosmos-glass-album.css?v=living-scenes-1">
-  <link rel="stylesheet" href="gallery.css?v=chapter-navigation-1">
+  <link rel="stylesheet" href="gallery.css?v=starlight-20261207-1">
   <link rel="stylesheet" href="ambient.css?v=living-scenes-1">
   <script src="app.js?v=chapter-navigation-1" defer></script>
   <script src="cake-scene.js?v=cake-scene-stable-2" defer></script>
@@ -47,21 +47,24 @@
   <script src="portrait-coverflow.js?v=ipad-touch-20261118" defer></script>
   <script src="about-entry.js?v=reading-path-1" defer></script>
   <script src="gwen-handwriting-phone.js?v=living-scenes-1" defer></script>
-  <script src="cosmos-chapter.js?v=living-scenes-1" defer></script>
+  <script src="cosmos-chapter.js?v=starlight-20261207-1" defer></script>
   <script src="cosmos-glass-album.js?v=living-gallery-20261122-2" defer></script>
   <script src="gesture-controls.js?v=our-world-lifecycle-1" defer></script>
   <script src="creator-studio.js?v=cake-scene-stable" defer></script>
   <script src="cake-five-candles.js?v=cake-scene-stable" defer></script>
-  <script src="ambient.js?v=living-scenes-1" defer></script>
+  <script src="ambient.js?v=starlight-20261207-1" defer></script>
   <link rel="stylesheet" href="cinematic-scenes.css?v=winter-world-1">
   <script src="cinematic-scenes.js?v=winter-world-1" defer></script>
-  <link rel="stylesheet" href="winter-film.css?v=living-scenes-1">
-  <link rel="stylesheet" href="night-bloom.css?v=chapter-navigation-1">
-  <script src="winter-film.js?v=living-scenes-1" defer></script>
+  <link rel="stylesheet" href="winter-film.css?v=starlight-20261207-1">
+  <link rel="stylesheet" href="night-bloom.css?v=starlight-20261207-1">
+  <script src="winter-film.js?v=starlight-20261207-1" defer></script>
   <script src="scene-transitions.js?v=1" defer></script>
-  <script type="module" src="night-bloom-host.js?v=chapter-navigation-2"></script>
-  <link rel="stylesheet" href="our-world-integration.css?v=chapter-navigation-1">
-  <script type="module" src="our-world-host.js?v=chapter-navigation-1"></script>
+  <script type="module" src="night-bloom-host.js?v=starlight-20261207-1"></script>
+  <link rel="stylesheet" href="our-world-integration.css?v=starlight-20261207-1">
+  <script type="module" src="our-world-host.js?v=starlight-20261207-1"></script>
+  <link rel="stylesheet" href="star-library.css?v=1">
+  <script type="module" src="star-library.js?v=1"></script>
+  <script src="navigation-feedback.js?v=1" defer></script>
 </head>
 <body>
   <a class="skip-link" href="#page-content">跳到主要内容</a>
@@ -86,7 +89,7 @@
           <span class="chapter-nav-label">Home<small>夜间花海</small></span>
         </button>
         <button type="button" role="tab" id="tab-about" aria-controls="panel-about" aria-selected="false" tabindex="-1" data-page="about">
-          <span class="chapter-nav-label">About me<small>关于你的故事</small></span>
+          <span class="chapter-nav-label">About Me<small>关于你的故事</small></span>
         </button>
         <button type="button" role="tab" id="tab-destination" aria-controls="panel-destination" aria-selected="false" tabindex="-1" data-page="destination">
           <span class="chapter-nav-label">Destination<small>生日与来信</small></span>
@@ -96,10 +99,6 @@
         </button>
       </nav>
       <div class="header-actions">
-      <button type="button" id="home-photos-toggle" class="home-photos-toggle" aria-label="查看我们一起走过的风景和四张照片" aria-haspopup="dialog" aria-controls="home-photographs" title="摄影展品">
-        <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="m4 17 5-5 4 4 2-2 5 4"/><circle cx="16" cy="9" r="1.5"/></svg>
-        <span class="action-label">照片</span>
-      </button>
       <button type="button" id="winter-music-toggle" class="winter-music-toggle" aria-label="播放背景音乐" aria-pressed="false" aria-expanded="false" aria-controls="winter-music-panel" title="播放音乐" data-playing="false">
         <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 18V6l11-2v12"/><path d="M9 8 20 6"/><ellipse cx="6" cy="18" rx="3" ry="2"/><ellipse cx="17" cy="16" rx="3" ry="2"/></svg>
         <span class="action-label">音乐</span>
@@ -144,61 +143,6 @@
       <section class="page-panel home-panel" id="panel-home" role="tabpanel" aria-labelledby="tab-home" tabindex="0">
         <iframe id="night-bloom-frame" title="WINTER — 可触摸的夜间花海" data-src="night-bloom.html?v=1"></iframe>
       </section>
-
-      <dialog class="home-photographs" id="home-photographs" aria-label="摄影展品">
-        <button class="home-photographs-close" type="button" aria-label="返回夜间花海" autofocus>×</button>
-        <p class="home-photo-poem">像阵风掠过就无踪影<br>像束光温暖地照耀你</p>
-        <section class="home-photo-section home-photo-landscapes" id="home-photo-landscapes" aria-labelledby="home-photo-landscapes-title">
-          <div class="home-photo-landscape-content">
-            <h2 id="home-photo-landscapes-title">一起走过的风景</h2>
-            <div class="home-photo-window" id="home-photo-landscape-prints" data-print-surface>
-              <button class="home-photo-print home-photo-bay" type="button" data-photo="bay" aria-label="查看东澳岛海湾原图" disabled>
-                <img src="assets/home/bay-original.jpeg" alt="东澳岛的海湾、远山与灰蓝色的天空" width="1525" height="1016" fetchpriority="low" decoding="async" draggable="false">
-                <span class="home-photo-error" role="status" hidden>海湾照片加载失败，请刷新后重试。</span>
-              </button>
-              <button class="home-photo-print home-photo-road" type="button" data-photo="road" aria-label="查看海边路上的回头照原图" disabled inert>
-                <img src="assets/home/road-original.jpeg" alt="走在海边路上的 Winter 回过头，身后是树林与天空" width="2048" height="1152" fetchpriority="low" decoding="async" draggable="false">
-                <span class="home-photo-error" role="status" hidden>回头照加载失败，请刷新后重试。</span>
-              </button>
-            </div>
-            <p class="home-photo-bay-caption" lang="en">The wind on Dong’ao Island was so strong, I found myself leaning right into your arms.</p>
-            <div class="home-photo-print-controls" role="group" aria-label="风景照片切换">
-              <button type="button" data-print-step="-1" aria-controls="home-photo-landscape-prints" aria-label="上一张照片" disabled><span aria-hidden="true">←</span></button>
-              <span>左右滑动切换</span>
-              <button type="button" data-print-step="1" aria-controls="home-photo-landscape-prints" aria-label="下一张照片"><span aria-hidden="true">→</span></button>
-            </div>
-          </div>
-        </section>
-
-        <section class="home-photo-section home-photo-moment" id="home-photo-moment" aria-labelledby="home-photo-moment-title">
-          <div class="home-photo-moment-content">
-            <h2 id="home-photo-moment-title" lang="en">Our moment</h2>
-            <div class="home-photo-couple-frame" data-print-surface>
-              <button class="home-photo-print home-photo-couple" type="button" data-photo="couple" aria-label="查看我们的夜景合照原图" disabled>
-                <img src="assets/home/couple-original.jpeg" alt="夜色里，Winter 与 Gwen 的双人合照" width="1920" height="1080" fetchpriority="low" decoding="async" draggable="false">
-                <span class="home-photo-error" role="status" hidden>夜景合照加载失败，请刷新后重试。</span>
-              </button>
-            </div>
-            <div class="home-photo-postscript">
-              <div class="home-photo-sand-frame" data-print-surface>
-                <button class="home-photo-print home-photo-sand" type="button" data-photo="sand" aria-label="查看沙滩上的手写字迹原图" disabled>
-                  <img src="assets/home/sand-original.jpeg" alt="沙滩上的真实手写字迹" width="2048" height="1152" fetchpriority="low" decoding="async" draggable="false">
-                  <span class="home-photo-error" role="status" hidden>沙滩照片加载失败，请刷新后重试。</span>
-                </button>
-              </div>
-              <div class="home-photo-goodbye" lang="en">
-                <p class="home-photo-letter">I wish we had more photos of us already, and I know we’ll take many more in the years to come.</p>
-                <p class="home-photo-subtitle">A little universe made for you.</p>
-                <button class="home-photo-enter" id="home-photo-enter" type="button">Enter Winter’s World <span aria-hidden="true">↗</span></button>
-              </div>
-            </div>
-          </div>
-        </section>
-      </dialog>
-      <dialog class="home-photo-viewer" id="home-photo-viewer" aria-label="查看摄影原图">
-        <button class="home-photo-viewer-close" type="button" aria-label="关闭照片" autofocus>×</button>
-        <img alt="">
-      </dialog>
 
       <section class="page-panel about-panel" id="panel-about" role="tabpanel" aria-labelledby="tab-about" tabindex="0" hidden>
         <div class="album-corner-mark" aria-hidden="true"><span>THE WINTER COLLECTION</span><span>VOL. 25 · A NEW CHAPTER</span></div>
@@ -393,12 +337,8 @@
             <button type="button" class="back-to-envelope" id="back-to-envelope"><span aria-hidden="true">↶</span> 回到信封</button>
           </header>
           <div class="memory-layout">
-            <figure class="letter-lake">
-              <picture class="memory-backdrop"><source media="(max-width: 760px)" srcset="assets/memory-natural-small.webp"><img src="assets/memory-natural.webp" width="1536" height="1024" alt="群山与草地之间的湖泊" decoding="async"></picture>
-              <figcaption>轻点湖面，可以看见水纹。</figcaption>
-            </figure>
             <div class="country-selector" role="group" aria-label="选择一个国家，读纸条">
-              <button type="button" class="country-button" id="country-uk" data-country="uk" aria-pressed="false" aria-controls="memory-uk"><span class="flag-frame"><img src="assets/flag-uk.svg" width="120" height="60" alt="英国国旗"></span><span class="country-name">UnitedKindom</span></button>
+              <button type="button" class="country-button" id="country-uk" data-country="uk" aria-pressed="false" aria-controls="memory-uk"><span class="flag-frame"><img src="assets/flag-uk.svg" width="120" height="60" alt="英国国旗"></span><span class="country-name">United Kingdom</span></button>
               <button type="button" class="country-button" id="country-china" data-country="china" aria-pressed="false" aria-controls="memory-china"><span class="flag-frame"><img src="assets/flag-china.svg" width="120" height="80" alt="中国国旗"></span><span class="country-name">CHINA</span></button>
               <p class="country-hint">选一个地方，<br>读一段想对你说的话。</p>
             </div>
@@ -409,7 +349,7 @@
                 <p class="memory-signature">With love, Gwen.</p><p class="memory-note-counter" id="china-note-counter">1 / 3 · 轻点纸条继续</p>
               </article>
               <article class="memory-note uk-note" id="memory-uk" role="button" tabindex="0" aria-label="英国的纸条，第1张，共3张，点击翻页" aria-describedby="uk-letter-text uk-note-counter" hidden>
-                <span class="masking-tape" aria-hidden="true"></span><p class="memory-place" id="memory-uk-title">UnitedKindom</p>
+                <span class="masking-tape" aria-hidden="true"></span><p class="memory-place" id="memory-uk-title">United Kingdom</p>
                 <p class="memory-letter-text" id="uk-letter-text">我自认为我是超级珍惜时间之人，我太怕时间流逝，我太怕我什么也没做，所以我每天给自己塞满了日程，但当你在我旁边的时候，什么都没做的我竟然觉得自己赚了</p>
                 <p class="memory-signature">With love, Gwen.</p><p class="memory-note-counter" id="uk-note-counter">1 / 3 · 轻点纸条继续</p>
               </article>
@@ -534,20 +474,28 @@
       <div class="cosmos-particle-pair" aria-hidden="true"><i></i><i></i></div>
       <h2 id="cosmos-intro-title"><span style="--step:0">宇宙已经138亿岁了，</span><span style="--step:1">我们只是其中两粒微尘。</span><span style="--step:2">飘了很久很久，</span><span style="--step:3">才刚好遇见。</span></h2>
       <p class="cosmos-intro-foot">Somewhere in this wide universe, there was you.</p>
-      <button class="cosmos-continue" id="cosmos-to-stars" type="button">收集散落在星空里的祝福 <span aria-hidden="true">✦</span></button>
+      <button class="cosmos-continue" id="cosmos-to-stars" type="button">去未寄出的星光 <span aria-hidden="true">↗</span></button>
     </section>
     <section id="cosmos-blessings" class="cosmos-stage cosmos-stage-stars" aria-labelledby="cosmos-stars-title">
-      <p class="cosmos-overline">FOUR STARS, FOUR LITTLE WISHES</p>
-      <h2 id="cosmos-stars-title" style="font:400 clamp(23px,3.6vw,42px)/1.5 var(--cn-serif);margin:0">在星光里，留几句话给你。</h2>
-      <p class="constellation-hint">轻点四颗星星，看看我想对你说的话</p>
-      <div class="constellation-map" role="group" aria-label="四颗可以点击的祝福星星">
-        <button class="cosmos-star" type="button" data-wish="0" style="--x:21%;--y:28%" aria-label="第一颗祝福星星"></button>
-        <button class="cosmos-star" type="button" data-wish="1" style="--x:76%;--y:20%" aria-label="第二颗祝福星星"></button>
-        <button class="cosmos-star" type="button" data-wish="2" style="--x:39%;--y:73%" aria-label="第三颗祝福星星"></button>
-        <button class="cosmos-star" type="button" data-wish="3" style="--x:83%;--y:68%" aria-label="第四颗祝福星星"></button>
+      <div class="star-library" id="star-library" data-state="loading">
+        <div class="library-environment" aria-hidden="true">
+          <picture class="library-distance"><source media="(max-width:700px)" srcset="assets/winter-v2/cosmos/portrait.webp"><img src="assets/winter-v2/cosmos/still.webp" alt="" decoding="async"></picture>
+          <picture class="library-nebula"><source media="(max-width:700px)" srcset="assets/winter-v2/cosmos/portrait-middle.webp"><img src="assets/winter-v2/cosmos/middle.webp" alt="" decoding="async"></picture>
+          <picture class="library-ridge"><source media="(max-width:700px)" srcset="assets/winter-v2/cosmos/portrait-near.webp"><img src="assets/winter-v2/cosmos/near.webp" alt="" decoding="async"></picture>
+          <div class="library-exposure"></div>
+        </div>
+        <canvas id="library-sky" aria-hidden="true"></canvas>
+        <header class="library-heading"><p>THINGS I KEEP FOR YOU</p><h2 id="cosmos-stars-title">未寄出的星光</h2><p class="library-dedication">有些话，想留在比时间更远的地方。</p></header>
+        <div class="library-field" id="library-field" role="region" aria-label="未寄出的星光，轻触微亮的星，横向轻划探索更远处"></div>
+        <div class="library-reading-veil" aria-hidden="true"></div>
+        <article class="library-reader" id="library-reader" aria-label="星光中的文字" hidden>
+          <header><span id="library-reading-category"></span><button type="button" id="library-reader-close">收起 <span aria-hidden="true">↘</span></button></header>
+          <p class="library-reading-body" id="library-reading-body" tabindex="-1"></p><p class="library-reading-source" id="library-reading-source"></p>
+        </article>
+        <p class="library-load-status" id="library-load-status" role="status">星光正在抵达…</p><button type="button" class="library-retry" id="library-retry" hidden>再等一次星光</button>
+        <footer class="library-footer"><span>宇宙很大，慢慢看。</span><nav aria-label="自由离开星光"><button type="button" id="cosmos-to-apod">星空影像 ↗</button><button type="button" id="library-to-gallery">相册 ↗</button></nav></footer>
+        <p class="sr-only" id="library-live" aria-live="polite"></p>
       </div>
-      <p class="cosmos-quote" id="cosmos-wish-text" role="status" aria-live="polite">选一颗星星，让祝福慢慢亮起来。</p>
-      <button class="cosmos-continue" id="cosmos-to-apod" type="button">再看看你出生那一天的宇宙 <span aria-hidden="true">✧</span></button>
     </section>
     <section id="cosmos-apod" class="cosmos-stage cosmos-stage-apod" aria-labelledby="cosmos-apod-title">
       <p class="cosmos-overline">NASA · ASTRONOMY PICTURE OF THE DAY</p>
@@ -693,7 +641,7 @@
       <a class="world-section-brand" href="#home" data-world-route="home">WINTER.</a>
       <nav class="world-chapter-nav" aria-label="网站四个主板块">
         <button type="button" data-world-route="home"><span class="chapter-nav-label">Home<small>夜间花海</small></span></button>
-        <button type="button" data-world-route="about"><span class="chapter-nav-label">About me<small>关于你的故事</small></span></button>
+        <button type="button" data-world-route="about"><span class="chapter-nav-label">About Me<small>关于你的故事</small></span></button>
         <button type="button" data-world-route="destination"><span class="chapter-nav-label">Destination<small>生日与来信</small></span></button>
         <button type="button" aria-current="page" data-world-current><span class="chapter-nav-label">Our World<small>一起看世界</small></span></button>
       </nav>

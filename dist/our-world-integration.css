@@ -79,6 +79,7 @@
   height: 1px;
   background: currentColor;
 }
+.world-chapter-nav [aria-current="page"] { font-weight:600; }
 .world-section-return {
   display: inline-flex;
   align-items: center;

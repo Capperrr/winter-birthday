@@ -22,16 +22,6 @@
 .cosmos-continue{display:inline-flex;align-items:center;justify-content:center;gap:12px;min-height:48px;margin-top:38px;padding:12px 25px;border:1px solid #cfc5b6a3;border-radius:32px;color:#efece4;background:linear-gradient(120deg,#798ba52f,#b8a2a321);font:400 12px/1.5 var(--cn-serif);cursor:pointer;transition:transform .2s,background .2s,box-shadow .2s}
 .cosmos-continue:active{transform:scale(.96)}
 .cosmos-continue:hover{background:#fff2;box-shadow:0 5px 22px #d6c9cc29}
-.cosmos-stage-stars .cosmos-quote{margin:20px auto 0;min-height:112px;max-width:680px;color:#f3eddd;font:400 clamp(17px,2.3vw,28px)/1.9 var(--cn-serif);animation:cosmos-write .6s ease both}
-.cosmos-stage-stars .cosmos-quote[hidden]{display:none}
-.constellation-map{position:relative;width:min(900px,100%);height:clamp(320px,46vh,460px);margin:7px auto 0;border:1px solid #e9e4d713;border-radius:50%;background:radial-gradient(ellipse at 46% 51%,#e3d3f215,transparent 65%)}
-.constellation-map::before{content:"";position:absolute;inset:15% 14%;border:1px dashed #cad4e41f;border-radius:50%;transform:rotate(-15deg)}
-.cosmos-star{position:absolute;top:var(--y);left:var(--x);width:56px;height:56px;display:grid;place-items:center;transform:translate(-50%,-50%);border:0;color:#fff3d9;background:transparent;cursor:pointer;touch-action:manipulation;filter:drop-shadow(0 0 6px #f1dfbf)}
-.cosmos-star::before{content:"";position:absolute;inset:15px;border-radius:50%;background:#e6e4e6;box-shadow:0 0 19px 4px #b6c3ef9c}
-.cosmos-star::after{content:"✦";position:relative;font:28px/1 Georgia,serif;text-shadow:0 0 22px #fff9dd;transition:transform .3s}
-.cosmos-star:active::after,.cosmos-star:hover::after{transform:scale(1.4)}
-.cosmos-star.is-lit::before{box-shadow:0 0 24px 7px #ffe0a6bb}
-.constellation-hint{margin:8px 0 0;color:#a7b2c9;font:12px/1.5 var(--cn-serif);letter-spacing:1px}
 .cosmos-stage-apod{background:linear-gradient(175deg,#101426bd,#090b16e8);padding-top:clamp(70px,9vh,100px)}
 .cosmos-stage-apod h2{margin:0;font:400 clamp(44px,7vw,98px)/1.2 'Cormorant Garamond',Georgia,serif;color:#e5e1da;letter-spacing:1px}
 .cosmos-stage-apod h3{margin:10px 0 30px;color:#e0d1bb;font:400 clamp(17px,2.3vw,30px)/1.55 var(--cn-serif)}

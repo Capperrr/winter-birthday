@@ -28,6 +28,7 @@
     afterword: { tone:'paper', focus:'18% 50%', fallback:'assets/home/bay-original.jpeg', planes:[['distance','assets/home/bay-original.jpeg',.13]] },
     finale: layered('childhood','paper','50% 46%'),
     universe: layered('cosmos','midnight','56% 45%'),
+    starlight: { tone:'midnight', local:true, planes:[] },
     gallery: layered('cosmos','midnight','56% 45%'),
     creator: layered('studio','midnight','50% 48%'),
     closing: layered('closing','dusk','50% 47%')
@@ -58,7 +59,7 @@
 
   const quiet = () => reduced.matches || shell.dataset.motion === 'off';
   function currentKey() {
-    if (cosmos.open) return ({'cosmos-gallery':'gallery','cosmos-creator':'creator','cosmos-closing':'closing'})[stage] || 'universe';
+    if (cosmos.open) return ({'cosmos-blessings':'starlight','cosmos-gallery':'gallery','cosmos-creator':'creator','cosmos-closing':'closing'})[stage] || 'universe';
     if (shell.dataset.page === 'home') return 'home';
     if (shell.dataset.page === 'about') {
       if (about.dataset.aboutMode === 'intro') return 'about';

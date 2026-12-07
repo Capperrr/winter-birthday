@@ -2,17 +2,14 @@
  'use strict';
  const dialog=document.getElementById('winter-cosmos-dialog');
  if(!dialog)return;
+ // A native dialog inside a hidden route still has zero layout dimensions.
+ // Keep this independent epilogue outside Destination's display:none panel.
+ if(dialog.parentElement!==document.body)document.body.append(dialog);
  const root=document.getElementById('cosmos-root');
  const canvas=document.getElementById('cosmos-stars');
  const ctx=canvas.getContext('2d',{alpha:true});
  const reduced=window.matchMedia?.('(prefers-reduced-motion:reduce)');
  const stages=['cosmos-intro','cosmos-blessings','cosmos-apod','cosmos-gallery','cosmos-creator','cosmos-closing'].map(id=>document.getElementById(id));
- const wishes=[
-   '蜡烛会灭，你会有黑夜，但我会为你点灯。',
-   '希望比起过去的时间，未来的日子里能够更幸福。',
-   '我希望你一切都好，希望所有俗套的祝福也都在你身上灵验。',
-   '但愿你的道路漫长，充满奇迹，充满发现。'
- ];
  const photos=[
    ['Breathe in the blue','海风与晴天'],
    ['Last light','日落之前'],
@@ -74,7 +71,7 @@
  document.getElementById('cosmos-lightbox-next').addEventListener('click',()=>openPhoto(selected+1));
  preview.addEventListener('click',e=>{if(e.target===preview)closePhoto()});
  function showStage(n, commitTransition=false){
-   const names=['universe','universe','universe','gallery','creator','closing'];
+   const names=['universe','starlight','universe','gallery','creator','closing'];
    if (!commitTransition && window.WINTER_TRANSITIONS && stages[current].classList.contains('is-active')) {
      return window.WINTER_TRANSITIONS.navigate({
        from:names[current],to:names[n],element:stages[current],
@@ -88,7 +85,6 @@
     intro.classList.remove('is-complete');
     if(n===0){void intro.offsetWidth;introTimer=setTimeout(()=>{if(dialog.open&&current===0)intro.classList.add('is-complete')},reduced?.matches?0:10900);}
    stages.forEach((stage,i)=>{stage.classList.toggle('is-active',i===n);stage.setAttribute('aria-hidden',String(i!==n))});
-   if(n===1){const wish=document.getElementById('cosmos-wish-text');wish.textContent='选一颗星星，让祝福慢慢亮起来。'}
    root.scrollTop=0;dialog.scrollTop=0;
     document.dispatchEvent(new CustomEvent('winter:cosmos-stage',{detail:{stage:stages[n].id}}));
    syncSky();
@@ -104,7 +100,7 @@
       x:Math.random()*w,y:Math.random()*h,r:between(.3,1.6),phase:between(0,6.283),alpha:between(.27,.8),speed:between(.2,.7)
    }));
  }
- function skyActive(){return dialog.open&&current<3&&!document.hidden&&dialog.dataset.motion!=='off'&&!reduced?.matches}
+ function skyActive(){return dialog.open&&current<3&&current!==1&&!document.hidden&&dialog.dataset.motion!=='off'&&!reduced?.matches}
  function syncSky(){
    if(raf){cancelAnimationFrame(raf);raf=0}
    if(!skyActive()){if(ctx)ctx.clearRect(0,0,w,h);return}
@@ -168,12 +164,5 @@
  document.getElementById('cosmos-to-closing').addEventListener('click',()=>showStage(5));
  document.getElementById('cosmos-closing-back').addEventListener('click',()=>showStage(4));
  document.getElementById('cosmos-closing-home').addEventListener('click',()=>{dialog.close();location.hash='#home';});
- document.querySelectorAll('[data-wish]').forEach(button=>button.addEventListener('click',()=>{
-   const index=Number(button.dataset.wish);
-   button.classList.add('is-lit');
-   const paragraph=document.getElementById('cosmos-wish-text');
-   paragraph.textContent=wishes[index];
-   paragraph.style.animation='none';void paragraph.offsetWidth;paragraph.style.animation='';
- }));
  document.addEventListener('winter:cosmos-open',open);
 })();

@@ -75,7 +75,7 @@ fs.mkdirSync(out,{recursive:true});
    await tap(p.locator('[data-world-route="home"]').first());await p.waitForFunction(()=>WINTER_OUR_WORLD.diagnostics().phase==='closed');
    await p.locator('#main[data-route="home"]').waitFor({state:'attached'});
    await assertHeader('#page-tabs [role="tab"]');
-   assert.ok(await p.locator('#home-photos-toggle .action-label').isVisible());assert.ok(await p.locator('#winter-music-toggle .action-label').isVisible());
+   assert.equal(await p.locator('#home-photos-toggle,#home-photographs,#home-photo-viewer').count(),0);assert.ok(await p.locator('#winter-music-toggle .action-label').isVisible());
    // The original flower engine renders normally; pause it after one complete frame for the capture.
    const flower=p.frameLocator('#night-bloom-frame');await flower.locator('#ui.on').waitFor();await flower.locator('#sound').evaluate(()=>window.winterBloom.setActive(false));
    await shot('home-navigation');

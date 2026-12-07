@@ -1,5 +1,13 @@
 # WINTER / Codex handoff — use the current production code
 
+## Current preview work — 2026-12-07
+
+The active user request continues `feature/our-world-integration` / PR #14. **Do not merge main or change production without the user's confirmation.** This current instruction overrides the historical production/merge workflow below. Keep the V17 Home flower engine, direct voice service, birthday interactions and Our World photo archive intact.
+
+Home's separate four-photo exhibition has been removed at the user's request. The original image files remain because other scenes use them; its three private captions are preserved in `dist/assets/star-library.json`. Do not restore the Home photo button or its obsolete dialog/controller.
+
+The former four-wish Cosmos stage is now the independent literary sky “未寄出的星光”. Its data, renderer and reading UI live in `star-library.json`, `star-library.js` and `star-library.css`. The original four wishes are preserved verbatim. Book attributions supplied by the user are recorded under `source.supplied` until independently verified; do not present those as verified citations. See `docs/STAR_LIBRARY.md` for the schema, lifecycle, checks and device limitations.
+
 **Canonical repository:** https://github.com/Capperrr/winter-birthday  
 **Production branch:** `main`  
 **Static website directory:** `dist/`  
