@@ -1,0 +1,20 @@
+[
+  {
+    "path": "/api/gwen-voice",
+    "status": 206,
+    "type": "audio/mp4",
+    "range": "bytes 0-31/1429738"
+  },
+  {
+    "path": "/private/gwen.m4a",
+    "status": 404
+  },
+  {
+    "path": "/api/private/gwen.m4a",
+    "status": 404
+  },
+  {
+    "path": "/original.m4a",
+    "status": 404
+  }
+]

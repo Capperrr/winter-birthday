@@ -26,6 +26,14 @@ GET/HEAD, byte-range seeking, and 404 responses for the raw file paths. No old
 access key or environment secret is needed. The existing encrypted service and
 `seal-recording.cjs` belong to the retired private-link player.
 
+Use the dedicated `winter-birthday-voice` project's **production alias**:
+`https://winter-birthday-voice-gwen5007-7871.vercel.app/api/gwen-voice`.
+Do not point the rewrite at an immutable preview deployment. Preview retention
+removed the earlier deployment and produced HTTP 410 even though the frontend
+and local audio tests still passed. The voice service has no public source or
+static-file build and requires no listener login. Its separate production target
+does not deploy or change the birthday website's `main` branch.
+
 Checks:
 
 ```sh

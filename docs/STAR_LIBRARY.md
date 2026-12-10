@@ -37,6 +37,8 @@ Reading persists as a set of stable IDs in `winter-star-library-read-v1`. Unknow
 
 This is a static `dist/` project, with the existing Vercel rewrite for the voice service. Serve `dist/` with any local static server, for example `python3 -m http.server 4305 --directory dist`. The recording endpoint needs the existing backend/rewrite; a plain static server cannot implement it.
 
+The rewrite uses the independent voice project's stable production alias. Never replace it with a disposable preview hostname. Anonymous online Range checks must pass in addition to local playback tests; raw recording paths must remain 404.
+
 The review URL `/?preview=starlight#about` opens the real Cosmos component directly without altering birthday unlock storage. It is a review convenience, not a second implementation.
 
 Checks:
