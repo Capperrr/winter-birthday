@@ -33,16 +33,16 @@
   <link rel="stylesheet" href="journey-sticky-story.css?v=reading-path-1">
   <link rel="stylesheet" href="about-entry.css?v=reading-path-1">
   <link rel="stylesheet" href="cosmos-glass-album.css?v=living-scenes-1">
-  <link rel="stylesheet" href="gallery.css?v=starlight-20261207-1">
+  <link rel="stylesheet" href="gallery.css?v=private-letter-1">
   <link rel="stylesheet" href="ambient.css?v=living-scenes-1">
-  <script src="app.js?v=chapter-navigation-1" defer></script>
+  <script src="app.js?v=private-letter-1" defer></script>
   <script src="cake-scene.js?v=cake-scene-stable-2" defer></script>
   <script src="memory-notes.js?v=three-pages-1" defer></script>
   <script src="journey.js?v=journey-text-nav" defer></script>
   <script src="journey-coverflow.js?v=about-journey" defer></script>
   <script src="motion.js?v=living-scenes-1" defer></script>
   <script src="living-water.js?v=depth-20261122" defer></script>
-  <script src="music.js?v=night-bloom-1" defer></script>
+  <script src="music.js?v=private-letter-1" defer></script>
   <script src="interactive-finale.js?v=living-scenes-1" defer></script>
   <script src="portrait-coverflow.js?v=ipad-touch-20261118" defer></script>
   <script src="about-entry.js?v=reading-path-1" defer></script>
@@ -57,14 +57,16 @@
   <script src="cinematic-scenes.js?v=winter-world-1" defer></script>
   <link rel="stylesheet" href="winter-film.css?v=starlight-20261207-1">
   <link rel="stylesheet" href="night-bloom.css?v=starlight-20261207-1">
-  <script src="winter-film.js?v=starlight-20261207-1" defer></script>
-  <script src="scene-transitions.js?v=1" defer></script>
+  <script src="winter-film.js?v=private-letter-1" defer></script>
+  <script src="scene-transitions.js?v=private-letter-1" defer></script>
   <script type="module" src="night-bloom-host.js?v=starlight-20261207-1"></script>
-  <link rel="stylesheet" href="our-world-integration.css?v=starlight-20261207-1">
+  <link rel="stylesheet" href="our-world-integration.css?v=private-letter-1">
   <script type="module" src="our-world-host.js?v=starlight-20261207-1"></script>
   <link rel="stylesheet" href="star-library.css?v=cosmos-return-2">
   <script type="module" src="star-library.js?v=cosmos-return-2"></script>
   <script src="navigation-feedback.js?v=1" defer></script>
+  <link rel="stylesheet" href="private-letter.css?v=1">
+  <script type="module" src="private-letter.js?v=1"></script>
 </head>
 <body>
   <a class="skip-link" href="#page-content">跳到主要内容</a>
@@ -83,7 +85,7 @@
         <span>WINTER.</span>
         <span class="night-bloom-brand">Winter Birthday<small> / 12.15</small></span>
       </a>
-      <nav class="glass-nav scene-copy" id="page-tabs" role="tablist" aria-label="网站四个主板块" style="--active-index:0">
+      <nav class="glass-nav scene-copy" id="page-tabs" role="tablist" aria-label="网站五个主板块" style="--active-index:0">
         <span class="glass-lens" aria-hidden="true"></span>
         <button type="button" role="tab" id="tab-home" aria-controls="panel-home" aria-selected="true" tabindex="0" data-page="home">
           <span class="chapter-nav-label">Home<small>夜间花海</small></span>
@@ -96,6 +98,9 @@
         </button>
         <button type="button" role="tab" id="tab-our-world" aria-controls="panel-our-world" aria-selected="false" tabindex="-1" data-page="our-world" data-open-our-world>
           <span class="chapter-nav-label">Our World<small>一起看世界</small></span>
+        </button>
+        <button type="button" role="tab" id="tab-private-letter" aria-controls="panel-private-letter" aria-selected="false" tabindex="-1" data-page="private-letter">
+          <span class="chapter-nav-label">Letter<small>一封私信</small></span>
         </button>
       </nav>
       <div class="header-actions">
@@ -142,6 +147,36 @@
     <div class="page-content" id="page-content" tabindex="-1">
       <section class="page-panel home-panel" id="panel-home" role="tabpanel" aria-labelledby="tab-home" tabindex="0">
         <iframe id="night-bloom-frame" title="WINTER — 可触摸的夜间花海" data-src="night-bloom.html?v=1"></iframe>
+      </section>
+
+      <section class="page-panel private-letter-page" id="panel-private-letter" role="tabpanel" aria-labelledby="tab-private-letter" data-letter-state="sealed" data-active="false" tabindex="0" hidden>
+        <div class="private-letter-cover" id="private-letter-cover">
+          <header class="private-letter-cover-heading"><p class="private-letter-overline">A PRIVATE LETTER · FOR WINTER</p><h1>Loving the Tangible You <span>in Finite Time</span></h1></header>
+          <div class="private-letter-envelope" id="private-letter-envelope">
+            <div class="private-letter-envelope-back" aria-hidden="true"></div>
+            <div class="private-letter-envelope-paper" id="private-letter-paper-home">
+              <article class="private-letter-sheet" id="private-letter-sheet" aria-hidden="true" inert>
+                <div class="private-letter-folded-address" aria-hidden="true">For you, Winter</div>
+                <div class="private-letter-fold private-letter-fold--top" aria-hidden="true"></div><div class="private-letter-fold private-letter-fold--bottom" aria-hidden="true"></div>
+                <div class="private-letter-sheet-content" id="private-letter-sheet-content" hidden>
+                  <p class="private-letter-overline">GWEN TO WINTER</p><h2 id="private-letter-reading-title" tabindex="-1">Loving the Tangible You in Finite Time</h2>
+                  <span class="private-letter-sheet-reading-rule" aria-hidden="true"></span><p class="private-letter-salutation" id="private-letter-salutation"></p>
+                  <div class="private-letter-body" id="private-letter-body"></div><p class="private-letter-signature" id="private-letter-signature"></p>
+                </div>
+              </article>
+            </div>
+            <svg class="private-letter-envelope-front" viewBox="0 0 600 365" preserveAspectRatio="none" aria-hidden="true"><path d="M0 0 312 209 0 365Z" fill="#ece2ce"/><path d="M600 0 288 209 600 365Z" fill="#e8ddc7"/><path d="M0 365 282 177Q300 166 318 177L600 365Z" fill="#f1e9d8"/><path d="m0 0 282 194m318-194L318 194M0 365 282 177q18-11 36 0L600 365" fill="none" stroke="#c8b99c" stroke-opacity=".38" stroke-width=".9"/></svg>
+            <div class="private-letter-envelope-flap" id="private-letter-flap" aria-hidden="true"><div class="private-letter-flap-face"><svg viewBox="0 0 600 226" preserveAspectRatio="none"><path d="M0 0h600L318 206q-18 13-36 0Z" fill="#f4ecdc"/><path d="m0 0 282 206q18 13 36 0L600 0" fill="none" stroke="#d4c6aa" stroke-width="1"/></svg></div><div class="private-letter-flap-face"><svg viewBox="0 0 600 226" preserveAspectRatio="none"><path d="M0 0h600L318 206q-18 13-36 0Z" fill="#e4d9c4"/></svg></div></div>
+            <span class="private-letter-envelope-address" aria-hidden="true">Winter</span><span class="private-letter-envelope-sender" aria-hidden="true">from Gwen</span>
+            <button type="button" class="private-letter-seal" id="private-letter-seal" aria-label="轻点 C、I、爱心、I、G 火漆印章，拆开 Gwen 写给 Winter 的信" aria-controls="private-letter-sheet-content"><img src="assets/letters/ci-heart-ig-seal.svg" width="160" height="160" alt="C、I、爱心、I、G 专属火漆印章" draggable="false"></button>
+          </div>
+          <p class="private-letter-status" id="private-letter-status" role="status" aria-live="polite">轻点火漆，拆开这封信。</p>
+        </div>
+        <div class="private-letter-reading" id="private-letter-reading" hidden>
+          <div class="private-letter-tools"><button type="button" data-fold-private-letter>← 回到信封</button><span>GWEN TO WINTER</span></div>
+          <div class="private-letter-paper-slot" id="private-letter-paper-slot"></div>
+          <button type="button" class="private-letter-finish" id="private-letter-top">回到信的开头 ↑</button>
+        </div>
       </section>
 
       <section class="page-panel about-panel" id="panel-about" role="tabpanel" aria-labelledby="tab-about" tabindex="0" hidden>
@@ -639,11 +674,12 @@
     <section id="panel-our-world" class="our-world-chapter" role="tabpanel" aria-labelledby="tab-our-world">
     <header class="world-section-header" tabindex="-1" aria-label="Our World · 一起看世界的主导航">
       <a class="world-section-brand" href="#home" data-world-route="home">WINTER.</a>
-      <nav class="world-chapter-nav" aria-label="网站四个主板块">
+      <nav class="world-chapter-nav" aria-label="网站五个主板块">
         <button type="button" data-world-route="home"><span class="chapter-nav-label">Home<small>夜间花海</small></span></button>
         <button type="button" data-world-route="about"><span class="chapter-nav-label">About Me<small>关于你的故事</small></span></button>
         <button type="button" data-world-route="destination"><span class="chapter-nav-label">Destination<small>生日与来信</small></span></button>
         <button type="button" aria-current="page" data-world-current><span class="chapter-nav-label">Our World<small>一起看世界</small></span></button>
+        <button type="button" data-world-route="private-letter"><span class="chapter-nav-label">Letter<small>一封私信</small></span></button>
       </nav>
       <button type="button" class="world-section-return" data-return-from-world><span aria-hidden="true">←</span><span>返回刚才</span></button>
     </header>

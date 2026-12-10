@@ -150,7 +150,7 @@ body[data-our-world-open] #winter-cosmos-dialog *::after {
   .our-world-loading { top: calc(118px + env(safe-area-inset-top)); }
 }
 @media (max-width: 580px) {
-  .world-chapter-nav button { font-size: .8rem; }
+  .world-chapter-nav button { font-size: clamp(10px,2.9vw,13px);padding-inline:1px; }
   .our-world-dialog {
     height: 100dvh;
   }

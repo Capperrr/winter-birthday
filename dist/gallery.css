@@ -287,8 +287,8 @@ body { padding: 0; }
   :root { --gallery-edge: 16px; }
   .app-shell .brand-symbol { display: none; }
   .app-shell .brand > span { font-size: .8rem; letter-spacing: .08em; }
-  .app-shell .glass-nav button { font-size: .8rem; }
-  .chapter-nav-label small { font-size: 10px; }
+  .app-shell .glass-nav button { font-size: clamp(10px,2.9vw,13px); padding-inline:1px; }
+  .chapter-nav-label small { font-size: clamp(8.5px,2.25vw,10px); }
   .app-shell .header-actions { gap: 0; }
 }
 @media (prefers-reduced-motion: reduce) {

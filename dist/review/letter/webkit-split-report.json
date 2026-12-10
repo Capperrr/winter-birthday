@@ -1,0 +1,144 @@
+{
+  "engine": "WebKit",
+  "version": "26.5",
+  "viewport": [
+    688,
+    1032
+  ],
+  "dpr": 2,
+  "physicalDevice": false,
+  "paragraphs": 173,
+  "font": {
+    "size": 17,
+    "line": 36.040001
+  },
+  "nav": [
+    {
+      "button": {
+        "x": 30.265625,
+        "y": 53.5,
+        "width": 125.5,
+        "height": 64,
+        "top": 53.5,
+        "right": 155.765625,
+        "bottom": 117.5,
+        "left": 30.265625
+      },
+      "label": {
+        "x": 70.453125,
+        "y": 66,
+        "width": 45.109375,
+        "height": 39,
+        "top": 66,
+        "right": 115.5625,
+        "bottom": 105,
+        "left": 70.453125
+      }
+    },
+    {
+      "button": {
+        "x": 155.765625,
+        "y": 53.5,
+        "width": 125.5,
+        "height": 64,
+        "top": 53.5,
+        "right": 281.265625,
+        "bottom": 117.5,
+        "left": 155.765625
+      },
+      "label": {
+        "x": 184.6875,
+        "y": 66,
+        "width": 67.65625,
+        "height": 39,
+        "top": 66,
+        "right": 252.34375,
+        "bottom": 105,
+        "left": 184.6875
+      }
+    },
+    {
+      "button": {
+        "x": 281.265625,
+        "y": 53.5,
+        "width": 125.5,
+        "height": 64,
+        "top": 53.5,
+        "right": 406.765625,
+        "bottom": 117.5,
+        "left": 281.265625
+      },
+      "label": {
+        "x": 305.1875,
+        "y": 66,
+        "width": 77.65625,
+        "height": 39,
+        "top": 66,
+        "right": 382.84375,
+        "bottom": 105,
+        "left": 305.1875
+      }
+    },
+    {
+      "button": {
+        "x": 406.765625,
+        "y": 53.5,
+        "width": 125.5,
+        "height": 64,
+        "top": 53.5,
+        "right": 532.265625,
+        "bottom": 117.5,
+        "left": 406.765625
+      },
+      "label": {
+        "x": 435.0625,
+        "y": 66,
+        "width": 68.890625,
+        "height": 39,
+        "top": 66,
+        "right": 503.953125,
+        "bottom": 105,
+        "left": 435.0625
+      }
+    },
+    {
+      "button": {
+        "x": 532.265625,
+        "y": 53.5,
+        "width": 125.5,
+        "height": 64,
+        "top": 53.5,
+        "right": 657.765625,
+        "bottom": 117.5,
+        "left": 532.265625
+      },
+      "label": {
+        "x": 572.453125,
+        "y": 66,
+        "width": 45.109375,
+        "height": 39,
+        "top": 66,
+        "right": 617.5625,
+        "bottom": 105,
+        "left": 572.453125
+      }
+    }
+  ],
+  "checks": [
+    "fifth independent primary chapter beside Our World",
+    "sealed before gesture; no birthday gate",
+    "C I heart I G seal loads as SVG",
+    "envelope stays centred when seal releases",
+    "flap, raised sheet and continuous unfold render",
+    "all 173 original paragraphs and signature retained",
+    "readable phone/tablet type and no horizontal overflow",
+    "actual browser vertical scroll",
+    "reading can return to envelope",
+    "navigation safely interrupts opening",
+    "reduced motion retains complete letter",
+    "Destination birthday gate remains intact"
+  ],
+  "errors": [],
+  "atlasChecked": false,
+  "scrollMethod": "native keyboard PageDown"
+}

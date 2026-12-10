@@ -1,0 +1,34 @@
+✔ without camera and hand recogniser, pinch cannot light any candle (4.325084ms)
+✔ lighter hovers at the same wick without lighting other nearby wicks (3.104303ms)
+✔ the 5 independent wick collisions light one at a time and complete once (3.635172ms)
+✔ releasing the pinch does not erase the already lit candles (3.852888ms)
+✔ artwork readiness gates ignition even when a camera is live (1.03348ms)
+✔ portrait wick geometry and camera restart preserve partial progress (2.28571ms)
+✔ the old instant-ignite code path must stay disconnected (1.421066ms)
+✔ an ordinary listener can GET or HEAD the complete audio without cookies or tokens (2.257876ms)
+✔ Safari can request the first bytes, the M4A metadata at the end, and open-ended ranges (0.768072ms)
+✔ invalid or multipart ranges are rejected without exposing extra data (0.516974ms)
+✔ ETag and If-Range support seeking without serving a mismatched partial response (0.296998ms)
+✔ the service reads the single recording once, while rejecting write methods (0.322125ms)
+✔ a missing recording produces a retryable error, never a private-link prompt (0.334512ms)
+PASS: Five stops and their original photo credits, return to About, mouse/touch/pen swipes, saved notes, modal guards, and route/visibility cleanup.
+✔ tests/journey.test.cjs (94.678051ms)
+✔ 100 original geographic records retain three local, attributed photographs (15.990863ms)
+✔ all 269 deployed original photographs retain their exact bytes and provenance (2615.824694ms)
+✔ 31 supplements and all 600 optimized images have verified hashes; no upscaling (1107.40723ms)
+✔ credits and the deployed report describe the same complete local archive (9.795516ms)
+✔ the full private letter retains the supplied title, 173 paragraphs, line breaks and signature (1.424087ms)
+PASS: Single birthday thank-you confirmation; knot untying, flap and expanding paper; case-insensitive puzzle and guarded routes; cake blessing; default China and UK switching; cancellation at every phase; reduced motion; original note storage. DOM logic, not browser rendering.
+PASS: Embedded About Journey links and focus, independent deep link, and gated two-country letter → afterword → finale.
+✔ tests/routes.test.cjs (66.093011ms)
+✔ all four original wishes retain their exact private wording (0.628647ms)
+✔ the collection contains at least 30 complete texts and preserves all 23 new contributions (0.221071ms)
+✔ stable IDs, independent metadata, readable spacing and explicitly unverified book references (1.933428ms)
+ℹ tests 23
+ℹ suites 0
+ℹ pass 23
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 4285.866993

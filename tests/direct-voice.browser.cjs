@@ -35,6 +35,7 @@ await tap(page.locator('#winter-music-close'));await tap(home.locator('#sound'))
 await page.waitForFunction(()=>{const a=audioProbe.find(a=>a.src.includes('/api/gwen-voice'));return !a.paused&&gainProbe.some(g=>g.gain.value<.02);});
 const muted=await page.evaluate(()=>gainProbe.map(g=>g.gain.value));
 const before=(await voiceState()).time;await tap(page.locator('#tab-about'));await page.locator('#main[data-route="about"]').waitFor({state:'attached'});await page.waitForTimeout(1000);assert.ok((await voiceState()).time>before+.5);
+const beforeLetter=(await voiceState()).time;await tap(page.locator('#tab-private-letter'));await page.waitForFunction(()=>window.WINTER_PRIVATE_LETTER?.diagnostics().active);await page.waitForTimeout(700);assert.equal(await page.locator('#private-letter-sheet-content').evaluate(e=>e.hidden),true);assert.ok((await voiceState()).time>beforeLetter+.3);
 await tap(page.locator('#tab-our-world'));await page.waitForFunction(()=>WINTER_OUR_WORLD.diagnostics().phase==='open');assert.equal((await voiceState()).paused,false);
 await page.evaluate(()=>WINTER_OUR_WORLD.close());await page.locator('#winter-our-world-dialog:not([open])').waitFor({state:'attached'});
 // Native seeking tests the M4A tail/range path, and the real ended event restores music.
@@ -44,5 +45,5 @@ await page.waitForFunction(()=>gainProbe.some(g=>Math.abs(g.gain.value-.36)<.02)
 const restored=await page.evaluate(()=>gainProbe.map(g=>g.gain.value));
 assert.ok(await page.evaluate(()=>audioProbe.some(a=>a.src.includes('itunes.apple.com')&&!a.paused)));
 assert.ok(requests.every(r=>r.method!=='POST'&&!r.authorization&&!r.privateCookie));assert.deepEqual(errors,[]);
-const report={engine:wpe?'WebKit':'Chromium',url:base,firstTap:first,musicDuringVoice:muted,musicAfterVoice:restored,continuedAcross:['About Me','Our World'],noPrivateLink:true,requests,errors,physicalDevice:false};fs.writeFileSync(path.join(out,(wpe?'webkit':'chromium')+'-report.json'),JSON.stringify(report,null,2));console.log('PASS',JSON.stringify(report));await context.close();
+const report={engine:wpe?'WebKit':'Chromium',url:base,firstTap:first,musicDuringVoice:muted,musicAfterVoice:restored,continuedAcross:['About Me','Letter','Our World'],noPrivateLink:true,requests,errors,physicalDevice:false};fs.writeFileSync(path.join(out,(wpe?'webkit':'chromium')+'-report.json'),JSON.stringify(report,null,2));console.log('PASS',JSON.stringify(report));await context.close();
 }finally{await browser.close()}})().catch(e=>{console.error(e);process.exitCode=1;});

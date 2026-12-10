@@ -29,6 +29,7 @@
     finale: layered('childhood','paper','50% 46%'),
     universe: layered('cosmos','midnight','56% 45%'),
     starlight: { tone:'midnight', local:true, planes:[] },
+    'private-letter': { tone:'paper', local:true, planes:[] },
     gallery: layered('cosmos','midnight','56% 45%'),
     creator: layered('studio','midnight','50% 48%'),
     closing: layered('closing','dusk','50% 47%')
@@ -61,6 +62,7 @@
   function currentKey() {
     if (cosmos.open) return ({'cosmos-blessings':'starlight','cosmos-gallery':'gallery','cosmos-creator':'creator','cosmos-closing':'closing'})[stage] || 'universe';
     if (shell.dataset.page === 'home') return 'home';
+    if (shell.dataset.page === 'private-letter') return 'private-letter';
     if (shell.dataset.page === 'about') {
       if (about.dataset.aboutMode === 'intro') return 'about';
       return journeyVisible ? `journey-${stops[Number(journey.dataset.stop) || 0]}` : 'notes';

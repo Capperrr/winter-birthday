@@ -12,7 +12,8 @@
     const selectors = {
       home:'#panel-home',about:'.winter-about-entry',journey:'.journey-heading',
       destination:'#envelope-stage',unlock:'.unlock-poem',cake:'.grand-cake-intro',
-      letter:'.letter-page-header',afterword:'.afterword-copy',finale:'.finale-story'
+      letter:'.letter-page-header',afterword:'.afterword-copy',finale:'.finale-story',
+      'private-letter':'#panel-private-letter'
     };
     return document.querySelector(selectors[route] || '#panel-home');
   }

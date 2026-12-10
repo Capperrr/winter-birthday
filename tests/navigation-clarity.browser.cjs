@@ -18,7 +18,7 @@ fs.mkdirSync(out,{recursive:true});
   const p=await context.newPage();p.setDefaultTimeout(45000);const errors=[];p.on('pageerror',e=>errors.push(e.message));
   const shot=label=>process.env.WINTER_SKIP_SCREENSHOTS?Promise.resolve():p.screenshot({path:path.join(out,name+'-'+label+'.png'),animations:'disabled'});
   async function tap(locator){await locator.scrollIntoViewIfNeeded();if(touch){const r=await locator.boundingBox();assert.ok(r);await p.touchscreen.tap(r.x+r.width/2,r.y+r.height/2);}else await locator.click();}
-  async function assertHeader(selector){const boxes=await p.locator(selector).evaluateAll(items=>items.map(e=>{const r=e.getBoundingClientRect();return{x:r.x,y:r.y,width:r.width,height:r.height,text:e.textContent.trim()}}));assert.equal(boxes.length,4);for(const b of boxes){assert.ok(b.x>=-1&&b.x+b.width<=innerWidth+1,b.text);assert.ok(b.height>=44,b.text);}for(let i=1;i<boxes.length;i++)assert.ok(boxes[i].x>=boxes[i-1].x+boxes[i-1].width-1);}
+  async function assertHeader(selector){const boxes=await p.locator(selector).evaluateAll(items=>items.map(e=>{const r=e.getBoundingClientRect();return{x:r.x,y:r.y,width:r.width,height:r.height,text:e.textContent.trim()}}));assert.equal(boxes.length,5);for(const b of boxes){assert.ok(b.x>=-1&&b.x+b.width<=innerWidth+1,b.text);assert.ok(b.height>=44,b.text);}for(let i=1;i<boxes.length;i++)assert.ok(boxes[i].x>=boxes[i-1].x+boxes[i-1].width-1);}
   // Keep the viewport width in Node assertions explicit, not a simulated DOM constant.
   const innerWidth=width;
   const worldState=()=>p.evaluate(()=>WINTER_OUR_WORLD.diagnostics().phase);
@@ -81,7 +81,7 @@ fs.mkdirSync(out,{recursive:true});
    await shot('home-navigation');
    assert.ok(await p.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1));
    assert.deepEqual(errors,[]);
-   const report={engine:wpe?'WebKit':'Chromium',viewport:[width,height],dpr,checks:['four primary chapters','bilingual labels','three-part About path','visible continuation cue','22 notes retained','five original journey stops','return restores scroll and station','explicit route navigation','Destination gate retained','Home artwork and controls retained'],before,after,errors,physicalDevice:false};
+   const report={engine:wpe?'WebKit':'Chromium',viewport:[width,height],dpr,checks:['five primary chapters','bilingual labels','three-part About path','visible continuation cue','22 notes retained','five original journey stops','return restores scroll and station','explicit route navigation','Destination gate retained','Home artwork and controls retained'],before,after,errors,physicalDevice:false};
    fs.writeFileSync(path.join(out,name+'-report.json'),JSON.stringify(report,null,2));console.log('PASS',name,JSON.stringify(report));
   }catch(e){await shot('FAILED').catch(()=>{});console.error('FAIL',name,e);throw e;}
   finally{const video=p.video();await context.close();if(video)fs.writeFileSync(path.join(out,name+'-video-path.txt'),await video.path());}

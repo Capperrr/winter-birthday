@@ -51,7 +51,7 @@
   }
 
   function showPage(requestedRoute, updateHistory = false, commitTransition = false) {
-    let route = ['home', 'about', 'destination', 'unlock', 'cake', 'letter', 'journey', 'afterword', 'finale'].includes(requestedRoute) ? requestedRoute : 'home';
+    let route = ['home', 'about', 'destination', 'unlock', 'cake', 'letter', 'journey', 'afterword', 'finale', 'private-letter'].includes(requestedRoute) ? requestedRoute : 'home';
     if (['cake', 'letter', 'afterword', 'finale'].includes(route) && !memoryUnlocked) route = 'unlock';
     else if (['letter', 'afterword', 'finale'].includes(route) && !celebrationCompleted) route = 'cake';
     if (!commitTransition && window.WINTER_TRANSITIONS && currentRoute !== null) {
@@ -127,8 +127,8 @@
       shell.dataset.destination = 'idle';
       envelopeStage.inert = true;
     }
-    document.querySelector('meta[name="theme-color"]').content = route === 'finale' ? '#f3eee4' : route === 'afterword' ? '#1c2b3a' : route === 'journey' ? '#f0efe9' : route === 'cake' ? '#16282a' : ['unlock', 'letter'].includes(route) ? '#eee7d4' : page === 'about' ? '#eae7d9' : page === 'destination' ? '#a0acb9' : '#000000';
-    document.title = route === 'finale' ? '很荣幸参与你的25岁 — WINTER' : route === 'afterword' ? '而我偏偏在那里遇见了你 — WINTER' : route === 'journey' ? '你走过的路，我陪你再走一遍 — WINTER & GWEN' : route === 'cake' ? '为你点亮生日 — WINTER' : route === 'letter' ? '两个国家，都有和你一起的时光 — WINTER' : route === 'unlock' ? 'Happy ____ WINTERRRR' : page === 'about' ? '写给25岁的自己 — WINTER' : page === 'destination' ? '一封生日来信 — WINTER' : 'For WINTER — 生日快乐';
+    document.querySelector('meta[name="theme-color"]').content = route === 'private-letter' ? '#e9e3d8' : route === 'finale' ? '#f3eee4' : route === 'afterword' ? '#1c2b3a' : route === 'journey' ? '#f0efe9' : route === 'cake' ? '#16282a' : ['unlock', 'letter'].includes(route) ? '#eee7d4' : page === 'about' ? '#eae7d9' : page === 'destination' ? '#a0acb9' : '#000000';
+    document.title = route === 'private-letter' ? 'Loving the Tangible You in Finite Time — WINTER' : route === 'finale' ? '很荣幸参与你的25岁 — WINTER' : route === 'afterword' ? '而我偏偏在那里遇见了你 — WINTER' : route === 'journey' ? '你走过的路，我陪你再走一遍 — WINTER & GWEN' : route === 'cake' ? '为你点亮生日 — WINTER' : route === 'letter' ? '两个国家，都有和你一起的时光 — WINTER' : route === 'unlock' ? 'Happy ____ WINTERRRR' : page === 'about' ? '写给25岁的自己 — WINTER' : page === 'destination' ? '一封生日来信 — WINTER' : 'For WINTER — 生日快乐';
     if ((previousRoute === 'cake') !== (route === 'cake')) document.dispatchEvent(new CustomEvent('winter:celebration-route', { detail: { active: route === 'cake' } }));
     if (wasAbout !== (page === 'about')) document.dispatchEvent(new CustomEvent('winter:journey-route', { detail: { active: page === 'about' } }));
     if (route === 'journey' && previousRoute !== route) {
@@ -300,7 +300,7 @@
   // Commit synchronously before the host reveals the new content; never stack an unrelated
   // birthday dialog or create a Home iframe while that top layer is still closing.
   document.addEventListener('winter:chapter-navigate', event => {
-    if (!['home','about','destination'].includes(event.detail)) return;
+    if (!['home','about','destination','private-letter'].includes(event.detail)) return;
     showPage(event.detail,false,true);
     // Replace the atlas session, rather than leaving its obsolete return URL in history.
     history.replaceState(null,'','#'+event.detail);
