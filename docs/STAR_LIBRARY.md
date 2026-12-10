@@ -16,7 +16,7 @@ Current preview branch: `feature/our-world-integration`, PR #14. No production m
 
 Each entry has an immutable `id`, `body`, `category`, `origin`, `color`, world `position` (`x`, `y`, `depth`), `hidden`, and `kind`. Positions are independent of array indices. New entries can extend the panorama beyond 100 records without a new renderer or migration. Do not change an existing ID when editing or adding text.
 
-`author`, `source.title`, `translator`, `page`, and `url` accept verified bibliographic information. The five user-supplied book attributions remain in `source.supplied`; their verified fields are deliberately empty. The UI identifies them as “书摘 · 出处待核对”. No author, edition, translator, page or URL has been invented. The original wording, including uncertain dictated phrasing, remains unaltered pending correction by the user.
+`author`, `source.title`, `translator`, `page`, and `url` accept verified bibliographic information. The five user-supplied book attributions remain in `source.supplied`; their verified fields are deliberately empty. The reading UI leaves unverified source fields empty, without a status warning. No author, edition, translator, page or URL has been invented. The original wording, including uncertain dictated phrasing, remains unaltered pending correction by the user.
 
 Reading persists as a set of stable IDs in `winter-star-library-read-v1`. Unknown IDs are retained so removing and later restoring an entry does not erase its reading history. Unavailable storage does not prevent reading.
 
@@ -51,3 +51,11 @@ WINTER_ENGINE=webkit WINTER_CASES=landscape,portrait,phone,split node tests/star
 ```
 
 WebKit requires its Playwright browser and system libraries. `WINTER_RECORD_VIDEO=1` records real browser output; it does not synthesize an animation. Engine automation at iPad/iPhone dimensions is not testing on physical Apple hardware. Physical haptics, actual device frame rate, Chrome on a physical iPad, and saving to the native Photos app are not implied by those tests. Published review evidence identifies the engine and viewport honestly.
+
+## Exploration and return controls
+
+The visible hint explains tap-to-read/collect and rightward exploration. Reading keeps the same stable-ID collection; there is no task counter. The top control returns one level: photo enlargement → album → literary sky; astronomy image → literary sky; writing studio → album; closing → studio. It exits the universe only from its root views, where it explicitly says “退出宇宙”. Escape follows the same hierarchy. Returning to the sky preserves panorama position and collected stars.
+
+`node tests/cosmos-return.browser.cjs` checks this path in a real browser. Set `WINTER_ENGINE=webkit` for native automated touch at iPad/phone dimensions and `WINTER_REDUCED=1` to check reduced motion. Nested Escape is handled locally at keydown, before CloseWatcher can issue a non-cancelable repeated close request. Review screenshots and the original-speed browser recording are published at `/review/cosmos-return/`.
+
+The panorama loop is bounded by readable entries; decorative silent entries remain, but no longer extend the seam into a phone-width region without a readable star. The browser check follows the right-swipe hint and verifies a readable target remains reachable after inertia settles.

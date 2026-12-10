@@ -36,6 +36,9 @@
  const previewPhoto=document.getElementById('cosmos-lightbox-photo');
  const previewCaption=document.getElementById('cosmos-lightbox-caption');
  const closeButton=document.getElementById('cosmos-close');
+ const closeLabel=document.getElementById('cosmos-close-label');
+ const starReader=document.getElementById('library-reader');
+ const parents=[null,null,1,1,3,4];
  let current=0,selected=-1,returnFocus=null,photoFocus=null,introTimer=0;
  let raf=0,last=0,w=0,h=0,dpr=1,twinkles=[],shooting=[];
  const between=(a,b)=>a+Math.random()*(b-a);
@@ -66,6 +69,13 @@
    document.getElementById('cosmos-lightbox-close').focus({preventScroll:true});
  }
  function closePhoto(){preview.hidden=true;selected=-1;photoFocus?.focus?.({preventScroll:true});photoFocus=null}
+ function updateBackControl(){
+   const reading=current===1&&!starReader.hidden;
+   const label=reading||current===2||current===3?'返回星空':current===4?'返回相册':current===5?'返回画室':'退出宇宙';
+   closeLabel.textContent=label;
+   closeButton.dataset.action=reading||parents[current]!==null?'back':'exit';
+   closeButton.setAttribute('aria-label',label==='退出宇宙'?'退出宇宙，返回刚才的页面':label);
+ }
  document.getElementById('cosmos-lightbox-close').addEventListener('click',closePhoto);
  document.getElementById('cosmos-lightbox-prev').addEventListener('click',()=>openPhoto(selected-1));
  document.getElementById('cosmos-lightbox-next').addEventListener('click',()=>openPhoto(selected+1));
@@ -80,6 +90,7 @@
    }
    clearTimeout(introTimer);
     current=n;
+    updateBackControl();
     dialog.dataset.filmScene=n===3?'gallery':n===4?'creator':n===5?'closing':'universe';
     const intro=document.getElementById('cosmos-intro');
     intro.classList.remove('is-complete');
@@ -135,6 +146,8 @@
  }
  function close(){
    if(!preview.hidden){closePhoto();return}
+   if(current===1&&!starReader.hidden){document.getElementById('library-reader-close').click();return}
+   if(parents[current]!==null){showStage(parents[current]);return}
    if(dialog.open)dialog.close();
  }
  closeButton.addEventListener('click',close);
@@ -142,7 +155,12 @@
    clearTimeout(introTimer);
     if(raf){cancelAnimationFrame(raf);raf=0}shooting=[];returnFocus?.focus?.({preventScroll:true});
  });
- dialog.addEventListener('cancel',e=>{if(!preview.hidden){e.preventDefault();closePhoto()}});
+ const hasParentView=()=>!preview.hidden||parents[current]!==null||current===1&&!starReader.hidden;
+ // Handle nested Escape before the browser's CloseWatcher. Repeated native
+ // cancel requests can be non-cancelable and otherwise dismiss the entire sky.
+ dialog.addEventListener('keydown',e=>{if(e.key==='Escape'&&hasParentView()){e.preventDefault();e.stopPropagation();close()}});
+ dialog.addEventListener('cancel',e=>{if(hasParentView()){e.preventDefault();close()}});
+ new MutationObserver(updateBackControl).observe(starReader,{attributes:true,attributeFilter:['hidden']});
  document.addEventListener('keydown',e=>{
    if(!dialog.open || preview.hidden)return;
    if(e.key==='ArrowRight'){e.preventDefault();openPhoto(selected+1)}

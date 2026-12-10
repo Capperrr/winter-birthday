@@ -24,7 +24,7 @@
   <link rel="stylesheet" href="interactive-finale.css?v=living-scenes-1">
   <link rel="stylesheet" href="portrait-coverflow.css?v=coverflow-3d-20261118-2">
   <link rel="stylesheet" href="gwen-handwriting-phone.css?v=living-scenes-1">
-  <link rel="stylesheet" href="cosmos-chapter.css?v=starlight-20261207-1">
+  <link rel="stylesheet" href="cosmos-chapter.css?v=cosmos-return-2">
   <link rel="stylesheet" href="gesture-controls.css?v=gesture-01">
   <link rel="stylesheet" href="winter-refinement.css?v=starlight-20261207-1">
   <link rel="stylesheet" href="living-water.css?v=depth-20261122">
@@ -47,7 +47,7 @@
   <script src="portrait-coverflow.js?v=ipad-touch-20261118" defer></script>
   <script src="about-entry.js?v=reading-path-1" defer></script>
   <script src="gwen-handwriting-phone.js?v=living-scenes-1" defer></script>
-  <script src="cosmos-chapter.js?v=starlight-20261207-1" defer></script>
+  <script src="cosmos-chapter.js?v=cosmos-return-2" defer></script>
   <script src="cosmos-glass-album.js?v=living-gallery-20261122-2" defer></script>
   <script src="gesture-controls.js?v=our-world-lifecycle-1" defer></script>
   <script src="creator-studio.js?v=cake-scene-stable" defer></script>
@@ -62,8 +62,8 @@
   <script type="module" src="night-bloom-host.js?v=starlight-20261207-1"></script>
   <link rel="stylesheet" href="our-world-integration.css?v=starlight-20261207-1">
   <script type="module" src="our-world-host.js?v=starlight-20261207-1"></script>
-  <link rel="stylesheet" href="star-library.css?v=1">
-  <script type="module" src="star-library.js?v=1"></script>
+  <link rel="stylesheet" href="star-library.css?v=cosmos-return-2">
+  <script type="module" src="star-library.js?v=cosmos-return-2"></script>
   <script src="navigation-feedback.js?v=1" defer></script>
 </head>
 <body>
@@ -468,7 +468,7 @@
   <div class="cosmos-root" id="cosmos-root">
       <button type="button" class="our-world-entry cosmos-world-entry" data-open-our-world aria-haspopup="dialog" aria-controls="winter-our-world-dialog" aria-expanded="false">Our World</button>
     <canvas id="cosmos-stars" aria-hidden="true"></canvas>
-    <button class="cosmos-close" id="cosmos-close" type="button" aria-label="关闭宇宙章节">×</button>
+    <button class="cosmos-close" id="cosmos-close" type="button" data-action="exit" aria-label="退出宇宙，返回刚才的页面"><span class="cosmos-back-arrow" aria-hidden="true">←</span><span id="cosmos-close-label">退出宇宙</span><span class="cosmos-exit-cross" aria-hidden="true">×</span></button>
     <section id="cosmos-intro" class="cosmos-stage cosmos-prologue is-active" aria-labelledby="cosmos-intro-title">
       <p class="cosmos-overline">TWO LITTLE PARTICLES · ONE UNLIKELY ENCOUNTER</p>
       <div class="cosmos-particle-pair" aria-hidden="true"><i></i><i></i></div>
@@ -485,7 +485,7 @@
           <div class="library-exposure"></div>
         </div>
         <canvas id="library-sky" aria-hidden="true"></canvas>
-        <header class="library-heading"><p>THINGS I KEEP FOR YOU</p><h2 id="cosmos-stars-title">未寄出的星光</h2><p class="library-dedication">有些话，想留在比时间更远的地方。</p></header>
+        <header class="library-heading"><p>THINGS I KEEP FOR YOU</p><h2 id="cosmos-stars-title">未寄出的星光</h2><p class="library-dedication">有些话，想留在比时间更远的地方。</p><p class="library-explore-hint"><span>轻点星星，阅读并收集</span><span>向右轻滑，发现更多 <span aria-hidden="true">→</span></span></p></header>
         <div class="library-field" id="library-field" role="region" aria-label="未寄出的星光，轻触微亮的星，横向轻划探索更远处"></div>
         <div class="library-reading-veil" aria-hidden="true"></div>
         <article class="library-reader" id="library-reader" aria-label="星光中的文字" hidden>
@@ -567,7 +567,7 @@
       </div>
     </section>
     <div id="cosmos-photo-lightbox" role="dialog" aria-modal="true" aria-label="放大查看回忆照片" hidden>
-      <button class="cosmos-lightbox-close" id="cosmos-lightbox-close" type="button" aria-label="关闭照片">×</button>
+      <button class="cosmos-lightbox-close" id="cosmos-lightbox-close" type="button" aria-label="关闭大图，返回相册"><span>返回相册</span><span aria-hidden="true">×</span></button>
       <button class="cosmos-lightbox-nav" id="cosmos-lightbox-prev" type="button" aria-label="上一张">‹</button>
       <div style="text-align:center">
         <img class="cosmos-lightbox-photo" id="cosmos-lightbox-photo" alt="放大的回忆照片" loading="eager" decoding="async">

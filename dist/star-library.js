@@ -46,7 +46,9 @@ function measure(){
  safeBottom=Math.max(footer.height+34,76);
  if(h<620)safeTop=Math.min(safeTop,190);
  spacing=Math.max(115,Math.min(420,w*.34));
- period=(Math.max(3,...records.map(x=>x.position.x))+1.1)*spacing;
+ // Silent stars remain in the sky, but must not add an empty seam wider than a
+ // phone viewport when a reader follows the right-swipe hint around the loop.
+ period=(Math.max(3,...records.filter(x=>x.body).map(x=>x.position.x))+.65)*spacing;
  dpr=Math.min(devicePixelRatio||1,2);
  const cw=Math.round(w*dpr),ch=Math.round(h*dpr);
  if(canvas.width!==cw||canvas.height!==ch){canvas.width=cw;canvas.height=ch;ctx?.setTransform(dpr,0,0,dpr,0,0);}
@@ -122,7 +124,7 @@ function markRead(record){
 function sourceText(record){
  const source=record.source||{};
  if(source.verification==='verified')return [record.author,source.title&&'《'+source.title+'》',source.translator&&source.translator+' 译',source.page].filter(Boolean).join(' · ');
- return record.category==='books'?'书摘 · 出处待核对':'';
+ return '';
 }
 function openRecord(record){
  if(performance.now()<suppressUntil||!record.body||closing)return;
@@ -314,7 +316,6 @@ root.addEventListener('click',event=>{
  if(selected&&!event.target.closest('.library-reading-body,.library-reading-source,.library-reader button,.library-footer,.library-star-target'))closeReader();
 });
 closeButton.addEventListener('click',()=>closeReader());
-dialog.addEventListener('cancel',event=>{if(selected){event.preventDefault();closeReader();}});
 dialog.addEventListener('close',()=>closeReader({focus:false,immediate:true}));
 retry.addEventListener('click',load);
 document.getElementById('library-to-gallery').addEventListener('click',()=>document.getElementById('cosmos-to-gallery').click());

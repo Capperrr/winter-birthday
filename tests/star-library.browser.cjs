@@ -64,6 +64,9 @@ const records=JSON.parse(fs.readFileSync(path.join(__dirname,'../dist/assets/sta
    await tap(p.locator('.memory-expand'));await p.waitForFunction(()=>document.querySelector('#cosmos-photo-wall').dataset.expanded==='true');await p.waitForTimeout(1300);
    await tap(p.locator('.photo-memory').nth(5));await p.locator('#cosmos-photo-lightbox:not([hidden])').waitFor({state:'attached'});await p.locator('#cosmos-lightbox-photo').evaluate(e=>e.decode());await tap(p.locator('#cosmos-lightbox-close'));
    const stopped=(await diag()).frames;await p.waitForTimeout(250);assert.equal((await diag()).frames,stopped);await tap(p.locator('#cosmos-close'));
+   await p.waitForFunction(()=>document.querySelector('#cosmos-blessings').classList.contains('is-active'));
+   assert.equal(await p.locator('#cosmos-close-label').textContent(),'退出宇宙');assert.ok((await diag()).read.includes(id));
+   await tap(p.locator('#cosmos-close'));await p.locator('#winter-cosmos-dialog:not([open])').waitFor({state:'attached'});
    // The two-country reading spread keeps all three pages for each place, with corrected spelling.
    await context.addInitScript(()=>{sessionStorage.setItem('winter-birthday-word-solved','true');sessionStorage.setItem('winter-birthday-celebrated','true')});
    await p.goto(new URL('#letter',base).href,{waitUntil:'domcontentloaded'});await p.locator('#letter-page:not([hidden])').waitFor({state:'attached'});await p.waitForTimeout(1000);

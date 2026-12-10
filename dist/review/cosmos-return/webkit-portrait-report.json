@@ -1,0 +1,59 @@
+{
+  "engine": "WebKit",
+  "version": "26.5",
+  "viewport": [
+    1032,
+    1376
+  ],
+  "dpr": 2,
+  "physicalDevice": false,
+  "reduced": false,
+  "checks": [
+    "tap/read/collect and right-swipe hint visible",
+    "right drag works",
+    "read saves stable star ID",
+    "reader back stays in sky",
+    "zoom back stays in expanded album",
+    "album back restores sky pan and read state",
+    "astronomy back stays in sky",
+    "Escape follows same hierarchy",
+    "book original retained without source warning",
+    "only explicit root exit returns to About"
+  ],
+  "saved": {
+    "active": true,
+    "render": "canvas",
+    "quality": "layered",
+    "canvasIdle": false,
+    "state": "ready",
+    "entries": 33,
+    "texts": 30,
+    "visible": [
+      "original-wish-1",
+      "original-wish-2",
+      "original-wish-4",
+      "stream-in-your-name",
+      "kept-home-photo-poem",
+      "kept-home-photo-bay-caption",
+      "kept-home-photo-letter"
+    ],
+    "read": [
+      "original-wish-1"
+    ],
+    "selected": null,
+    "pan": -427.6978046578664,
+    "canvas": [
+      2064,
+      2752
+    ],
+    "dpr": 2,
+    "fps": 0.9465215333648841,
+    "frames": 10,
+    "paintMs": 4.214886591800001,
+    "traceSamples": 0,
+    "returningDust": 0,
+    "pointer": null,
+    "reduced": false
+  },
+  "errors": []
+}
