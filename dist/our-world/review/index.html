@@ -1,0 +1,193 @@
+<!doctype html>
+<html lang="zh-CN">
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Our World · 浏览器验收</title>
+  <style>
+    * {
+      box-sizing: border-box;
+    }
+    body {
+      margin: 0;
+      background: #f5f5f7;
+      color: #24272a;
+      font:
+        16px/1.8 system-ui,
+        -apple-system,
+        sans-serif;
+    }
+    main {
+      max-width: 1100px;
+      margin: auto;
+      padding: 40px 24px 80px;
+    }
+    h1 {
+      font-size: clamp(32px, 6vw, 64px);
+      font-weight: 500;
+      letter-spacing: -0.045em;
+      line-height: 1.1;
+    }
+    h2 {
+      font-size: 24px;
+      font-weight: 500;
+      margin-top: 48px;
+    }
+    p {
+      max-width: 72ch;
+    }
+    a {
+      color: #283f64;
+      text-underline-offset: 4px;
+    }
+    video,
+    img {
+      width: 100%;
+      height: auto;
+      display: block;
+    }
+    video {
+      max-height: 72vh;
+      background: #e3e4e6;
+    }
+    figure {
+      margin: 30px 0;
+    }
+    figcaption {
+      font-size: 14px;
+      color: #515961;
+      margin-top: 10px;
+    }
+    .grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 24px;
+    }
+    .grid img {
+      max-height: 76vh;
+      object-fit: contain;
+      object-position: top;
+    }
+    li {
+      margin: 8px 0;
+    }
+    @media (max-width: 700px) {
+      .grid {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
+  <main>
+    <a href="../../#our-world">打开 Our World →</a>
+    <h1>Our World<br />浏览器验收记录</h1>
+    <p>
+      100 个景点，300 张本地原始摄影，600 张展示图和缩略图。原有 269
+      张逐张保持哈希一致，新增 31 张。未合并 main。
+    </p>
+    <p>
+      以下是实际浏览器运行录屏与截图。设备为 WebKit / Chromium 仿真，不是实体
+      iPad 或 iPhone。软件 GPU 的流畅度不能代表硬件
+      GPU；系统相册保存仍需要真机确认。
+    </p>
+    <h2>触控、地球与明信片</h2>
+    <figure>
+      <video
+        controls
+        playsinline
+        preload="none"
+        poster="ipad-landscape-globe.jpg"
+        src="ipad-landscape.mp4"
+      ></video>
+      <figcaption>
+        WebKit · 1376 × 1032，DPR
+        2。包含原生触摸协议的旋转、惯性与双指缩放，以及搜索、收藏、照片、明信片与返回流程。
+      </figcaption>
+    </figure>
+    <figure>
+      <video
+        controls
+        playsinline
+        preload="none"
+        poster="iphone-globe.jpg"
+        src="iphone.mp4"
+      ></video>
+      <figcaption>
+        WebKit · 390 × 844，DPR 2。手机竖屏流程。默认 UIKit 滚动不可在 WPE
+        复现；默认触摸滚动另在 Chromium 验证。
+      </figcaption>
+    </figure>
+    <h2>响应式与高清输出</h2>
+    <div class="grid">
+      <figure>
+        <a href="ipad-landscape-globe.jpg"
+          ><img
+            loading="lazy"
+            src="ipad-landscape-globe.jpg"
+            alt="iPad 横屏地球"
+        /></a>
+        <figcaption>iPad 横屏</figcaption>
+      </figure>
+      <figure>
+        <a href="ipad-portrait-globe.jpg"
+          ><img
+            loading="lazy"
+            src="ipad-portrait-globe.jpg"
+            alt="iPad 竖屏地球"
+        /></a>
+        <figcaption>iPad 竖屏</figcaption>
+      </figure>
+      <figure>
+        <a href="ipad-split-globe.jpg"
+          ><img loading="lazy" src="ipad-split-globe.jpg" alt="iPad 分屏地球"
+        /></a>
+        <figcaption>688px 分屏</figcaption>
+      </figure>
+      <figure>
+        <a href="iphone-globe.jpg"
+          ><img loading="lazy" src="iphone-globe.jpg" alt="手机地球"
+        /></a>
+        <figcaption>390px 手机竖屏</figcaption>
+      </figure>
+      <figure>
+        <a href="desktop-postcard-front.jpg"
+          ><img
+            loading="lazy"
+            src="desktop-postcard-front.jpg"
+            alt="真实摄影明信片正面"
+        /></a>
+        <figcaption>摄影明信片正面 · 已实际下载 2400 × 1440 PNG</figcaption>
+      </figure>
+      <figure>
+        <a href="desktop-postcard-back.jpg"
+          ><img
+            loading="lazy"
+            src="desktop-postcard-back.jpg"
+            alt="照片邮票、收件人与留言的反面"
+        /></a>
+        <figcaption>
+          反面 · 地址、留言与真实摄影邮票 · 合并导出 2400 × 2928
+        </figcaption>
+      </figure>
+    </div>
+    <h2>机器结果与范围</h2>
+    <ul>
+      <li><a href="chromium-report.json">Chromium 桌面与触屏完整报告</a></li>
+      <li><a href="webkit-report.json">WebKit 四种尺寸完整报告</a></li>
+      <li>
+        <a href="lifecycle-report.json">生日流程、Cosmos 与花海暂停/恢复</a
+        >：使用测试摄像头和手势 fixture，不是真人手势。
+      </li>
+      <li>
+        <a href="recovery-report.json">资源失败、WebGL 恢复、分享与重复打开</a
+        >：系统分享接口 mock，未宣称写入系统相册。
+      </li>
+      <li>
+        <a href="archive-verify.json">300 张原图哈希校验</a> ·
+        <a href="pixel-dimensions.json">900 个图像的实际尺寸校验</a>
+      </li>
+      <li>
+        <a href="../photo-credits.json">逐张摄影作者、原始尺寸、来源和许可</a> ·
+        <a href="../photo-report.json">完整摄影报告</a>
+      </li>
+    </ul>
+  </main>
+</html>

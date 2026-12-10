@@ -175,7 +175,7 @@ body{height:auto;min-height:100dvh;overscroll-behavior-y:auto}
 .journey-page .journey-letter-body{overscroll-behavior-y:auto;-webkit-overflow-scrolling:touch}
 #winter-cosmos-dialog{overflow-y:auto!important;overflow-x:hidden!important;-webkit-overflow-scrolling:touch;overscroll-behavior:auto}
 #winter-cosmos-dialog .cosmos-root{overflow:visible;min-height:100dvh}
-#winter-cosmos-dialog .cosmos-stage.is-active{height:auto;min-height:100dvh;overscroll-behavior-y:auto}
+#winter-cosmos-dialog .cosmos-stage.is-active:not(.cosmos-stage-stars){height:auto;min-height:100dvh;overscroll-behavior-y:auto}
 #winter-cosmos-dialog .cosmos-stage-gallery{touch-action:pan-y pinch-zoom;}
 #winter-cosmos-dialog .cosmos-stage-creator{overflow:hidden;overscroll-behavior:contain}
 #cosmos-creator .creator-toolbar{touch-action:pan-y;-webkit-overflow-scrolling:touch}

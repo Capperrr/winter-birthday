@@ -1,0 +1,138 @@
+{
+  "engine": "WebKit",
+  "viewport": [
+    688,
+    1032
+  ],
+  "dpr": 2,
+  "physicalDevice": false,
+  "initial": {
+    "active": true,
+    "render": "canvas",
+    "quality": "layered",
+    "canvasIdle": false,
+    "state": "ready",
+    "entries": 33,
+    "texts": 30,
+    "visible": [
+      "original-wish-1",
+      "original-wish-2",
+      "original-wish-3",
+      "original-wish-4",
+      "birth-and-tomorrows",
+      "stream-in-your-name",
+      "mobius",
+      "subjectively-love"
+    ],
+    "read": [],
+    "selected": null,
+    "pan": 0,
+    "canvas": [
+      1376,
+      2064
+    ],
+    "dpr": 2,
+    "fps": 2.6315789473684212,
+    "frames": 11,
+    "paintMs": 1.2858974704100006,
+    "traceSamples": 0,
+    "returningDust": 0,
+    "pointer": null,
+    "reduced": false
+  },
+  "held": {
+    "active": true,
+    "render": "canvas",
+    "quality": "composited",
+    "canvasIdle": false,
+    "state": "ready",
+    "entries": 33,
+    "texts": 30,
+    "visible": [
+      "original-wish-1",
+      "original-wish-2",
+      "original-wish-3",
+      "original-wish-4",
+      "birth-and-tomorrows",
+      "stream-in-your-name",
+      "mobius",
+      "subjectively-love"
+    ],
+    "read": [],
+    "selected": null,
+    "pan": 26.84,
+    "canvas": [
+      1376,
+      2064
+    ],
+    "dpr": 2,
+    "fps": 0,
+    "frames": 13,
+    "paintMs": 1.0415769510321005,
+    "traceSamples": 2,
+    "returningDust": 0,
+    "pointer": {
+      "x": 473,
+      "y": 589
+    },
+    "reduced": false
+  },
+  "runtime": {
+    "active": true,
+    "render": "canvas",
+    "quality": "composited",
+    "canvasIdle": true,
+    "state": "ready",
+    "entries": 33,
+    "texts": 30,
+    "visible": [
+      "mobius",
+      "subjectively-love",
+      "meant-to-meet",
+      "what-matters",
+      "same-moon",
+      "seen-soul",
+      "your-years",
+      "give-to-now",
+      "born-with-nothing"
+    ],
+    "read": [
+      "mobius"
+    ],
+    "selected": null,
+    "pan": 574.9201561781804,
+    "canvas": [
+      1376,
+      2064
+    ],
+    "dpr": 2,
+    "fps": 0,
+    "frames": 78,
+    "paintMs": 1.130781872185197,
+    "traceSamples": 0,
+    "returningDust": 0,
+    "pointer": null,
+    "reduced": false
+  },
+  "pressed": [
+    0.95,
+    1
+  ],
+  "released": "none",
+  "checks": [
+    "30 complete texts + 3 silent stars",
+    "data-driven positions",
+    "48px invisible touch areas",
+    "native drag responds before release",
+    "inertia without accidental read",
+    "card-free legible reading",
+    "text returns as dust",
+    "stable read ID persists",
+    "offstage render stops",
+    "19-photo gallery and enlargement retained",
+    "China lake and caption removed",
+    "United Kingdom spelling",
+    "four nav labels press and rebound"
+  ],
+  "errors": []
+}

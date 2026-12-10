@@ -1,0 +1,4257 @@
+[
+  {
+    "id": "lofoten",
+    "media": [
+      {
+        "file": "File:Hamnøy, Moskenesøya - Lofoten Islands, Norway.jpg",
+        "source": "https://commons.wikimedia.org/wiki/File:Hamn%C3%B8y,_Moskenes%C3%B8ya_-_Lofoten_Islands,_Norway.jpg",
+        "author": "Stch2022",
+        "license": "CC0",
+        "licenseUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+        "width": 4547,
+        "height": 3410,
+        "score": 18.88375,
+        "image": "photos/lofoten/1.jpg",
+        "bytes": 2453219,
+        "sha256": "5343960d135368b3ad4c8e90e4df099829019ac946b67e773bbadd9b53787293",
+        "quality": "HD original"
+      },
+      {
+        "file": "File:1096. Nordland, Panorama af Raftsund, Lofoten - no-nb digifoto 20160106 00045 bldsa AL1096.jpg",
+        "source": "https://commons.wikimedia.org/wiki/File:1096._Nordland,_Panorama_af_Raftsund,_Lofoten_-_no-nb_digifoto_20160106_00045_bldsa_AL1096.jpg",
+        "author": "Axel Lindahl",
+        "license": "Public domain",
+        "licenseUrl": "",
+        "width": 7109,
+        "height": 5325,
+        "score": 18.7,
+        "image": "photos/lofoten/2.jpg",
+        "bytes": 2817379,
+        "sha256": "7569e7f4848536c8d4f82b5fbf2a22d0f3089146d4139407b19502caf0fe57ba",
+        "quality": "HD original"
+      },
+      {
+        "file": "File:Bjørkneset fra Tekoppstetten. Lofoten in North Norway.jpg",
+        "source": "https://commons.wikimedia.org/wiki/File:Bj%C3%B8rkneset_fra_Tekoppstetten._Lofoten_in_North_Norway.jpg",
+        "author": "Guillaume Baviere",
+        "license": "CC BY-SA 2.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0",
+        "width": 6872,
+        "height": 2591,
+        "score": 17.591,
+        "image": "photos/lofoten/3.jpg",
+        "bytes": 3403954,
+        "sha256": "d13242568d33cd1651c80c164a8627634835f31bc944ef5099f391501606a478",
+        "quality": "HD original"
+      }
+    ]
+  },
+  {
+    "id": "godafoss",
+    "media": [
+      {
+        "file": "File:Goðafoss Island.jpg",
+        "source": "https://commons.wikimedia.org/wiki/File:Go%C3%B0afoss_Island.jpg",
+        "author": "Superbass",
+        "license": "CC BY-SA 3.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+        "width": 3888,
+        "height": 2592,
+        "score": 17.252000000000002,
+        "image": "photos/godafoss/1.jpg",
+        "bytes": 3284038,
+        "sha256": "0d4904acb5382d038de7294d6c2dcb333ffc4ee572731dbab9dc5bfbdbb0449c",
+        "quality": "HD original"
+      },
+      {
+        "file": "File:211 - cascata Goðafoss.jpg",
+        "source": "https://commons.wikimedia.org/wiki/File:211_-_cascata_Go%C3%B0afoss.jpg",
+        "author": "GRANDE PUFFO VCO",
+        "license": "CC BY-SA 4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+        "width": 3264,
+        "height": 1836,
+        "score": 15.716000000000001,
+        "image": "photos/godafoss/2.jpg",
+        "bytes": 2201975,
+        "sha256": "02546684d89566e2488c0824f13060e05e21586b68e1f98950ae579c9699d4d7",
+        "quality": "HD original"
+      },
+      {
+        "file": "File:201 - cascata Goðafoss Paolo.jpg",
+        "source": "https://commons.wikimedia.org/wiki/File:201_-_cascata_Go%C3%B0afoss_Paolo.jpg",
+        "author": "GRANDE PUFFO VCO",
+        "license": "CC BY-SA 4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+        "width": 3888,
+        "height": 2802,
+        "score": 15.462000000000002,
+        "image": "photos/godafoss/3.jpg",
+        "bytes": 1633528,
+        "sha256": "7ab15344e96e7916cc3fc6a9fe6d627c2d8b2aa109527908920566d90b5da03e",
+        "quality": "HD original"
+      }
+    ]
+  },
+  {
+    "id": "torres",
+    "media": [
+      {
+        "file": "File:Los Cuernos de Torres del Paine.jpg",
+        "source": "https://commons.wikimedia.org/wiki/File:Los_Cuernos_de_Torres_del_Paine.jpg",
+        "author": "Natalia Reyes Escobar",
+        "license": "CC BY-SA 4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+        "width": 5183,
+        "height": 3251,
+        "score": 25.5,
+        "image": "photos/torres/1.jpg",
+        "bytes": 4634432,
+        "sha256": "69cb15a4e16b7be2e70c59780e2601d2c381d2c3fb6426cfcf85c82e4ae62df3",
+        "quality": "HD original"
+      },
+      {
+        "file": "File:View of Grey Glacier in Torres del Paine National Park, Chilean Patagonia.jpg",
+        "source": "https://commons.wikimedia.org/wiki/File:View_of_Grey_Glacier_in_Torres_del_Paine_National_Park,_Chilean_Patagonia.jpg",
+        "author": "Duiliofg",
+        "license": "CC BY 4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by/4.0",
+        "width": 5396,
+        "height": 2997,
+        "score": 24.597,
+        "image": "photos/torres/2.jpg",
+        "bytes": 2030217,
+        "sha256": "389881a08712407f17849546886f00fd7731cc8cb36246243662208d3607bbe7",
+        "quality": "HD original"
+      },
+      {
+        "file": "File:Torres del paine, los cuernos.jpg",
+        "source": "https://commons.wikimedia.org/wiki/File:Torres_del_paine,_los_cuernos.jpg",
+        "author": "Rodrigolatorrepolloni",
+        "license": "CC BY-SA 4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+        "width": 4032,
+        "height": 3024,
+        "score": 23.34,
+        "image": "photos/torres/3.jpg",
+        "bytes": 1398699,
+        "sha256": "aa9b95597c0edd35ebacda64ecceb7e3431d5f5fdb0d93ac82029fa58a5b146b",
+        "quality": "HD original"
+      }
+    ]
+  },
+  {
+    "id": "sossusvlei",
+    "media": [
+      {
+        "file": "File:Sossusvlei sand dunes.jpg",
+        "source": "https://commons.wikimedia.org/wiki/File:Sossusvlei_sand_dunes.jpg",
+        "author": "Winfried Bruenken ( Amrum )",
+        "license": "CC BY-SA 2.5",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.5",
+        "width": 2288,
+        "height": 1712,
+        "score": 17.772,
+        "image": "photos/sossusvlei/1.jpg",
+        "bytes": 1590880,
+        "sha256": "1d44e697cf8cb9e4bc7c107a4fe02c567a85f9015e3d2a6c4f9568f6bb763d84",
+        "quality": "HD original"
+      },
+      {
+        "file": "File:Thorn Tree Sossusvlei Namib Desert Namibia Luca Galuzzi 2004.JPG",
+        "source": "https://commons.wikimedia.org/wiki/File:Thorn_Tree_Sossusvlei_Namib_Desert_Namibia_Luca_Galuzzi_2004.JPG",
+        "author": "Luca Galuzzi ( Lucag )",
+        "license": "CC BY-SA 2.5",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.5",
+        "width": 2000,
+        "height": 1333,
+        "score": 16.533,
+        "image": "photos/sossusvlei/2.jpg",
+        "bytes": 992227,
+        "sha256": "77c8e10c609b14354b2f4a0838438ecb333d3c833795f094f701611ea70517e2",
+        "quality": "HD original"
+      },
+      {
+        "file": "File:2011-02-09 066.JPG",
+        "source": "https://commons.wikimedia.org/wiki/File:2011-02-09_066.JPG",
+        "author": "Anagoria",
+        "license": "CC BY 3.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by/3.0",
+        "width": 4752,
+        "height": 3168,
+        "score": 14.740000000000002,
+        "image": "photos/sossusvlei/3.jpg",
+        "bytes": 4508411,
+        "sha256": "1cd6ec29834ad206ad20d8d1883146f86c78a7fec0459c56f0eb4f9d170ebced",
+        "quality": "HD original"
+      }
+    ]
+  },
+  {
+    "id": "moraine",
+    "media": [
+      {
+        "file": "File:.Moraine Lake & Mount Fay seen from Mount Temple Summit.jpg",
+        "source": "https://commons.wikimedia.org/wiki/File:.Moraine_Lake_%26_Mount_Fay_seen_from_Mount_Temple_Summit.jpg",
+        "author": "Khoshhat",
+        "license": "CC BY-SA 4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+        "width": 4608,
+        "height": 2592,
+        "score": 18.052,
+        "image": "photos/moraine/1.jpg",
+        "bytes": 3669240,
+        "sha256": "05335482f5697a8174e1249c4c3785262b513fa68deb414cdb06fbc730390193",
+        "quality": "HD original"
+      },
+      {
+        "file": "File:Moraine Lake & Mount Fay.jpg",
+        "source": "https://commons.wikimedia.org/wiki/File:Moraine_Lake_%26_Mount_Fay.jpg",
+        "author": "Khoshhat",
+        "license": "CC BY-SA 4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+        "width": 4608,
+        "height": 2592,
+        "score": 18.052,
+        "image": "photos/moraine/2.jpg",
+        "bytes": 3367052,
+        "sha256": "f731eb2ca3681fe63b2003c2e25955559e76cb7e4ee73748552694c2577ac124",
+        "quality": "HD original"
+      },
+      {
+        "file": "File:,Moraine Lake & Mount Fay seen from Mount Temple Summit.jpg",
+        "source": "https://commons.wikimedia.org/wiki/File:,Moraine_Lake_%26_Mount_Fay_seen_from_Mount_Temple_Summit.jpg",
+        "author": "Khoshhat",
+        "license": "CC BY-SA 4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+        "width": 4608,
+        "height": 2592,
+        "score": 18.052,
+        "image": "photos/moraine/3.jpg",
+        "bytes": 3592484,
+        "sha256": "7ec80a8f2f3c0fdb0acabf4ff087a44f9f56382e9e0ec81d86121713837dd069",
+        "quality": "HD original"
+      }
+    ]
+  },
+  {
+    "id": "milford",
+    "media": [
+      {
+        "file": "File:Milford Sound in Fiordland National Park 14.jpg",
+        "source": "https://commons.wikimedia.org/wiki/File:Milford_Sound_in_Fiordland_National_Park_14.jpg",
+        "author": "Krzysztof Golik",
+        "license": "CC BY-SA 4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+        "width": 4004,
+        "height": 1644,
+        "score": 21.649,
+        "image": "photos/milford/1.jpg",
+        "bytes": 4633863,
+        "sha256": "73051717018a794abe9108b5faf824a1e954f7ba658547fec0586b4cffce0d09",
+        "quality": "HD original"
+      },
+      {
+        "file": "File:Milford Sound (New Zealand).JPG",
+        "source": "https://commons.wikimedia.org/wiki/File:Milford_Sound_(New_Zealand).JPG",
+        "author": "Maros M r a z ( Maros )",
+        "license": "CC BY-SA 3.0",
+        "licenseUrl": "http://creativecommons.org/licenses/by-sa/3.0/",
+        "width": 4878,
+        "height": 1766,
+        "score": 19.166,
+        "image": "photos/milford/2.jpg",
+        "bytes": 1929766,
+        "sha256": "5845c59970ccfc3ee64ff60daa7aee7253f75e8c1c4a955e52c7dc4e16c064df",
+        "quality": "HD original"
+      },
+      {
+        "file": "File:Milford Sound and Sinbad Gully -New Zealand-9Jan2009.jpg",
+        "source": "https://commons.wikimedia.org/wiki/File:Milford_Sound_and_Sinbad_Gully_-New_Zealand-9Jan2009.jpg",
+        "author": "archiescat",
+        "license": "CC BY 2.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
+        "width": 4272,
+        "height": 2848,
+        "score": 17.988,
+        "image": "photos/milford/3.jpg",
+        "bytes": 3879216,
+        "sha256": "106e97e299bda3c6cc85141d64d3c759a22090c3ec5b5ee459f090fa8e208a32",
+        "quality": "HD original"
+      }
+    ]
+  },
+  {
+    "id": "uyuni",
+    "media": [
+      {
+        "file": "File:Piles of Salt Salar de Uyuni Bolivia Luca Galuzzi 2006 a.jpg",
+        "source": "https://commons.wikimedia.org/wiki/File:Piles_of_Salt_Salar_de_Uyuni_Bolivia_Luca_Galuzzi_2006_a.jpg",
+        "author": "Luca Galuzzi ( Lucag ), edit by Trialsanderrors",
+        "license": "CC BY-SA 2.5",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.5",
+        "width": 2000,
+        "height": 1320,
+        "score": 19.12,
+        "image": "photos/uyuni/1.jpg",
+        "bytes": 913803,
+        "sha256": "abcae651ce2266e5e4d97e96c024cc3c687e316bcd5fcc85b1a5532379b67377",
+        "quality": "HD original"
+      },
+      {
+        "file": "File:SALAR DE UYUNI paisaje UYUNI-POTOSÍ.jpg",
+        "source": "https://commons.wikimedia.org/wiki/File:SALAR_DE_UYUNI_paisaje_UYUNI-POTOS%C3%8D.jpg",
+        "author": "PeñayLillo",
+        "license": "CC BY-SA 4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+        "width": 5472,
+        "height": 3648,
+        "score": 18,
+        "image": "photos/uyuni/2.jpg",
+        "bytes": 1611373,
+        "sha256": "a97f7ba8e6a3f0813b6afeeecab7ca0166257e73efb434ed2331287867e18c09",
+        "quality": "HD original"
+      },
+      {
+        "file": "File:Bolivia - Salar de Uyuni 01.jpg",
+        "source": "https://commons.wikimedia.org/wiki/File:Bolivia_-_Salar_de_Uyuni_01.jpg",
+        "author": "P. Hughes",
+        "license": "CC BY 4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by/4.0",
+        "width": 5873,
+        "height": 3863,
+        "score": 18,
+        "image": "photos/uyuni/3.jpg",
+        "bytes": 4816731,
+        "sha256": "45a9bed140c8dac93198c17e89321db3d3cc418861989356bf0874dbb9ab8910",
+        "quality": "HD original"
+      }
+    ]
+  },
+  {
+    "id": "bled",
+    "media": [
+      {
+        "file": "File:SloveeniaBled.jpg",
+        "source": "https://commons.wikimedia.org/wiki/File:SloveeniaBled.jpg",
+        "author": "Abrget47j",
+        "license": "CC BY-SA 3.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+        "width": 3600,
+        "height": 2403,
+        "score": 17.503,
+        "image": "photos/bled/1.jpg",
+        "bytes": 4810034,
+        "sha256": "860523ef14b9033c68a8c97157aac36550aad9dd766b9ced8511e8e70218090c",
+        "quality": "HD original"
+      },
+      {
+        "file": "File:Bled Lake Slovenia Loop Air Show Bled 2013.jpg",
+        "source": "https://commons.wikimedia.org/wiki/File:Bled_Lake_Slovenia_Loop_Air_Show_Bled_2013.jpg",
+        "author": "Gregor Trampuš",
+        "license": "CC0",
+        "licenseUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+        "width": 3072,
+        "height": 1518,
+        "score": 17.357999999999997,
+        "image": "photos/bled/2.jpg",
+        "bytes": 3575747,
+        "sha256": "9998f12d0d7cd0380bdb7b55ff4601b0de54effe6d886fd4e94d4452022d8699",
+        "quality": "HD original"
+      },
+      {
+        "file": "File:Panorama Bled 01.jpg",
+        "source": "https://commons.wikimedia.org/wiki/File:Panorama_Bled_01.jpg",
+        "author": "Mihael Grmek",
+        "license": "CC BY-SA 3.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+        "width": 3041,
+        "height": 1200,
+        "score": 16.50125,
+        "image": "photos/bled/3.jpg",
+        "bytes": 3230983,
+        "sha256": "963b1174989570ffad757aa5ab5b1af868c71a8933cdf4a1825f9a2fd9150491",
+        "quality": "HD original"
+      }
+    ]
+  },
+  {
+    "id": "zhangjiajie",
+    "media": [
+      {
+        "file": "File:Zhangjiajie Qianguqing Scenic Spot 02.jpg",
+        "source": "https://commons.wikimedia.org/wiki/File:Zhangjiajie_Qianguqing_Scenic_Spot_02.jpg",
+        "author": "Codas",
+        "license": "CC BY-SA 4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+        "width": 4032,
+        "height": 3024,
+        "score": 15.739999999999998,
+        "image": "photos/zhangjiajie/1.jpg",
+        "bytes": 2377987,
+        "sha256": "061ef4e78dadf7fdf44c075f959eece2335fcb882d298ba8af49ac5522e3b830",
+        "quality": "HD original"
+      },
+      {
+        "file": "File:Zhangjiajie Qianguqing Scenic Spot 01.jpg",
+        "source": "https://commons.wikimedia.org/wiki/File:Zhangjiajie_Qianguqing_Scenic_Spot_01.jpg",
+        "author": "Codas",
+        "license": "CC BY-SA 4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+        "width": 4032,
+        "height": 3024,
+        "score": 15.739999999999998,
+        "image": "photos/zhangjiajie/2.jpg",
+        "bytes": 2485316,
+        "sha256": "596186f3cfcc6846e11d06ff0d691ee6fed61d4e8236a492155951cd62ed1ca3",
+        "quality": "HD original"
+      },
+      {
+        "file": "File:武陵源 - panoramio (3).jpg",
+        "source": "https://commons.wikimedia.org/wiki/File:%E6%AD%A6%E9%99%B5%E6%BA%90_-_panoramio_(3).jpg",
+        "author": "gdczjkk",
+        "license": "CC BY 3.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by/3.0",
+        "width": 3648,
+        "height": 2736,
+        "score": 10.296,
+        "image": "photos/zhangjiajie/3.jpg",
+        "bytes": 2163431,
+        "sha256": "28b05da4579a0d4f19cb3af0b1835d84d2c7242c451f75f135f7b66113d2c3a5",
+        "quality": "HD original"
+      }
+    ]
+  },
+  {
+    "id": "fuji",
+    "media": [
+      {
+        "file": "File:Lake Kawaguchi & Mount Fuji, Japan - Sony A7R (11832123266).jpg",
+        "source": "https://commons.wikimedia.org/wiki/File:Lake_Kawaguchi_%26_Mount_Fuji,_Japan_-_Sony_A7R_(11832123266).jpg",
+        "author": "Luke Ma from Taipei, Taiwan ROC",
+        "license": "CC BY 2.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
+        "width": 2000,
+        "height": 1335,
+        "score": 16.135,
+        "image": "photos/fuji/1.jpg",
+        "bytes": 1747272,
+        "sha256": "c30460a75c804eb7882f82fe5de854645fb1ce38f8a1701df7109d15c91dc4c1",
+        "quality": "HD original"
+      }
+    ]
+  },
+  {
+    "id": "dolomites",
+    "media": [
+      {
+        "file": "File:Tri Cime panorama 1.jpg",
+        "source": "https://commons.wikimedia.org/wiki/File:Tri_Cime_panorama_1.jpg",
+        "author": "kallerna",
+        "license": "CC BY-SA 4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+        "width": 7610,
+        "height": 3000,
+        "score": 22.299999999999997,
+        "image": "photos/dolomites/1.jpg",
+        "bytes": 4563216,
+        "sha256": "0614b80b29dbbb9aa0bf2ed114aa576e5a161f5e7de65ebd0eebc7e35802bb36",
+        "quality": "HD original"
+      },
+      {
+        "file": "File:Starry Sky above Tre Cime di Lavaredo.jpg",
+        "source": "https://commons.wikimedia.org/wiki/File:Starry_Sky_above_Tre_Cime_di_Lavaredo.jpg",
+        "author": "_大面",
+        "license": "CC BY 2.5",
+        "licenseUrl": "https://creativecommons.org/licenses/by/2.5",
+        "width": 2888,
+        "height": 2000,
+        "score": 17.11,
+        "image": "photos/dolomites/2.jpg",
+        "bytes": 1406528,
+        "sha256": "615152b202896931d95c1caa92cb1d7da65722f779e6c30c1cb2e6bc6d3caf4a",
+        "quality": "HD original"
+      },
+      {
+        "file": "File:2019 Tre Cime.jpg",
+        "source": "https://commons.wikimedia.org/wiki/File:2019_Tre_Cime.jpg",
+        "author": "Tiia Monto",
+        "license": "CC BY-SA 3.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+        "width": 3434,
+        "height": 1965,
+        "score": 17.0575,
+        "image": "photos/dolomites/3.jpg",
+        "bytes": 1824940,
+        "sha256": "55412bd0e303ee4dc6329fd71b780f69cc0c6503afabe663a54265efeeecde92",
+        "quality": "HD original"
+      }
+    ]
+  },
+  {
+    "id": "faroe",
+    "media": [
+      {
+        "file": "File:Eidiskollur 3.jpg",
+        "source": "https://commons.wikimedia.org/wiki/File:Eidiskollur_3.jpg",
+        "author": "kallerna",
+        "license": "CC BY-SA 4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+        "width": 4500,
+        "height": 3000,
+        "score": 13.625,
+        "image": "photos/faroe/1.jpg",
+        "bytes": 4717069,
+        "sha256": "fb8596049d2276742c5bed675b7e85778d1ce04cde26b7d27d673fcf846c7681",
+        "quality": "HD original"
+      },
+      {
+        "file": "File:Suðuroy 8.jpg",
+        "source": "https://commons.wikimedia.org/wiki/File:Su%C3%B0uroy_8.jpg",
+        "author": "kallerna",
+        "license": "CC BY-SA 4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+        "width": 4200,
+        "height": 2800,
+        "score": 13.05,
+        "image": "photos/faroe/2.jpg",
+        "bytes": 3260020,
+        "sha256": "1220df1987ac472ac0c25fc20d729478c813a019dfb3bb3161628d7dc4b2c04d",
+        "quality": "HD original"
+      },
+      {
+        "file": "File:Fjord Kollafjørður, Faroe Islands.JPG",
+        "source": "https://commons.wikimedia.org/wiki/File:Fjord_Kollafj%C3%B8r%C3%B0ur,_Faroe_Islands.JPG",
+        "author": "Erik Christensen , Porkeri ( Contact at the Danish Wikipedia )",
+        "license": "CC BY-SA 3.0",
+        "licenseUrl": "http://creativecommons.org/licenses/by-sa/3.0/",
+        "width": 2560,
+        "height": 1704,
+        "score": 12.304,
+        "image": "photos/faroe/3.jpg",
+        "bytes": 958413,
+        "sha256": "22fabf5e2dee553bf2427f1a92a9993c515f7ae13dcae59d730b9e05295a0571",
+        "quality": "HD original"
+      }
+    ]
+  },
+  {
+    "id": "patagonia-fitz",
+    "media": [
+      {
+        "file": "File:Monte Fitz Roy - Parque Nacional Los Glaciares - panoramio (1).jpg",
+        "source": "https://commons.wikimedia.org/wiki/File:Monte_Fitz_Roy_-_Parque_Nacional_Los_Glaciares_-_panoramio_(1).jpg",
+        "author": "littletroll",
+        "license": "CC BY-SA 3.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+        "width": 4493,
+        "height": 2066,
+        "score": 24.18225,
+        "image": "photos/patagonia-fitz/1.jpg",
+        "bytes": 1088707,
+        "sha256": "ea942cc63f199adb195447680a063bbaaefb7555fb22346cac354454d4d3c4c9",
+        "quality": "HD original"
+      },
+      {
+        "file": "File:Mount Fitz Roy at Sunset.jpg",
+        "source": "https://commons.wikimedia.org/wiki/File:Mount_Fitz_Roy_at_Sunset.jpg",
+        "author": "Masa Sakano",
+        "license": "CC BY-SA 2.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0",
+        "width": 3968,
+        "height": 2313,
+        "score": 23.973,
+        "image": "photos/patagonia-fitz/2.jpg",
+        "bytes": 2216665,
+        "sha256": "a8e0205e04445271fd06bbe0d7f2263966879b0a5bb9378b9bb67f27b40462f2",
+        "quality": "HD original"
+      },
+      {
+        "file": "File:Mount Fitz Roy from Mirador Fitz Roy.jpg",
+        "source": "https://commons.wikimedia.org/wiki/File:Mount_Fitz_Roy_from_Mirador_Fitz_Roy.jpg",
+        "author": "Redondo8",
+        "license": "CC BY-SA 3.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+        "width": 3000,
+        "height": 2000,
+        "score": 19.75,
+        "image": "photos/patagonia-fitz/3.jpg",
+        "bytes": 3761932,
+        "sha256": "d732bd617670e44e041060aaf6811a14bef20c4907a3880dd81544b9ed97dae0",
+        "quality": "HD original"
+      }
+    ]
+  },
+  {
+    "id": "iguazu",
+    "media": [
+      {
+        "file": "File:J31 190 Garganta del Diablo, Fallkante Ostseite.jpg",
+        "source": "https://commons.wikimedia.org/wiki/File:J31_190_Garganta_del_Diablo,_Fallkante_Ostseite.jpg",
+        "author": "Falk2",
+        "license": "CC BY-SA 4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+        "width": 5604,
+        "height": 3736,
+        "score": 14,
+        "image": "photos/iguazu/1.jpg",
+        "bytes": 4339591,
+        "sha256": "215a1cc601d2adb4ee1446a3898b73f6d2a7af4ac4be3052ed30dd16fab9f667",
+        "quality": "HD original"
+      },
+      {
+        "file": "File:The Iguaçu Falls.jpg",
+        "source": "https://commons.wikimedia.org/wiki/File:The_Igua%C3%A7u_Falls.jpg",
+        "author": "Fellipe Toffolo de Souza",
+        "license": "CC BY-SA 4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+        "width": 4096,
+        "height": 2304,
+        "score": 12.424,
+        "image": "photos/iguazu/2.jpg",
+        "bytes": 2922725,
+        "sha256": "7e78220d3bdc4e001db79a10dcec0e80014dfff26acf88d107da2b1bfedc899d",
+        "quality": "HD original"
+      },
+      {
+        "file": "File:The Iguaçu Falls with a rainbow in a sunny day II.jpg",
+        "source": "https://commons.wikimedia.org/wiki/File:The_Igua%C3%A7u_Falls_with_a_rainbow_in_a_sunny_day_II.jpg",
+        "author": "Fellipe Toffolo de Souza",
+        "license": "CC BY-SA 4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+        "width": 4096,
+        "height": 2304,
+        "score": 12.424,
+        "image": "photos/iguazu/3.jpg",
+        "bytes": 4295646,
+        "sha256": "1eeca79ca675751e61db2ca9a42a71fc81526ad46f7e86a44e6dee0ac56f97d5",
+        "quality": "HD original"
+      }
+    ]
+  },
+  {
+    "id": "lençois",
+    "media": [
+      {
+        "file": "File:Lençois Maranhenses-Sunset.jpg",
+        "source": "https://commons.wikimedia.org/wiki/File:Len%C3%A7ois_Maranhenses-Sunset.jpg",
+        "author": "Dlaurini",
+        "license": "CC BY-SA 4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+        "width": 4288,
+        "height": 2848,
+        "score": 19.908,
+        "image": "photos/len%C3%A7ois/1.jpg",
+        "bytes": 3072455,
+        "sha256": "cc15b871b6c55c6f68683665f36a764e8103017f95529ebb0eeb3a6fdd5eb9ef",
+        "quality": "HD original"
+      },
+      {
+        "file": "File:PARNA dos Lençóis Maranhenses - Brunonogaki(002).jpg",
+        "source": "https://commons.wikimedia.org/wiki/File:PARNA_dos_Len%C3%A7%C3%B3is_Maranhenses_-_Brunonogaki(002).jpg",
+        "author": "Brunonogaki",
+        "license": "CC BY-SA 4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+        "width": 5958,
+        "height": 3972,
+        "score": 18,
+        "image": "photos/len%C3%A7ois/2.jpg",
+        "bytes": 1962427,
+        "sha256": "26211510cf3692319e5c7c140be5a8f500eaa62274540913c2c20b310835a764",
+        "quality": "HD original"
+      },
+      {
+        "file": "File:Lençois Maranhenses-13.jpg",
+        "source": "https://commons.wikimedia.org/wiki/File:Len%C3%A7ois_Maranhenses-13.jpg",
+        "author": "Dlaurini",
+        "license": "CC BY-SA 4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+        "width": 5900,
+        "height": 2608,
+        "score": 17.608,
+        "image": "photos/len%C3%A7ois/3.jpg",
+        "bytes": 2112063,
+        "sha256": "7ad606868b9402f35228ce3674449f7c33465d1229e2cfbc99eac4d05de43d25",
+        "quality": "HD original"
+      }
+    ]
+  },
+  {
+    "id": "chapada",
+    "media": [
+      {
+        "file": "File:Parque Nacional da Chapada dos Veadeiros - Liu Idárraga Orozco (24).jpg",
+        "source": "https://commons.wikimedia.org/wiki/File:Parque_Nacional_da_Chapada_dos_Veadeiros_-_Liu_Id%C3%A1rraga_Orozco_(24).jpg",
+        "author": "Liu Idárraga Orozco",
+        "license": "CC BY-SA 4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+        "width": 5122,
+        "height": 3406,
+        "score": 18,
+        "image": "photos/chapada/1.jpg",
+        "bytes": 4136965,
+        "sha256": "e1936053268de06f5dfc75c32617491f2784b258e2c9eeb792542fd49de69e36",
+        "quality": "HD original"
+      },
+      {
+        "file": "File:Parque Nacional da Chapada dos Veadeiros - Liu Idárraga Orozco (25).jpg",
+        "source": "https://commons.wikimedia.org/wiki/File:Parque_Nacional_da_Chapada_dos_Veadeiros_-_Liu_Id%C3%A1rraga_Orozco_(25).jpg",
+        "author": "Liu Idárraga Orozco",
+        "license": "CC BY-SA 4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+        "width": 5817,
+        "height": 3490,
+        "score": 18,
+        "image": "photos/chapada/2.jpg",
+        "bytes": 3491423,
+        "sha256": "644bcc2e60af04009aaf981f4a932cab9ed58e615cdefdc1e0caa577770dc0dd",
+        "quality": "HD original"
+      },
+      {
+        "file": "File:Parque Nacional da Chapada dos Veadeiros - Liu Idárraga Orozco (26).jpg",
+        "source": "https://commons.wikimedia.org/wiki/File:Parque_Nacional_da_Chapada_dos_Veadeiros_-_Liu_Id%C3%A1rraga_Orozco_(26).jpg",
+        "author": "Liu Idárraga Orozco",
+        "license": "CC BY-SA 4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+        "width": 6016,
+        "height": 4000,
+        "score": 18,
+        "image": "photos/chapada/3.jpg",
+        "bytes": 4320150,
+        "sha256": "1dbe448f38a8794e841463d0e32b221f8025b4b49e056e9bb9df8fba8f36b234",
+        "quality": "HD original"
+      }
+    ]
+  },
+  {
+    "id": "atacama",
+    "media": [
+      {
+        "file": "File:FCAB EMD GT22CU-3 San Pedro - Ascotan.jpg",
+        "source": "https://commons.wikimedia.org/wiki/File:FCAB_EMD_GT22CU-3_San_Pedro_-_Ascotan.jpg",
+        "author": "Kabelleger / David Gubler",
+        "license": "CC BY-SA 4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+        "width": 4781,
+        "height": 2951,
+        "score": 19.92725,
+        "image": "photos/atacama/1.jpg",
+        "bytes": 2962191,
+        "sha256": "557fe554655703f3c222be9ef31fdeb3e887c7539416805518e6cad0c9b0a51a",
+        "quality": "HD original"
+      },
+      {
+        "file": "File:FCAB Clyde GL22C Prat - Cumbre pass.jpg",
+        "source": "https://commons.wikimedia.org/wiki/File:FCAB_Clyde_GL22C_Prat_-_Cumbre_pass.jpg",
+        "author": "Kabelleger / David Gubler ( http://www.bahnbilder.ch )",
+        "license": "CC BY-SA 3.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+        "width": 4416,
+        "height": 2726,
+        "score": 19.246,
+        "image": "photos/atacama/2.jpg",
+        "bytes": 3612818,
+        "sha256": "652d247f40d9b8a98b588ecbf3f4f253c514788eeeedfcb9554ddb2cbac45c6b",
+        "quality": "HD original"
+      },
+      {
+        "file": "File:Lama at Atacama Desert.jpg",
+        "source": "https://commons.wikimedia.org/wiki/File:Lama_at_Atacama_Desert.jpg",
+        "author": "Jumars91919120",
+        "license": "CC BY-SA 4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+        "width": 4592,
+        "height": 2584,
+        "score": 18.024,
+        "image": "photos/atacama/3.jpg",
+        "bytes": 2847873,
+        "sha256": "6fb31635da6e60f7b9929022636b05f3399dcee35933c0d9e6030635b3c47057",
+        "quality": "HD original"
+      }
+    ]
+  },
+  {
+    "id": "laguna-colorada",
+    "media": [
+      {
+        "file": "File:Lama glama Laguna Colorada 2.jpg",
+        "source": "https://commons.wikimedia.org/wiki/File:Lama_glama_Laguna_Colorada_2.jpg",
+        "author": "kallerna",
+        "license": "CC BY-SA 4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+        "width": 6000,
+        "height": 4000,
+        "score": 24,
+        "image": "photos/laguna-colorada/1.jpg",
+        "bytes": 4775389,
+        "sha256": "1768eff6ef9d6887cee015121a59500bdabfc949e524ac6b2b504d53b1a788c4",
+        "quality": "HD original"
+      },
+      {
+        "file": "File:Camino a Laguna Colorada.jpg",
+        "source": "https://commons.wikimedia.org/wiki/File:Camino_a_Laguna_Colorada.jpg",
+        "author": "DanielGuzmanDuchen",
+        "license": "CC BY-SA 4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+        "width": 4608,
+        "height": 3072,
+        "score": 17.759999999999998,
+        "image": "photos/laguna-colorada/2.jpg",
+        "bytes": 4450473,
+        "sha256": "17b6be2b64458168d083da0256761a89af14b01cf848e688cf54c63ac921ac32",
+        "quality": "HD original"
+      },
+      {
+        "file": "File:Laguna Colorada Reserva nacional de fauna andina Eduardo Abaroa 08.jpg",
+        "source": "https://commons.wikimedia.org/wiki/File:Laguna_Colorada_Reserva_nacional_de_fauna_andina_Eduardo_Abaroa_08.jpg",
+        "author": "Karenrek",
+        "license": "CC BY-SA 4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+        "width": 4608,
+        "height": 2592,
+        "score": 17.352,
+        "image": "photos/laguna-colorada/3.jpg",
+        "bytes": 1864913,
+        "sha256": "dd03c4dc405e941d08bedd8a25386646aa6f12d263c3f6f356ba3a3d6080fb11",
+        "quality": "HD original"
+      }
+    ]
+  },
+  {
+    "id": "vinicunca",
+    "media": [
+      {
+        "file": "File:10.26 Rainbow Mountain-18.jpg",
+        "source": "https://commons.wikimedia.org/wiki/File:10.26_Rainbow_Mountain-18.jpg",
+        "author": "Esmée Winnubst",
+        "license": "CC BY 2.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
+        "width": 4928,
+        "height": 3264,
+        "score": 19.7,
+        "image": "photos/vinicunca/1.jpg",
+        "bytes": 1110233,
+        "sha256": "f35d557f298347c5b86fa479d0d8cccb755d20602601cf9fe8a9f9ef3bd87252",
+        "quality": "HD original"
+      },
+      {
+        "file": "File:Rainbow Mountain Peru.jpg",
+        "source": "https://commons.wikimedia.org/wiki/File:Rainbow_Mountain_Peru.jpg",
+        "author": "MareikeHeuer(WMDE)",
+        "license": "CC0",
+        "licenseUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+        "width": 4608,
+        "height": 3456,
+        "score": 17.46,
+        "image": "photos/vinicunca/2.jpg",
+        "bytes": 510170,
+        "sha256": "484799ef8c35122bbb065b578ea310db9f4c23cc780aeed77e3d823bc96b8b68",
+        "quality": "HD original"
+      },
+      {
+        "file": "File:Red valley.jpg",
+        "source": "https://commons.wikimedia.org/wiki/File:Red_valley.jpg",
+        "author": "Havardtl",
+        "license": "CC BY 4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by/4.0",
+        "width": 5478,
+        "height": 3652,
+        "score": 16.299999999999997,
+        "image": "photos/vinicunca/3.jpg",
+        "bytes": 4270544,
+        "sha256": "a630927ffac08c61cbee2095ed2bbbbc70e62bc4554fa3dbaa2fd5f56172e21d",
+        "quality": "HD original"
+      }
+    ]
+  },
+  {
+    "id": "quilotoa",
+    "media": []
+  },
+  {
+    "id": "angel",
+    "media": [
+      {
+        "file": "File:Camino al Salto Angel.JPG",
+        "source": "https://commons.wikimedia.org/wiki/File:Camino_al_Salto_Angel.JPG",
+        "author": "Bellido15",
+        "license": "CC BY-SA 3.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+        "width": 3888,
+        "height": 2592,
+        "score": 12.452,
+        "image": "photos/angel/1.jpg",
+        "bytes": 4375588,
+        "sha256": "d1cf3c497f95df5c46497029f288bf98fbef78457cb4add2d1f541d3ccd35037",
+        "quality": "HD original"
+      },
+      {
+        "file": "File:Auyantepuy.JPG",
+        "source": "https://commons.wikimedia.org/wiki/File:Auyantepuy.JPG",
+        "author": "Gabrielplopez",
+        "license": "CC BY-SA 3.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+        "width": 3888,
+        "height": 2592,
+        "score": 12.452,
+        "image": "photos/angel/2.jpg",
+        "bytes": 3298725,
+        "sha256": "5cfcaccd24f117f25b8fe801af52c48106bfb9c011cb42686a96ccd42db7c71c",
+        "quality": "HD original"
+      },
+      {
+        "file": "File:Kerepakupai Vená II.JPG",
+        "source": "https://commons.wikimedia.org/wiki/File:Kerepakupai_Ven%C3%A1_II.JPG",
+        "author": "Sinfinitu",
+        "license": "CC BY 3.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by/3.0",
+        "width": 3456,
+        "height": 2304,
+        "score": 11.624,
+        "image": "photos/angel/3.jpg",
+        "bytes": 1516429,
+        "sha256": "bd740c42fcf0ad6bf92429a69a3ea9cf4f881b530836093cf0da160bc0932464",
+        "quality": "HD original"
+      }
+    ]
+  },
+  {
+    "id": "galapagos",
+    "media": [
+      {
+        "file": "File:Another spectacular sunset from off the SW coast of Isla San Critobal (16503578300).jpg",
+        "source": "https://commons.wikimedia.org/wiki/File:Another_spectacular_sunset_from_off_the_SW_coast_of_Isla_San_Critobal_(16503578300).jpg",
+        "author": "Murray Foubister",
+        "license": "CC BY-SA 2.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0",
+        "width": 3062,
+        "height": 2041,
+        "score": 16.768500000000003,
+        "image": "photos/galapagos/1.jpg",
+        "bytes": 3134810,
+        "sha256": "283734a565d08dfcfd5e23031365cf41822e2b47028a8ec306ad0fe7f5eb856f",
+        "quality": "HD original"
+      },
+      {
+        "file": "File:Cloudy sunset in Ecuador4.jpg",
+        "source": "https://commons.wikimedia.org/wiki/File:Cloudy_sunset_in_Ecuador4.jpg",
+        "author": "Maciej",
+        "license": "CC BY-SA 2.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0",
+        "width": 5472,
+        "height": 3648,
+        "score": 16.7,
+        "image": "photos/galapagos/2.jpg",
+        "bytes": 1828198,
+        "sha256": "30b5a26d49f897c1e464583e83dfe867c7d74e14a7ee3f44a97054487ab8f0de",
+        "quality": "HD original"
+      },
+      {
+        "file": "File:Cloudy sunset in Ecuador8.jpg",
+        "source": "https://commons.wikimedia.org/wiki/File:Cloudy_sunset_in_Ecuador8.jpg",
+        "author": "Maciej",
+        "license": "CC BY-SA 2.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0",
+        "width": 5472,
+        "height": 3648,
+        "score": 16.7,
+        "image": "photos/galapagos/3.jpg",
+        "bytes": 2064981,
+        "sha256": "da85b41164be88605467cb529f9a3c5feee3ea73d0f67ff2333e9329404eb181",
+        "quality": "HD original"
+      }
+    ]
+  },
+  {
+    "id": "wadi-rum",
+    "media": [
+      {
+        "file": "File:Wadi Rum BW 16.JPG",
+        "source": "https://commons.wikimedia.org/wiki/File:Wadi_Rum_BW_16.JPG",
+        "author": "Berthold Werner",
+        "license": "CC BY-SA 3.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+        "width": 3872,
+        "height": 2592,
+        "score": 20.432000000000002,
+        "image": "photos/wadi-rum/1.jpg",
+        "bytes": 3740036,
+        "sha256": "0f6316bc887e68d1b049baef7b5120038b0058d1c003c66bc47727aa56dcae60",
+        "quality": "HD original"
+      },
+      {
+        "file": "File:Jordan, Wadi Rum Desert, Vast Valleys and Rock Formations.jpg",
+        "source": "https://commons.wikimedia.org/wiki/File:Jordan,_Wadi_Rum_Desert,_Vast_Valleys_and_Rock_Formations.jpg",
+        "author": "Vyacheslav Argenberg",
+        "license": "CC BY 4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by/4.0",
+        "width": 3072,
+        "height": 2048,
+        "score": 19.688,
+        "image": "photos/wadi-rum/2.jpg",
+        "bytes": 4640252,
+        "sha256": "050ab07c8bdd3eb1290b674adcef961c267a92241945b52dbdad406e633bb0bd",
+        "quality": "HD original"
+      },
+      {
+        "file": "File:Wadi Rum Desert, Jordan, Infinite spaces.jpg",
+        "source": "https://commons.wikimedia.org/wiki/File:Wadi_Rum_Desert,_Jordan,_Infinite_spaces.jpg",
+        "author": "Vyacheslav Argenberg",
+        "license": "CC BY 4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by/4.0",
+        "width": 3072,
+        "height": 2048,
+        "score": 19.688,
+        "image": "photos/wadi-rum/3.jpg",
+        "bytes": 4686634,
+        "sha256": "7e926b351ebaad107398670293958a6b34c39c6923489d7f41c33dd93c831916",
+        "quality": "HD original"
+      }
+    ]
+  },
+  {
+    "id": "petra-desert",
+    "media": [
+      {
+        "file": "File:Jordan, Petra. Landscape and native men. DSCN1003.jpg",
+        "source": "https://commons.wikimedia.org/wiki/File:Jordan,_Petra._Landscape_and_native_men._DSCN1003.jpg",
+        "author": "Britchi Mirela",
+        "license": "CC BY-SA 4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+        "width": 3648,
+        "height": 2736,
+        "score": 16.996,
+        "image": "photos/petra-desert/1.jpg",
+        "bytes": 4497645,
+        "sha256": "28f95a0a649e1f10d9ded28c13b18e1ba3cd8c0e35f233e81f3126f3ec1716dc",
+        "quality": "HD original"
+      },
+      {
+        "file": "File:Jordan, Petra. Landscape and ancient tombs DSCN0985.jpg",
+        "source": "https://commons.wikimedia.org/wiki/File:Jordan,_Petra._Landscape_and_ancient_tombs_DSCN0985.jpg",
+        "author": "Britchi Mirela",
+        "license": "CC BY-SA 4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+        "width": 3648,
+        "height": 2736,
+        "score": 16.996,
+        "image": "photos/petra-desert/2.jpg",
+        "bytes": 4084594,
+        "sha256": "fd51129b59942626dedf98d87577855066fb98b1bd9e9f068d332ded67fc8bf1",
+        "quality": "HD original"
+      },
+      {
+        "file": "File:Jordan, Petra. Landscape with men and horses.jpg",
+        "source": "https://commons.wikimedia.org/wiki/File:Jordan,_Petra._Landscape_with_men_and_horses.jpg",
+        "author": "Britchi Mirela",
+        "license": "CC BY-SA 4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+        "width": 3648,
+        "height": 2736,
+        "score": 16.996,
+        "image": "photos/petra-desert/3.jpg",
+        "bytes": 4640021,
+        "sha256": "b4f63d452e69facaa6186bc706737c325865881d950823b7b1a51a05bfdf2508",
+        "quality": "HD original"
+      }
+    ]
+  },
+  {
+    "id": "wadi-bani",
+    "media": [
+      {
+        "file": "File:Wadi Bani Khalid - panoramio.jpg",
+        "source": "https://commons.wikimedia.org/wiki/File:Wadi_Bani_Khalid_-_panoramio.jpg",
+        "author": "Paul IJpelaar",
+        "license": "CC BY 3.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by/3.0",
+        "width": 3456,
+        "height": 2592,
+        "score": 13.912,
+        "image": "photos/wadi-bani/1.jpg",
+        "bytes": 4397868,
+        "sha256": "2524bf7ba17d112af58ad75aae391f1f3f7ffb0e699be82e5fdd67058e708fda",
+        "quality": "HD original"
+      },
+      {
+        "file": "File:Wadi Bani Khalid 001 (25297679909).jpg",
+        "source": "https://commons.wikimedia.org/wiki/File:Wadi_Bani_Khalid_001_(25297679909).jpg",
+        "author": "John Crane from Prague, Czech Republic",
+        "license": "CC BY 2.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
+        "width": 3264,
+        "height": 2448,
+        "score": 13.528,
+        "image": "photos/wadi-bani/2.jpg",
+        "bytes": 3488943,
+        "sha256": "b9927fe4b5004a32f3441352705dc2c40790dc366e0e4464e404c39c05598a77",
+        "quality": "HD original"
+      },
+      {
+        "file": "File:Miqil Cave 1.jpg",
+        "source": "https://commons.wikimedia.org/wiki/File:Miqil_Cave_1.jpg",
+        "author": "Juozas Šalna",
+        "license": "CC BY 2.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
+        "width": 4592,
+        "height": 3448,
+        "score": 11.74,
+        "image": "photos/wadi-bani/3.jpg",
+        "bytes": 2342559,
+        "sha256": "e7c2d4a80bd69303eb7b92d1f891df93b6f8d5781e878451ea4c0e1fb5eb2468",
+        "quality": "HD original"
+      }
+    ]
+  },
+  {
+    "id": "liwa",
+    "media": [
+      {
+        "file": "File:Liwa Oasis - panoramio.jpg",
+        "source": "https://commons.wikimedia.org/wiki/File:Liwa_Oasis_-_panoramio.jpg",
+        "author": "Xiaotong Gao",
+        "license": "CC BY-SA 3.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+        "width": 5184,
+        "height": 3456,
+        "score": 18,
+        "image": "photos/liwa/1.jpg",
+        "bytes": 2589122,
+        "sha256": "c8ed7db4ba53d250538f90f94ac29e98376cf530dc71bf66dd82a2e4c358e57f",
+        "quality": "HD original"
+      },
+      {
+        "file": "File:Liwa Oasis - panoramio (2).jpg",
+        "source": "https://commons.wikimedia.org/wiki/File:Liwa_Oasis_-_panoramio_(2).jpg",
+        "author": "Xiaotong Gao",
+        "license": "CC BY-SA 3.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+        "width": 5184,
+        "height": 3456,
+        "score": 18,
+        "image": "photos/liwa/2.jpg",
+        "bytes": 2536174,
+        "sha256": "7b035ea3b2d0cd5e44b1f021c848894df91752ded167c3ca189cd884adaf6452",
+        "quality": "HD original"
+      },
+      {
+        "file": "File:Dune - panoramio (1).jpg",
+        "source": "https://commons.wikimedia.org/wiki/File:Dune_-_panoramio_(1).jpg",
+        "author": "Xiaotong Gao",
+        "license": "CC BY-SA 3.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+        "width": 5184,
+        "height": 3456,
+        "score": 14.7,
+        "image": "photos/liwa/3.jpg",
+        "bytes": 2342382,
+        "sha256": "876a2900bf7ca54994a29bd79f9ff14f80764de0e0f6ec7059f1fb63eb2385a7",
+        "quality": "HD original"
+      }
+    ]
+  },
+  {
+    "id": "fish-river",
+    "media": [
+      {
+        "file": "File:Fish River Canyon - Last stretch of hike.jpg",
+        "source": "https://commons.wikimedia.org/wiki/File:Fish_River_Canyon_-_Last_stretch_of_hike.jpg",
+        "author": "RudiBosbouer",
+        "license": "CC BY-SA 3.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+        "width": 5539,
+        "height": 2531,
+        "score": 18.231,
+        "image": "photos/fish-river/1.jpg",
+        "bytes": 3197149,
+        "sha256": "ba81406d9571ed68c06e0020d0f21cf529ac45a19aff82f5534052e54b69999a",
+        "quality": "HD original"
+      },
+      {
+        "file": "File:Fish River Canyon - Sand at descend.jpg",
+        "source": "https://commons.wikimedia.org/wiki/File:Fish_River_Canyon_-_Sand_at_descend.jpg",
+        "author": "RudiBosbouer",
+        "license": "CC BY-SA 3.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+        "width": 5108,
+        "height": 3501,
+        "score": 16.7,
+        "image": "photos/fish-river/2.jpg",
+        "bytes": 4246910,
+        "sha256": "8785d06dcb39548d4bc264d7cc1c45b1045f4184a249ed96023466a7a6f1aeb2",
+        "quality": "HD original"
+      },
+      {
+        "file": "File:Namibia Fish River Canyon-Quiver Tree sunset.jpg",
+        "source": "https://commons.wikimedia.org/wiki/File:Namibia_Fish_River_Canyon-Quiver_Tree_sunset.jpg",
+        "author": "Ralf Junghanns",
+        "license": "CC BY-SA 3.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+        "width": 2551,
+        "height": 1913,
+        "score": 12.50175,
+        "image": "photos/fish-river/3.jpg",
+        "bytes": 965691,
+        "sha256": "1d9b733dd748116c763d3c4c0dfa282f3be1244527f14acc17b8a95292ac6622",
+        "quality": "HD original"
+      }
+    ]
+  },
+  {
+    "id": "etosha",
+    "media": [
+      {
+        "file": "File:The Etosha Pan (gmt306 16 27 for-esa andreas-mogensen etosha-pan).jpg",
+        "source": "https://commons.wikimedia.org/wiki/File:The_Etosha_Pan_(gmt306_16_27_for-esa_andreas-mogensen_etosha-pan).jpg",
+        "author": "NASA",
+        "license": "Public domain",
+        "licenseUrl": "",
+        "width": 5568,
+        "height": 3712,
+        "score": 18,
+        "image": "photos/etosha/1.jpg",
+        "bytes": 2410077,
+        "sha256": "56625bcc36f9a31abb929adb5750ee50e6d88b452a7161a420df49431c8f7137",
+        "quality": "HD original"
+      },
+      {
+        "file": "File:ISS-30 Etosha Pan in Namibia.jpg",
+        "source": "https://commons.wikimedia.org/wiki/File:ISS-30_Etosha_Pan_in_Namibia.jpg",
+        "author": "NASA",
+        "license": "Public domain",
+        "licenseUrl": "",
+        "width": 4288,
+        "height": 2848,
+        "score": 17.208,
+        "image": "photos/etosha/2.jpg",
+        "bytes": 1029597,
+        "sha256": "786b5e393cd3786720cbfc93bbb34a80fc9986b68e9c5351272753b87699f5af",
+        "quality": "HD original"
+      },
+      {
+        "file": "File:Etosha pan - namibia.jpg",
+        "source": "https://commons.wikimedia.org/wiki/File:Etosha_pan_-_namibia.jpg",
+        "author": "Moongateclimber",
+        "license": "CC BY 3.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by/3.0",
+        "width": 3787,
+        "height": 2482,
+        "score": 16.21575,
+        "image": "photos/etosha/3.jpg",
+        "bytes": 918744,
+        "sha256": "d03616340ef4b2c2d9a578cdad4efc344358a7d0a7a2ea911ad2c5084f92ee01",
+        "quality": "HD original"
+      }
+    ]
+  },
+  {
+    "id": "victoria",
+    "media": [
+      {
+        "file": "File:Rainbow over Victoria Falls.jpg",
+        "source": "https://commons.wikimedia.org/wiki/File:Rainbow_over_Victoria_Falls.jpg",
+        "author": "Saraessop",
+        "license": "CC BY-SA 4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+        "width": 4000,
+        "height": 2248,
+        "score": 16.248,
+        "image": "photos/victoria/1.jpg",
+        "bytes": 1522127,
+        "sha256": "ca109da965e25e0a32ac903b1f262ad8dd6749ca49d241f847fd9be39e05d022",
+        "quality": "HD original"
+      },
+      {
+        "file": "File:Leisure craft moored along the bank above Victoria Falls, Zimbabwe.jpg",
+        "source": "https://commons.wikimedia.org/wiki/File:Leisure_craft_moored_along_the_bank_above_Victoria_Falls,_Zimbabwe.jpg",
+        "author": "Bradley Pohl",
+        "license": "CC BY-SA 4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+        "width": 3724,
+        "height": 2096,
+        "score": 15.751000000000001,
+        "image": "photos/victoria/2.jpg",
+        "bytes": 1766307,
+        "sha256": "2eaabe2a87ccc5e771439ba66c350f8a290f71f64492ab611c378fbddcc27061",
+        "quality": "HD original"
+      },
+      {
+        "file": "File:Wet view (33590039640).jpg",
+        "source": "https://commons.wikimedia.org/wiki/File:Wet_view_(33590039640).jpg",
+        "author": "Henning Supertramp",
+        "license": "CC BY 2.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
+        "width": 4578,
+        "height": 2911,
+        "score": 13.6335,
+        "image": "photos/victoria/3.jpg",
+        "bytes": 2371903,
+        "sha256": "7154e6acd18b28971cbe3feb2f5142856376782aa6aff738ae48ec3fb82fa3d3",
+        "quality": "HD original"
+      }
+    ]
+  },
+  {
+    "id": "kilimanjaro",
+    "media": [
+      {
+        "file": "File:Kilimanjaro from Amboseli.jpg",
+        "source": "https://commons.wikimedia.org/wiki/File:Kilimanjaro_from_Amboseli.jpg",
+        "author": "Sergey Pesterev",
+        "license": "CC BY-SA 4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+        "width": 3043,
+        "height": 2036,
+        "score": 14.83975,
+        "image": "photos/kilimanjaro/1.jpg",
+        "bytes": 2076306,
+        "sha256": "6b2064978fffcb72430231234ea18ceb4e23194b1a4e902aed49e3d5f66416f6",
+        "quality": "HD original"
+      },
+      {
+        "file": "File:The road to Kilimanjaro.jpg",
+        "source": "https://commons.wikimedia.org/wiki/File:The_road_to_Kilimanjaro.jpg",
+        "author": "Sophie Diarra",
+        "license": "CC BY-SA 4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+        "width": 3264,
+        "height": 2448,
+        "score": 9.528,
+        "image": "photos/kilimanjaro/2.jpg",
+        "bytes": 2362589,
+        "sha256": "dd8fa90f2ce8d89a90dd450009bea541f9c6f4019f22a4b335a2aa7e7eb0ae30",
+        "quality": "HD original"
+      },
+      {
+        "file": "File:Marsh in Amboseli National Park.jpg",
+        "image": "photos/kilimanjaro/3.jpg",
+        "source": "https://commons.wikimedia.org/wiki/File:Marsh_in_Amboseli_National_Park.jpg",
+        "author": "Mwanikinyaga",
+        "license": "CC BY-SA 4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+        "bytes": 1975451,
+        "sha256": "3c5276766232cc145bbb1fa93eea632e460afc236bc775b02d3a9e6710dcbf78",
+        "quality": "previous original; resolution may be lower"
+      }
+    ]
+  },
+  {
+    "id": "ngorongoro",
+    "media": [
+      {
+        "file": "File:Close-up of hippos in the water at Ngorongoro Crater, Tanzania.jpg",
+        "source": "https://commons.wikimedia.org/wiki/File:Close-up_of_hippos_in_the_water_at_Ngorongoro_Crater,_Tanzania.jpg",
+        "author": "Ljhlusko",
+        "license": "CC0",
+        "licenseUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+        "width": 3072,
+        "height": 2304,
+        "score": 15.644,
+        "image": "photos/ngorongoro/1.jpg",
+        "bytes": 2947567,
+        "sha256": "4bfd10d46bc315ef789e2b07a7ce9a0564df5d90f23159c63e21a470a6295669",
+        "quality": "HD original"
+      },
+      {
+        "file": "File:2024-06-09 Ngorongoro mammals 0095.JPG",
+        "source": "https://commons.wikimedia.org/wiki/File:2024-06-09_Ngorongoro_mammals_0095.JPG",
+        "author": "Bärbel Miemietz",
+        "license": "CC BY-SA 4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+        "width": 6000,
+        "height": 4000,
+        "score": 14.8,
+        "image": "photos/ngorongoro/2.jpg",
+        "bytes": 4307148,
+        "sha256": "e8bf483ef9268de785a6d23baf572efd6ceebcfdf6eb2eb2804b5c30069cc20d",
+        "quality": "HD original"
+      },
+      {
+        "file": "File:Ngorogoro Crater.jpg",
+        "source": "https://commons.wikimedia.org/wiki/File:Ngorogoro_Crater.jpg",
+        "author": "James Wagner",
+        "license": "CC BY-SA 4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+        "width": 4025,
+        "height": 3145,
+        "score": 13.53125,
+        "image": "photos/ngorongoro/3.jpg",
+        "bytes": 2203628,
+        "sha256": "2077254d41b5ea512ce3e0a509cce401590cacc29b1f8da9c0893db07582afaf",
+        "quality": "HD original"
+      }
+    ]
+  },
+  {
+    "id": "namib-skeleton",
+    "media": [
+      {
+        "file": "File:Laika ac Skeleton Coast (8419496570).jpg",
+        "source": "https://commons.wikimedia.org/wiki/File:Laika_ac_Skeleton_Coast_(8419496570).jpg",
+        "author": "Laika ac from USA",
+        "license": "CC BY-SA 2.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0",
+        "width": 5184,
+        "height": 3456,
+        "score": 18.7,
+        "image": "photos/namib-skeleton/1.jpg",
+        "bytes": 4113041,
+        "sha256": "00331a6f5c99337b407c90069a475f8877fb639a3d14e7dc845973a9a963899c",
+        "quality": "HD original"
+      },
+      {
+        "file": "File:Laika ac Skeleton Coast (8418519126).jpg",
+        "source": "https://commons.wikimedia.org/wiki/File:Laika_ac_Skeleton_Coast_(8418519126).jpg",
+        "author": "Laika ac from USA",
+        "license": "CC BY-SA 2.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0",
+        "width": 5184,
+        "height": 3456,
+        "score": 18.7,
+        "image": "photos/namib-skeleton/2.jpg",
+        "bytes": 4796931,
+        "sha256": "88fcbef8610ac08a4c582ea198aa4a2997d747d52e1548bd482de99c70269e81",
+        "quality": "HD original"
+      },
+      {
+        "file": "File:Skeleton Coast DSCF5692 Namibia (10429655074).jpg",
+        "source": "https://commons.wikimedia.org/wiki/File:Skeleton_Coast_DSCF5692_Namibia_(10429655074).jpg",
+        "author": "Ian Cochrane from Melbourne, Australia",
+        "license": "CC BY 2.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
+        "width": 4364,
+        "height": 2454,
+        "score": 17.609,
+        "image": "photos/namib-skeleton/3.jpg",
+        "bytes": 2428022,
+        "sha256": "91431c427b8ef903c3f329b9d794932340be4004c064e34def73fca3d2ba2c2b",
+        "quality": "HD original"
+      }
+    ]
+  },
+  {
+    "id": "tsingy",
+    "media": [
+      {
+        "file": "File:Relief karstique, Parc Tsingy de Bemaraha, Madagascar.jpg",
+        "source": "https://commons.wikimedia.org/wiki/File:Relief_karstique,_Parc_Tsingy_de_Bemaraha,_Madagascar.jpg",
+        "author": "Cactus0625",
+        "license": "CC BY-SA 4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+        "width": 6000,
+        "height": 4000,
+        "score": 18,
+        "image": "photos/tsingy/1.jpg",
+        "bytes": 4026103,
+        "sha256": "67e83fee6b2a44c74218966bcb137de58c3e35f409bb74f7de2ed95e9367706a",
+        "quality": "HD original"
+      },
+      {
+        "file": "File:Parc Tsingy de Bemaraha, Madagascar.jpg",
+        "source": "https://commons.wikimedia.org/wiki/File:Parc_Tsingy_de_Bemaraha,_Madagascar.jpg",
+        "author": "Cactus0625",
+        "license": "CC BY-SA 4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+        "width": 4032,
+        "height": 3024,
+        "score": 15.04,
+        "image": "photos/tsingy/2.jpg",
+        "bytes": 2022984,
+        "sha256": "050799d456e3353d3266fc8a6f29dc743cb5ed796276e2c6fce1c457c8e9cea8",
+        "quality": "HD original"
+      },
+      {
+        "file": "File:Grote vasapapegaai, Tsingy de Bemaraha.JPG",
+        "source": "https://commons.wikimedia.org/wiki/File:Grote_vasapapegaai,_Tsingy_de_Bemaraha.JPG",
+        "author": "Heinonlein",
+        "license": "CC BY-SA 4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+        "width": 3770,
+        "height": 2515,
+        "score": 14.227500000000001,
+        "image": "photos/tsingy/3.jpg",
+        "bytes": 3543725,
+        "sha256": "a2c6516abd484c50abee043f81648d607f02324bcd5e72d7c7ed04de3dd53ddd",
+        "quality": "HD original"
+      }
+    ]
+  },
+  {
+    "id": "seychelles",
+    "media": [
+      {
+        "file": "File:Petit Anse La Digue.jpg",
+        "source": "https://commons.wikimedia.org/wiki/File:Petit_Anse_La_Digue.jpg",
+        "author": "prilfish",
+        "license": "CC BY 2.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
+        "width": 5760,
+        "height": 3840,
+        "score": 20.5,
+        "image": "photos/seychelles/1.jpg",
+        "bytes": 4756147,
+        "sha256": "2fbad2023c012dc34c45fa2f20b6c9f58978c4a470288848360b24c1dd8405ca",
+        "quality": "HD original"
+      },
+      {
+        "file": "File:Grand Anse-La Digue-Seychellen.jpg",
+        "source": "https://commons.wikimedia.org/wiki/File:Grand_Anse-La_Digue-Seychellen.jpg",
+        "author": "Tobias Alt, Tobi 87",
+        "license": "CC BY-SA 4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+        "width": 2000,
+        "height": 1218,
+        "score": 19.018,
+        "image": "photos/seychelles/2.jpg",
+        "bytes": 1785142,
+        "sha256": "e80edb507d9a7ce9038b5f83fd132cfa6b4d5594d099ea83a7bb8788ad667082",
+        "quality": "HD original"
+      },
+      {
+        "file": "File:La Passe on La Digue 2015.JPG",
+        "source": "https://commons.wikimedia.org/wiki/File:La_Passe_on_La_Digue_2015.JPG",
+        "author": "Bjørn Christian Tørrissen",
+        "license": "CC BY-SA 4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+        "width": 5184,
+        "height": 3888,
+        "score": 16,
+        "image": "photos/seychelles/3.jpg",
+        "bytes": 4863320,
+        "sha256": "08a597159b809910fc86ff3dcd02b810a146cda7743286df102f81ba8fa17291",
+        "quality": "HD original"
+      }
+    ]
+  },
+  {
+    "id": "mauritius",
+    "media": []
+  },
+  {
+    "id": "seoraksan",
+    "media": [
+      {
+        "file": "File:Seoraksan National Park, Daecheongbong nice landscape.jpg",
+        "source": "https://commons.wikimedia.org/wiki/File:Seoraksan_National_Park,_Daecheongbong_nice_landscape.jpg",
+        "author": "Olga Lipunova",
+        "license": "CC BY-SA 3.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+        "width": 5616,
+        "height": 3744,
+        "score": 20.7,
+        "image": "photos/seoraksan/1.jpg",
+        "bytes": 4809730,
+        "sha256": "34c5194ef2429c765a49c85617323c41dc2714732786c6d45b1b6b2facde1222",
+        "quality": "HD original"
+      },
+      {
+        "file": "File:Seoraksan National Park, Jeju, South Korea.jpg",
+        "source": "https://commons.wikimedia.org/wiki/File:Seoraksan_National_Park,_Jeju,_South_Korea.jpg",
+        "author": "cattan2011",
+        "license": "CC BY 2.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
+        "width": 4032,
+        "height": 3024,
+        "score": 15.04,
+        "image": "photos/seoraksan/2.jpg",
+        "bytes": 2524211,
+        "sha256": "d9be483daa699b8a0f97b9134689a1e3842f60f4db8f400da92bc109f6a95a0d",
+        "quality": "HD original"
+      },
+      {
+        "file": "File:Seoraksan National Park 04.jpg",
+        "source": "https://commons.wikimedia.org/wiki/File:Seoraksan_National_Park_04.jpg",
+        "author": "Douglas Perkins",
+        "license": "CC BY 4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by/4.0",
+        "width": 4000,
+        "height": 3000,
+        "score": 15,
+        "image": "photos/seoraksan/3.jpg",
+        "bytes": 4811471,
+        "sha256": "d694e1ce9de966d61cb7c9155e16de054b3b7cb21af67fdbb881433b6cb375cb",
+        "quality": "HD original"
+      }
+    ]
+  },
+  {
+    "id": "jeju",
+    "media": [
+      {
+        "file": "File:Sunrise with Seongsan Ilchulbong.jpg",
+        "source": "https://commons.wikimedia.org/wiki/File:Sunrise_with_Seongsan_Ilchulbong.jpg",
+        "author": "Sukkim1996",
+        "license": "CC BY-SA 4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+        "width": 5773,
+        "height": 3849,
+        "score": 23.7,
+        "image": "photos/jeju/1.jpg",
+        "bytes": 4182404,
+        "sha256": "cb6d6da100334fc817f7c7454858fceb8c2c162a106e4bd08cc78e26c960eb5c",
+        "quality": "HD original"
+      },
+      {
+        "file": "File:Seongsan Ilchulbong 02.jpg",
+        "source": "https://commons.wikimedia.org/wiki/File:Seongsan_Ilchulbong_02.jpg",
+        "author": "Bernard Gagnon",
+        "license": "CC0",
+        "licenseUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+        "width": 3698,
+        "height": 2141,
+        "score": 20.7635,
+        "image": "photos/jeju/2.jpg",
+        "bytes": 4845731,
+        "sha256": "b4a3c1e8126278e38de994b72c38699b6595ad4522f71b4c9cab8335db95aa28",
+        "quality": "HD original"
+      },
+      {
+        "file": "File:Seongsan Ilchulbong, Jeju Island.jpg",
+        "source": "https://commons.wikimedia.org/wiki/File:Seongsan_Ilchulbong,_Jeju_Island.jpg",
+        "author": "Justin De La Ornellas",
+        "license": "CC BY 2.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
+        "width": 3008,
+        "height": 2000,
+        "score": 20.459999999999997,
+        "image": "photos/jeju/3.jpg",
+        "bytes": 2796312,
+        "sha256": "d3087d06028a6151286bd9441c2a6722f51692995b63afaaa22420018c393e6e",
+        "quality": "HD original"
+      }
+    ]
+  },
+  {
+    "id": "taroko",
+    "media": []
+  },
+  {
+    "id": "yushan",
+    "media": [
+      {
+        "file": "File:玉山前峰1-杏子雨.jpg",
+        "source": "https://commons.wikimedia.org/wiki/File:%E7%8E%89%E5%B1%B1%E5%89%8D%E5%B3%B01-%E6%9D%8F%E5%AD%90%E9%9B%A8.jpg",
+        "author": "杏子雨",
+        "license": "CC BY-SA 4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+        "width": 3264,
+        "height": 1632,
+        "score": 10.712,
+        "image": "photos/yushan/1.jpg",
+        "bytes": 1109793,
+        "sha256": "26359bdf536c057a5f940290b07b77ed71b016abd6def29899ac0d137f942a65",
+        "quality": "HD original"
+      },
+      {
+        "file": "File:2019-06-28 1st FIG Artistic Gymnastics JWCH Women's All-around competition Subdivision 5 Uneven bars (Martin Rulsch) 132.jpg",
+        "source": "https://commons.wikimedia.org/wiki/File:2019-06-28_1st_FIG_Artistic_Gymnastics_JWCH_Women%27s_All-around_competition_Subdivision_5_Uneven_bars_(Martin_Rulsch)_132.jpg",
+        "author": "Martin Rulsch , Wikimedia Commons",
+        "license": "CC BY-SA 4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+        "width": 2851,
+        "height": 1625,
+        "score": 7.188750000000001,
+        "image": "photos/yushan/2.jpg",
+        "bytes": 3001373,
+        "sha256": "e6f844536c669a458bb60cc2a63d5742fea0e3d10c461db4a088643e96b23a2a",
+        "quality": "HD original"
+      },
+      {
+        "file": "File:2019-06-30 1st FIG Artistic Gymnastics JWCH Women's Apparatus finals Floor exercise Victory ceremony (Martin Rulsch) 21.jpg",
+        "source": "https://commons.wikimedia.org/wiki/File:2019-06-30_1st_FIG_Artistic_Gymnastics_JWCH_Women%27s_Apparatus_finals_Floor_exercise_Victory_ceremony_(Martin_Rulsch)_21.jpg",
+        "author": "Martin Rulsch , Wikimedia Commons",
+        "license": "CC BY-SA 4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+        "width": 2736,
+        "height": 1484,
+        "score": 6.904,
+        "image": "photos/yushan/3.jpg",
+        "bytes": 2850250,
+        "sha256": "0d154f25da1b0bf44af43915fc71d025a473bd55d91fab154bb38b1ac3e5ba54",
+        "quality": "HD original"
+      }
+    ]
+  },
+  {
+    "id": "huangshan",
+    "media": [
+      {
+        "file": "File:Anhui Huangshan.jpg",
+        "source": "https://commons.wikimedia.org/wiki/File:Anhui_Huangshan.jpg",
+        "author": "Miaulian",
+        "license": "CC BY-SA 3.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+        "width": 4000,
+        "height": 2665,
+        "score": 22.665,
+        "image": "photos/huangshan/1.jpg",
+        "bytes": 2306369,
+        "sha256": "456ddebeec7617c72f9f549f6b255c1a6e47bfc3510ddcf09972d1f553acef83",
+        "quality": "HD original"
+      },
+      {
+        "file": "File:HuangShan.JPG",
+        "source": "https://commons.wikimedia.org/wiki/File:HuangShan.JPG",
+        "author": "Arne Hückelheim",
+        "license": "CC BY-SA 3.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+        "width": 3888,
+        "height": 2592,
+        "score": 22.451999999999998,
+        "image": "photos/huangshan/2.jpg",
+        "bytes": 2961367,
+        "sha256": "ae0e5d692c6f71dab71905a219bdcf212f981e65bb401c16fb844ef612a9deb9",
+        "quality": "HD original"
+      },
+      {
+        "file": "File:Huangshan pic 4.jpg",
+        "source": "https://commons.wikimedia.org/wiki/File:Huangshan_pic_4.jpg",
+        "author": "Chi King",
+        "license": "CC BY 2.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
+        "width": 4096,
+        "height": 2396,
+        "score": 16.516,
+        "image": "photos/huangshan/3.jpg",
+        "bytes": 1030413,
+        "sha256": "c6a891b28d5b92732d380d07914f32e9f7266698b8674f1aa4206796ea89f5cc",
+        "quality": "HD original"
+      }
+    ]
+  },
+  {
+    "id": "daoxiang",
+    "media": [
+      {
+        "file": "File:Yading.jpg",
+        "source": "https://commons.wikimedia.org/wiki/File:Yading.jpg",
+        "author": "Michael Woodhead",
+        "license": "CC BY-SA 2.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0",
+        "width": 4082,
+        "height": 2346,
+        "score": 18.9485,
+        "image": "photos/daoxiang/1.jpg",
+        "bytes": 1531044,
+        "sha256": "6674474d13d0204527566961fc63a6a12cd86d37387c585479d7e9b939cc7c66",
+        "quality": "HD original"
+      },
+      {
+        "file": "File:Yading Sacred Mountain.jpg",
+        "source": "https://commons.wikimedia.org/wiki/File:Yading_Sacred_Mountain.jpg",
+        "author": "Toni Wöhrl",
+        "license": "CC BY-SA 4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+        "width": 3648,
+        "height": 2736,
+        "score": 17.496,
+        "image": "photos/daoxiang/2.jpg",
+        "bytes": 2827967,
+        "sha256": "689a853a666c077dbe1ea1a5066db6d2d1d8168752ab9aa0f7155c0aa4a1e899",
+        "quality": "HD original"
+      },
+      {
+        "file": "File:Yading Sacred Mountain 2017-11-08.jpg",
+        "source": "https://commons.wikimedia.org/wiki/File:Yading_Sacred_Mountain_2017-11-08.jpg",
+        "author": "Toni Wöhrl",
+        "license": "CC BY-SA 4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+        "width": 3648,
+        "height": 2736,
+        "score": 17.496,
+        "image": "photos/daoxiang/3.jpg",
+        "bytes": 3379665,
+        "sha256": "503b54d229414060923cc663dbabc348928064935d90afb2c9408595917caea2",
+        "quality": "HD original"
+      }
+    ]
+  },
+  {
+    "id": "yulong",
+    "media": [
+      {
+        "file": "File:Jade Dragon Snow Mountain (50830457312).jpg",
+        "source": "https://commons.wikimedia.org/wiki/File:Jade_Dragon_Snow_Mountain_(50830457312).jpg",
+        "author": "Rod Waddington from Kergunyah, Australia",
+        "license": "CC BY-SA 2.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0",
+        "width": 4376,
+        "height": 2918,
+        "score": 26.787999999999997,
+        "image": "photos/yulong/1.jpg",
+        "bytes": 754998,
+        "sha256": "c6a0f088eea68b3d53fb3d46e8bbfaede58569c873d15815fa2c777c5a3db789",
+        "quality": "HD original"
+      },
+      {
+        "file": "File:Jade Dragon Snow Mountain 20260221-2.jpg",
+        "source": "https://commons.wikimedia.org/wiki/File:Jade_Dragon_Snow_Mountain_20260221-2.jpg",
+        "author": "ShuQizhe",
+        "license": "CC BY-SA 4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+        "width": 4096,
+        "height": 3072,
+        "score": 26.52,
+        "image": "photos/yulong/2.jpg",
+        "bytes": 2471763,
+        "sha256": "c3f8244dafc97d48f3b5cd2268819b66dc06709c2388deca9f1edd5c967abe74",
+        "quality": "HD original"
+      },
+      {
+        "file": "File:Jade Dragon Snow Mountain 20260221-1.jpg",
+        "source": "https://commons.wikimedia.org/wiki/File:Jade_Dragon_Snow_Mountain_20260221-1.jpg",
+        "author": "ShuQizhe",
+        "license": "CC BY-SA 4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+        "width": 4096,
+        "height": 3072,
+        "score": 26.52,
+        "image": "photos/yulong/3.jpg",
+        "bytes": 3748566,
+        "sha256": "f64540429dca210d172219fd48fb6de239b2b360a086cb93658ee3bb3a1045cc",
+        "quality": "HD original"
+      }
+    ]
+  },
+  {
+    "id": "yili",
+    "media": []
+  },
+  {
+    "id": "kanas",
+    "media": [
+      {
+        "file": "File:Kanas Lake, Altay, China (Unsplash).jpg",
+        "source": "https://commons.wikimedia.org/wiki/File:Kanas_Lake,_Altay,_China_(Unsplash).jpg",
+        "author": "Muye Ma muyema",
+        "license": "CC0",
+        "licenseUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+        "width": 4096,
+        "height": 2726,
+        "score": 22.546,
+        "image": "photos/kanas/1.jpg",
+        "bytes": 3332539,
+        "sha256": "416e5b7b13d9e0a7c7f7172a96fd5f0c730ee48fdb46610488797ed2e704b66b",
+        "quality": "HD original"
+      },
+      {
+        "file": "File:Outlet from Kanas Lake at the Xinjiang Kanas National Geopark.jpg",
+        "source": "https://commons.wikimedia.org/wiki/File:Outlet_from_Kanas_Lake_at_the_Xinjiang_Kanas_National_Geopark.jpg",
+        "author": "Gpwitteveen",
+        "license": "CC BY-SA 4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+        "width": 4300,
+        "height": 1322,
+        "score": 18.397,
+        "image": "photos/kanas/2.jpg",
+        "bytes": 1691564,
+        "sha256": "f4677aef23bedde14be8fd8eec98ebd42e113ff658f90eed77996ec4effe36b1",
+        "quality": "HD original"
+      },
+      {
+        "file": "File:喀納斯湖02.jpg",
+        "source": "https://commons.wikimedia.org/wiki/File:%E5%96%80%E7%B4%8D%E6%96%AF%E6%B9%9602.jpg",
+        "author": "Newbamboo",
+        "license": "CC BY-SA 4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+        "width": 4160,
+        "height": 2340,
+        "score": 14.139999999999999,
+        "image": "photos/kanas/3.jpg",
+        "bytes": 1499199,
+        "sha256": "40111d172732d6ad382de5e3142cdeff496176d1b84b31bbf4563a8e24dac880",
+        "quality": "HD original"
+      }
+    ]
+  },
+  {
+    "id": "pinghai",
+    "media": []
+  },
+  {
+    "id": "fansipan",
+    "media": [
+      {
+        "file": "File:Fansipan Cable Car in the fog.jpg",
+        "source": "https://commons.wikimedia.org/wiki/File:Fansipan_Cable_Car_in_the_fog.jpg",
+        "author": "Christophe95",
+        "license": "CC BY-SA 4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+        "width": 5184,
+        "height": 3888,
+        "score": 16,
+        "image": "photos/fansipan/1.jpg",
+        "bytes": 4386664,
+        "sha256": "d9be76248819cada6c394aa189b82274ebe71001aef24d33a77fb326d7238852",
+        "quality": "HD original"
+      },
+      {
+        "file": "File:Amitābha statue on Fansipan 2.jpg",
+        "source": "https://commons.wikimedia.org/wiki/File:Amit%C4%81bha_statue_on_Fansipan_2.jpg",
+        "author": "Christophe95",
+        "license": "CC BY-SA 4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+        "width": 5184,
+        "height": 3888,
+        "score": 16,
+        "image": "photos/fansipan/2.jpg",
+        "bytes": 4533301,
+        "sha256": "5bcdb7104737d6fbb8fdbfddbdbfc77975fb33020bae8a87bb423d2e455b232b",
+        "quality": "HD original"
+      },
+      {
+        "file": "File:Bell Tower of Fansipan.jpg",
+        "source": "https://commons.wikimedia.org/wiki/File:Bell_Tower_of_Fansipan.jpg",
+        "author": "Christophe95",
+        "license": "CC BY-SA 4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+        "width": 4032,
+        "height": 3024,
+        "score": 15.04,
+        "image": "photos/fansipan/3.jpg",
+        "bytes": 1335475,
+        "sha256": "ce2b494f0a0293800b522d27b1626fb9d09a3514a2109ec2ac08fd79f3ab3f48",
+        "quality": "HD original"
+      }
+    ]
+  },
+  {
+    "id": "angkor-jungle",
+    "media": [
+      {
+        "file": "File:2011-06-27-030 Phnom Kulen.jpg",
+        "source": "https://commons.wikimedia.org/wiki/File:2011-06-27-030_Phnom_Kulen.jpg",
+        "author": "Yakov Fedorov",
+        "license": "CC BY-SA 3.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+        "width": 3072,
+        "height": 2304,
+        "score": 13.144,
+        "image": "photos/angkor-jungle/1.jpg",
+        "bytes": 2998827,
+        "sha256": "d8d356e0bdac27d091fde34db2a32a6d6c7cdde187b17324d91951820c9dbad8",
+        "quality": "HD original"
+      },
+      {
+        "file": "File:Phnom Kulen, Cambodia (2212211760).jpg",
+        "source": "https://commons.wikimedia.org/wiki/File:Phnom_Kulen,_Cambodia_(2212211760).jpg",
+        "author": "yeowatzup",
+        "license": "CC BY 2.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
+        "width": 3072,
+        "height": 2304,
+        "score": 13.144,
+        "image": "photos/angkor-jungle/2.jpg",
+        "bytes": 1074569,
+        "sha256": "cbe0e241924d747dddd90c16e55b9b51ddb8dd4ca5703d45fec9872f507f5852",
+        "quality": "HD original"
+      },
+      {
+        "file": "File:Phnom Kulen, Cambodia (2211420035).jpg",
+        "source": "https://commons.wikimedia.org/wiki/File:Phnom_Kulen,_Cambodia_(2211420035).jpg",
+        "author": "yeowatzup",
+        "license": "CC BY 2.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
+        "width": 3072,
+        "height": 2304,
+        "score": 13.144,
+        "image": "photos/angkor-jungle/3.jpg",
+        "bytes": 1260275,
+        "sha256": "9e90482d04fc707524fb8f2b2f3a0906d003a9821530571eb6ce514ff626fd2b",
+        "quality": "HD original"
+      }
+    ]
+  },
+  {
+    "id": "komodo",
+    "media": [
+      {
+        "file": "File:One Fine Day at Komodo National Park.jpg",
+        "source": "https://commons.wikimedia.org/wiki/File:One_Fine_Day_at_Komodo_National_Park.jpg",
+        "author": "Triayusept",
+        "license": "CC BY-SA 4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+        "width": 6036,
+        "height": 4020,
+        "score": 19.6,
+        "image": "photos/komodo/1.jpg",
+        "bytes": 1494599,
+        "sha256": "8c8fc37fecddc89440f94840eecbc3c0d78f3532e1df3328f3bf09498493b6ea",
+        "quality": "HD original"
+      },
+      {
+        "file": "File:Komodo National Park, Indonesia (ASTER).jpg",
+        "source": "https://commons.wikimedia.org/wiki/File:Komodo_National_Park,_Indonesia_(ASTER).jpg",
+        "author": "NASA/METI/AIST/Japan Space Systems, and U.S./Japan ASTER Science Team",
+        "license": "Public domain",
+        "licenseUrl": "",
+        "width": 3708,
+        "height": 2920,
+        "score": 16.155,
+        "image": "photos/komodo/2.jpg",
+        "bytes": 1387980,
+        "sha256": "eabed2ccbcbe8ba683237e41314d2c6c0c29c11d147a7ad0b517605e14230728",
+        "quality": "HD original"
+      },
+      {
+        "file": "File:Panorama of Padar Island.jpg",
+        "source": "https://commons.wikimedia.org/wiki/File:Panorama_of_Padar_Island.jpg",
+        "author": "Pambudiyoga",
+        "license": "CC BY-SA 4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+        "width": 2560,
+        "height": 1707,
+        "score": 15.807,
+        "image": "photos/komodo/3.jpg",
+        "bytes": 3820303,
+        "sha256": "f05d694d12a3fd50b61766c63ffc5e7d7bd7d86b8c67f0e34e106d9551d3213d",
+        "quality": "HD original"
+      }
+    ]
+  },
+  {
+    "id": "bromo",
+    "media": [
+      {
+        "file": "File:Mount Bromo at sunrise, showing its volcanoes and Mount Semeru (background).jpg",
+        "source": "https://commons.wikimedia.org/wiki/File:Mount_Bromo_at_sunrise,_showing_its_volcanoes_and_Mount_Semeru_(background).jpg",
+        "author": "Thomas Hirsch (= user Ravn )",
+        "license": "CC BY-SA 3.0",
+        "licenseUrl": "http://creativecommons.org/licenses/by-sa/3.0/",
+        "width": 2272,
+        "height": 1205,
+        "score": 27.044999999999998,
+        "image": "photos/bromo/1.jpg",
+        "bytes": 255268,
+        "sha256": "79cd78e1f3fcb46c27261ced1786322029a5c0927c9088d0cecaeee6615e4297",
+        "quality": "HD original"
+      },
+      {
+        "file": "File:Bromo @ Sunrise (25526727525).jpg",
+        "source": "https://commons.wikimedia.org/wiki/File:Bromo_@_Sunrise_(25526727525).jpg",
+        "author": "Sheikh Izham from Malaysia",
+        "license": "CC BY 2.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
+        "width": 5507,
+        "height": 2485,
+        "score": 21.185,
+        "image": "photos/bromo/2.jpg",
+        "bytes": 2101169,
+        "sha256": "0a6ced3e6a8abd96763dbe5d3f74d75670bdb19e3ae127a23115bc5f39c88b6c",
+        "quality": "HD original"
+      },
+      {
+        "file": "File:Mount Bromo Volcano (16737021640).jpg",
+        "source": "https://commons.wikimedia.org/wiki/File:Mount_Bromo_Volcano_(16737021640).jpg",
+        "author": "V. Epiney",
+        "license": "CC BY-SA 2.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0",
+        "width": 3980,
+        "height": 2114,
+        "score": 18.589,
+        "image": "photos/bromo/3.jpg",
+        "bytes": 2145611,
+        "sha256": "37ba39f120f741246fe5d2e3b8a0659e3e9eb5a79b45990cdb168bea04e9674c",
+        "quality": "HD original"
+      }
+    ]
+  },
+  {
+    "id": "iyjen",
+    "media": [
+      {
+        "file": "File:View from the top of Mount Ijen.jpg",
+        "source": "https://commons.wikimedia.org/wiki/File:View_from_the_top_of_Mount_Ijen.jpg",
+        "author": "Magdawszedobylska",
+        "license": "CC BY-SA 4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+        "width": 6000,
+        "height": 3700,
+        "score": 18.8,
+        "image": "photos/iyjen/1.jpg",
+        "bytes": 2034379,
+        "sha256": "b04e0dedfb2f1a8fa5c029182890a9af015093207704b85f0da91ab7555b618d",
+        "quality": "HD original"
+      },
+      {
+        "file": "File:Mount of Kaeah Ijen shot by Google Pixel 3.jpg",
+        "source": "https://commons.wikimedia.org/wiki/File:Mount_of_Kaeah_Ijen_shot_by_Google_Pixel_3.jpg",
+        "author": "Putrabudianto",
+        "license": "CC BY-SA 4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+        "width": 4032,
+        "height": 3024,
+        "score": 15.04,
+        "image": "photos/iyjen/2.jpg",
+        "bytes": 2690055,
+        "sha256": "548a2303b02b42379491e091cdc87287b91d045dc84b7a48e24849c18c6b1dc0",
+        "quality": "HD original"
+      },
+      {
+        "file": "File:Mount of Kaeah Ijen shot by Google Pixel.jpg",
+        "source": "https://commons.wikimedia.org/wiki/File:Mount_of_Kaeah_Ijen_shot_by_Google_Pixel.jpg",
+        "author": "Putrabudianto",
+        "license": "CC BY-SA 4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+        "width": 3673,
+        "height": 2755,
+        "score": 14.34625,
+        "image": "photos/iyjen/3.jpg",
+        "bytes": 3453523,
+        "sha256": "d869ba7dee9fea36e9a298f45d7ca130d19e55cff40a9834246b49eedc9ffd53",
+        "quality": "HD original"
+      }
+    ]
+  },
+  {
+    "id": "chocolate",
+    "media": [
+      {
+        "file": "File:Chocolate Hills at Bohol 2017 1.jpg",
+        "source": "https://commons.wikimedia.org/wiki/File:Chocolate_Hills_at_Bohol_2017_1.jpg",
+        "author": "Øyvind Holmstad",
+        "license": "CC BY-SA 4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+        "width": 5472,
+        "height": 3648,
+        "score": 23,
+        "image": "photos/chocolate/1.jpg",
+        "bytes": 4084260,
+        "sha256": "f6397a2c6ca16585eb99edd8ec569470c51025b14671c63577a0f621a6332fd9",
+        "quality": "HD original"
+      },
+      {
+        "file": "File:Chocolate Hills-2017-11-27.jpg",
+        "source": "https://commons.wikimedia.org/wiki/File:Chocolate_Hills-2017-11-27.jpg",
+        "author": "PNA photo by Joey O. Razon",
+        "license": "Public domain",
+        "licenseUrl": "",
+        "width": 3600,
+        "height": 2400,
+        "score": 20.9,
+        "image": "photos/chocolate/2.jpg",
+        "bytes": 1561870,
+        "sha256": "f9007ca0a5e050255a10c2b9eed45fddb902dfa780338dd47150cee2b9d19229",
+        "quality": "HD original"
+      },
+      {
+        "file": "File:Valley down Chocolate Hills.jpg",
+        "source": "https://commons.wikimedia.org/wiki/File:Valley_down_Chocolate_Hills.jpg",
+        "author": "Lady01v",
+        "license": "CC BY-SA 4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+        "width": 4032,
+        "height": 3024,
+        "score": 20.74,
+        "image": "photos/chocolate/3.jpg",
+        "bytes": 2496627,
+        "sha256": "de0d84e28cc208729c86e388cbc35c65edfa150de6b655286d286970215eeead",
+        "quality": "HD original"
+      }
+    ]
+  },
+  {
+    "id": "palawan",
+    "media": [
+      {
+        "file": "File:Puerto Princesa Underground River 36.jpg",
+        "source": "https://commons.wikimedia.org/wiki/File:Puerto_Princesa_Underground_River_36.jpg",
+        "author": "Jordan Balintac",
+        "license": "CC BY-SA 4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+        "width": 5183,
+        "height": 3285,
+        "score": 18.7,
+        "image": "photos/palawan/1.jpg",
+        "bytes": 2291756,
+        "sha256": "44259f9237d006a40b2146c0cd4ebd19e381a5756687afda9ca07cc414aa630b",
+        "quality": "HD original"
+      },
+      {
+        "file": "File:Puerto Princesa Underground River 50.jpg",
+        "source": "https://commons.wikimedia.org/wiki/File:Puerto_Princesa_Underground_River_50.jpg",
+        "author": "Jordan Balintac",
+        "license": "CC BY-SA 4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+        "width": 5033,
+        "height": 3355,
+        "score": 18.7,
+        "image": "photos/palawan/2.jpg",
+        "bytes": 4252028,
+        "sha256": "d9d933b5064f40f77a991d44eeff7e3d58826cd659d4e45dc657fe6051c9dd8f",
+        "quality": "HD original"
+      },
+      {
+        "file": "File:Puerto Princesa Underground River 18.jpg",
+        "source": "https://commons.wikimedia.org/wiki/File:Puerto_Princesa_Underground_River_18.jpg",
+        "author": "Jordan Balintac",
+        "license": "CC BY-SA 4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+        "width": 5046,
+        "height": 2438,
+        "score": 18.137999999999998,
+        "image": "photos/palawan/3.jpg",
+        "bytes": 3320536,
+        "sha256": "a3dc914016df9cda49459f24f6d2172b7e30d8c60fc5522b45d3684f9441c08b",
+        "quality": "HD original"
+      }
+    ]
+  },
+  {
+    "id": "kanchenjunga",
+    "media": [
+      {
+        "file": "File:Kangchenjunga as Seen as Secretary Kerry Flies From Tbilisi to Hanoi (31426066374).jpg",
+        "source": "https://commons.wikimedia.org/wiki/File:Kangchenjunga_as_Seen_as_Secretary_Kerry_Flies_From_Tbilisi_to_Hanoi_(31426066374).jpg",
+        "author": "U.S. Department of State from United States",
+        "license": "Public domain",
+        "licenseUrl": "",
+        "width": 4858,
+        "height": 3238,
+        "score": 18,
+        "image": "photos/kanchenjunga/1.jpg",
+        "bytes": 1714478,
+        "sha256": "c66ffc49180ea8127cca3b831a290c7924694d24dc3d030656c0d809dbfa7d7b",
+        "quality": "HD original"
+      },
+      {
+        "file": "File:Magic hour at The Kangchenjunga.jpg",
+        "source": "https://commons.wikimedia.org/wiki/File:Magic_hour_at_The_Kangchenjunga.jpg",
+        "author": "Naresh Pagadala",
+        "license": "CC BY-SA 4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+        "width": 6000,
+        "height": 1896,
+        "score": 16.896,
+        "image": "photos/kanchenjunga/2.jpg",
+        "bytes": 1523807,
+        "sha256": "359f57b09ad1dfbaf188501c209bd7e45e30053fb6e5a8190d1d3e682d669858",
+        "quality": "HD original"
+      },
+      {
+        "file": "File:The Kangchenjunga from darjeeling.jpg",
+        "source": "https://commons.wikimedia.org/wiki/File:The_Kangchenjunga_from_darjeeling.jpg",
+        "author": "Istiakuddin Ahmed",
+        "license": "CC BY 4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by/4.0",
+        "width": 3427,
+        "height": 1634,
+        "score": 14.91775,
+        "image": "photos/kanchenjunga/3.jpg",
+        "bytes": 2510105,
+        "sha256": "5862934b7a012f6d2fc214f2df939fce31c02760800016296dc718ccf6371e54",
+        "quality": "HD original"
+      }
+    ]
+  },
+  {
+    "id": "annapurna",
+    "media": [
+      {
+        "file": "File:Annapurna Range.JPG",
+        "source": "https://commons.wikimedia.org/wiki/File:Annapurna_Range.JPG",
+        "author": "Drpaudel",
+        "license": "CC BY-SA 3.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+        "width": 4320,
+        "height": 2880,
+        "score": 17.28,
+        "image": "photos/annapurna/1.jpg",
+        "bytes": 4864779,
+        "sha256": "4b5a32ce623044f158e0b867d4f95fce3a204e3dbcc0e0147a98c3cdde82b343",
+        "quality": "HD original"
+      },
+      {
+        "file": "File:Annapurna range seen from tanahun.jpg",
+        "source": "https://commons.wikimedia.org/wiki/File:Annapurna_range_seen_from_tanahun.jpg",
+        "author": "Kalbad",
+        "license": "CC BY-SA 4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+        "width": 4608,
+        "height": 3456,
+        "score": 15.76,
+        "image": "photos/annapurna/2.jpg",
+        "bytes": 1163404,
+        "sha256": "423f59a569704aef8be26335fef8594d019dfb1a22be68e141cb6c339fb59504",
+        "quality": "HD original"
+      },
+      {
+        "file": "File:Annapurna Range 1.jpg",
+        "source": "https://commons.wikimedia.org/wiki/File:Annapurna_Range_1.jpg",
+        "author": "Ashish Acharya",
+        "license": "CC BY-SA 4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+        "width": 4608,
+        "height": 3456,
+        "score": 15.76,
+        "image": "photos/annapurna/3.jpg",
+        "bytes": 3649107,
+        "sha256": "618be196b27700ee4f2b363aae82b5e1a1cc7537b184f682514bedbc21f242ed",
+        "quality": "HD original"
+      }
+    ]
+  },
+  {
+    "id": "ladakh",
+    "media": [
+      {
+        "file": "File:Pangong Tso 2.jpg",
+        "source": "https://commons.wikimedia.org/wiki/File:Pangong_Tso_2.jpg",
+        "author": "KennyOMG",
+        "license": "CC BY-SA 4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+        "width": 4327,
+        "height": 2093,
+        "score": 25.801750000000002,
+        "image": "photos/ladakh/1.jpg",
+        "bytes": 4471923,
+        "sha256": "826cbdff06695af1d9bc222813c7976059eb3ce543773c47ced482ed4a483723",
+        "quality": "HD original"
+      },
+      {
+        "file": "File:Frozen Pangong Lake.JPG",
+        "source": "https://commons.wikimedia.org/wiki/File:Frozen_Pangong_Lake.JPG",
+        "author": "Amareshwara Sainadh",
+        "license": "CC BY-SA 3.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+        "width": 3648,
+        "height": 2048,
+        "score": 17.308,
+        "image": "photos/ladakh/2.jpg",
+        "bytes": 1565318,
+        "sha256": "55804e04e856328bd5d72a90b3394bf50f84047fd74dff04e6fa0ae3dad4a1e0",
+        "quality": "HD original"
+      },
+      {
+        "file": "File:Blue Valley of the North.jpg",
+        "source": "https://commons.wikimedia.org/wiki/File:Blue_Valley_of_the_North.jpg",
+        "author": "Ogboiz",
+        "license": "CC0",
+        "licenseUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+        "width": 6000,
+        "height": 2858,
+        "score": 15.458,
+        "image": "photos/ladakh/3.jpg",
+        "bytes": 2623382,
+        "sha256": "0ef37d1f23d1aece4eb012686a148f423681707ccf87bc2a4715994744ea16f1",
+        "quality": "HD original"
+      }
+    ]
+  },
+  {
+    "id": "kerala",
+    "media": [
+      {
+        "file": "File:Kochi Kerala Backwaters (92181).jpg",
+        "source": "https://commons.wikimedia.org/wiki/File:Kochi_Kerala_Backwaters_(92181).jpg",
+        "author": "Nizil Shah",
+        "license": "CC BY-SA 3.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+        "width": 4080,
+        "height": 3072,
+        "score": 15.1,
+        "image": "photos/kerala/1.jpg",
+        "bytes": 3464410,
+        "sha256": "48297e6bc67740e3a27e0fdb49f8392cbac74b19e1eac21241b7d28a01ae4735",
+        "quality": "HD original"
+      },
+      {
+        "file": "File:Backwaters of Kerala at Sunrise 2026.jpg",
+        "source": "https://commons.wikimedia.org/wiki/File:Backwaters_of_Kerala_at_Sunrise_2026.jpg",
+        "author": "Nizil Shah",
+        "license": "CC BY-SA 3.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+        "width": 4080,
+        "height": 3072,
+        "score": 13.799999999999999,
+        "image": "photos/kerala/2.jpg",
+        "bytes": 1962210,
+        "sha256": "7c9f64e03000e69a3431cd19e8b27c7fb90f72bed5d06a469f4e61b87b611462",
+        "quality": "HD original"
+      },
+      {
+        "file": "File:Travelling in the Kerala backwaters (6099990644).jpg",
+        "source": "https://commons.wikimedia.org/wiki/File:Travelling_in_the_Kerala_backwaters_(6099990644).jpg",
+        "author": "Ryan from Toronto, Canada",
+        "license": "CC BY 2.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
+        "width": 3200,
+        "height": 1320,
+        "score": 11.32,
+        "image": "photos/kerala/3.jpg",
+        "bytes": 2687375,
+        "sha256": "33a49740dee619633e5f8d8853100438a449b9ca5d312ce644d6689f123d3c8d",
+        "quality": "HD original"
+      }
+    ]
+  },
+  {
+    "id": "maldives",
+    "media": [
+      {
+        "file": "File:2025-08-14 Mohamed Muizzu arrives back in Malé following trip to Baa Atoll (6).jpg",
+        "source": "https://commons.wikimedia.org/wiki/File:2025-08-14_Mohamed_Muizzu_arrives_back_in_Mal%C3%A9_following_trip_to_Baa_Atoll_(6).jpg",
+        "author": "The President's Office, Maldives",
+        "license": "CC BY 4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by/4.0",
+        "width": 4515,
+        "height": 3010,
+        "score": 17.64375,
+        "image": "photos/maldives/1.jpg",
+        "bytes": 1648445,
+        "sha256": "fc1d6eed0952ed2280e974a1c5d80a869b862614c1199be84caf63e66be0c01c",
+        "quality": "HD original"
+      },
+      {
+        "file": "File:Baa atoll islands.JPG",
+        "source": "https://commons.wikimedia.org/wiki/File:Baa_atoll_islands.JPG",
+        "author": "Frédéric Ducarme",
+        "license": "CC BY-SA 4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+        "width": 4000,
+        "height": 3000,
+        "score": 15.7,
+        "image": "photos/maldives/2.jpg",
+        "bytes": 2367360,
+        "sha256": "8d64709f5eb80967998697326daf150f0f8a3c9c4d380080feb0ab21d0caed8a",
+        "quality": "HD original"
+      },
+      {
+        "file": "File:Baa Atoll Maldives.JPG",
+        "source": "https://commons.wikimedia.org/wiki/File:Baa_Atoll_Maldives.JPG",
+        "author": "Ahmed Abdul Rahman",
+        "license": "CC BY-SA 4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+        "width": 3377,
+        "height": 2394,
+        "score": 13.61525,
+        "image": "photos/maldives/3.jpg",
+        "bytes": 2383008,
+        "sha256": "1e0de3c928dde0995ed3656e7e5b214c3f65ceaa40f08ccfb2e6b812f9d214f1",
+        "quality": "HD original"
+      }
+    ]
+  },
+  {
+    "id": "tekapo",
+    "media": [
+      {
+        "file": "File:Lake Tekapo (4695982904).jpg",
+        "source": "https://commons.wikimedia.org/wiki/File:Lake_Tekapo_(4695982904).jpg",
+        "author": "edwin.11",
+        "license": "CC BY 2.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
+        "width": 3008,
+        "height": 2000,
+        "score": 17.96,
+        "image": "photos/tekapo/1.jpg",
+        "bytes": 2207937,
+        "sha256": "063d37d6ccf3ce3e0a7e12ce380e0c56f050be00cef120a088515d5003903364",
+        "quality": "HD original"
+      },
+      {
+        "file": "File:Lake Tekapo (5863118330).jpg",
+        "source": "https://commons.wikimedia.org/wiki/File:Lake_Tekapo_(5863118330).jpg",
+        "author": "Steve Collis from Melbourne, Australia",
+        "license": "CC BY 2.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
+        "width": 3872,
+        "height": 2592,
+        "score": 17.631999999999998,
+        "image": "photos/tekapo/2.jpg",
+        "bytes": 2056035,
+        "sha256": "0c5d641cd32f65915a7e89a67ff490f7824267bf6b8d18ee8f37320d6d6aea41",
+        "quality": "HD original"
+      },
+      {
+        "file": "File:Church of the Good Shepherd on the shore of Lake Tekapo.jpg",
+        "source": "https://commons.wikimedia.org/wiki/File:Church_of_the_Good_Shepherd_on_the_shore_of_Lake_Tekapo.jpg",
+        "author": "Steve Collis from Melbourne, Australia",
+        "license": "CC BY 2.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
+        "width": 3872,
+        "height": 2592,
+        "score": 17.631999999999998,
+        "image": "photos/tekapo/3.jpg",
+        "bytes": 2720940,
+        "sha256": "dfc5c6f2aabe5fbefeadb941351b1bd86948c077ad891bd74f4eed2c750d6921",
+        "quality": "HD original"
+      }
+    ]
+  },
+  {
+    "id": "wanaka",
+    "media": [
+      {
+        "file": "File:Mountains on the western side of Lake Wanaka 06.jpg",
+        "source": "https://commons.wikimedia.org/wiki/File:Mountains_on_the_western_side_of_Lake_Wanaka_06.jpg",
+        "author": "Krzysztof Golik",
+        "license": "CC BY-SA 4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+        "width": 3541,
+        "height": 2170,
+        "score": 27.996249999999996,
+        "image": "photos/wanaka/1.jpg",
+        "bytes": 4091883,
+        "sha256": "748de0e24ca227fdfc53117d8c1a94c77e15b99763ba2c4e1d7ee000b7631d7b",
+        "quality": "HD original"
+      },
+      {
+        "file": "File:Lake Wanaka 03.jpg",
+        "source": "https://commons.wikimedia.org/wiki/File:Lake_Wanaka_03.jpg",
+        "author": "Krzysztof Golik",
+        "license": "CC BY-SA 4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+        "width": 3214,
+        "height": 1854,
+        "score": 26.5715,
+        "image": "photos/wanaka/2.jpg",
+        "bytes": 3225680,
+        "sha256": "36f8df87d63fd38adc0b3d427a591becbc5a12d8fd88d9414ca0da2c6e00429f",
+        "quality": "HD original"
+      },
+      {
+        "file": "File:Lake Wanaka 04.jpg",
+        "source": "https://commons.wikimedia.org/wiki/File:Lake_Wanaka_04.jpg",
+        "author": "Krzysztof Golik",
+        "license": "CC BY-SA 4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+        "width": 4019,
+        "height": 1470,
+        "score": 24.193749999999998,
+        "image": "photos/wanaka/3.jpg",
+        "bytes": 3408567,
+        "sha256": "86a5a6e37776cbbdd042dc79cf3fe757a8436f665bb1fa67b2979f5ebcd1ea75",
+        "quality": "HD original"
+      }
+    ]
+  },
+  {
+    "id": "wai-o-tapu",
+    "media": [
+      {
+        "file": "File:R-2015-01-17-10855-Waai-O-Tapu ThermWonder.jpg",
+        "source": "https://commons.wikimedia.org/wiki/File:R-2015-01-17-10855-Waai-O-Tapu_ThermWonder.jpg",
+        "author": "Grey Geezer",
+        "license": "CC BY-SA 4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+        "width": 4272,
+        "height": 2848,
+        "score": 13.187999999999999,
+        "image": "photos/wai-o-tapu/1.jpg",
+        "bytes": 4715610,
+        "sha256": "048f7cadb43b391d0dee1f0d8eb9be96702cb3936f686a60a4b1d69aa742a379",
+        "quality": "HD original"
+      },
+      {
+        "file": "File:R-2015-01-17-10841-Waai-O-Tapu ThermWonder.jpg",
+        "source": "https://commons.wikimedia.org/wiki/File:R-2015-01-17-10841-Waai-O-Tapu_ThermWonder.jpg",
+        "author": "Grey Geezer",
+        "license": "CC BY-SA 4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+        "width": 4272,
+        "height": 2848,
+        "score": 13.187999999999999,
+        "image": "photos/wai-o-tapu/2.jpg",
+        "bytes": 3790437,
+        "sha256": "573554a58b9df1fa27138c49a4aefa0ed32f29932ac3a2283d6bb470f88af268",
+        "quality": "HD original"
+      },
+      {
+        "file": "File:R-2015-01-17-10842-Waai-O-Tapu ThermWonder.jpg",
+        "source": "https://commons.wikimedia.org/wiki/File:R-2015-01-17-10842-Waai-O-Tapu_ThermWonder.jpg",
+        "author": "Grey Geezer",
+        "license": "CC BY-SA 4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+        "width": 4272,
+        "height": 2848,
+        "score": 13.187999999999999,
+        "image": "photos/wai-o-tapu/3.jpg",
+        "bytes": 3851867,
+        "sha256": "482d9375114c919da85031f2eec89c5ef1c47a379c87c2d77337ea270b3f8a23",
+        "quality": "HD original"
+      }
+    ]
+  },
+  {
+    "id": "great-barrier",
+    "media": [
+      {
+        "file": "File:Great Barrier Reef snorkeling 18.jpg",
+        "source": "https://commons.wikimedia.org/wiki/File:Great_Barrier_Reef_snorkeling_18.jpg",
+        "author": "Dmitry Brant",
+        "license": "CC BY-SA 4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+        "width": 4000,
+        "height": 3000,
+        "score": 17.5,
+        "image": "photos/great-barrier/1.jpg",
+        "bytes": 2060485,
+        "sha256": "50b66cf2f93b330f7728ae6d1941fc2642a001058aed10b20100b81accb929f7",
+        "quality": "HD original"
+      },
+      {
+        "file": "File:Lodestone Reef Valentines Day 2016, Green Chromis on Coral.jpg",
+        "source": "https://commons.wikimedia.org/wiki/File:Lodestone_Reef_Valentines_Day_2016,_Green_Chromis_on_Coral.jpg",
+        "author": "Holobionics",
+        "license": "CC BY-SA 4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+        "width": 4592,
+        "height": 3072,
+        "score": 16.740000000000002,
+        "image": "photos/great-barrier/2.jpg",
+        "bytes": 4182065,
+        "sha256": "88e7b510d6a3e9a2b7eb7bc1baf182636a9a18b41f4cf424d8c2358797613ba9",
+        "quality": "HD original"
+      },
+      {
+        "file": "File:Lizard Island Reef.jpg",
+        "source": "https://commons.wikimedia.org/wiki/File:Lizard_Island_Reef.jpg",
+        "author": "Emily Cox",
+        "license": "CC BY-SA 4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+        "width": 3953,
+        "height": 2632,
+        "score": 16.573249999999998,
+        "image": "photos/great-barrier/3.jpg",
+        "bytes": 1794588,
+        "sha256": "2ab7c3cc73c72865314167ded134d0b60566cc7475969da52db7edb561a6182a",
+        "quality": "HD original"
+      }
+    ]
+  },
+  {
+    "id": "twelve-apostles",
+    "media": [
+      {
+        "file": "File:The Twelve Apostles (Victoria).jpg",
+        "source": "https://commons.wikimedia.org/wiki/File:The_Twelve_Apostles_(Victoria).jpg",
+        "author": "Bernard Gagnon",
+        "license": "CC BY-SA 4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+        "width": 4816,
+        "height": 3204,
+        "score": 18,
+        "image": "photos/twelve-apostles/1.jpg",
+        "bytes": 2486876,
+        "sha256": "384f6b1e6c73ad3dde62acf7662386dcb9bcf23265294b510199eb00fa50a572",
+        "quality": "HD original"
+      },
+      {
+        "file": "File:Twelve Apostles - Victoria (1989).jpg",
+        "source": "https://commons.wikimedia.org/wiki/File:Twelve_Apostles_-_Victoria_(1989).jpg",
+        "author": "User:Homo Homini Canis Est",
+        "license": "CC BY-SA 3.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+        "width": 3000,
+        "height": 2000,
+        "score": 14.75,
+        "image": "photos/twelve-apostles/2.jpg",
+        "bytes": 4256954,
+        "sha256": "6dcb357d7f9eb0b8eaa6f1e27036f6999b1188d1b81323d905e7f0c62b74a705",
+        "quality": "HD original"
+      },
+      {
+        "file": "File:Geat Ocean Road, Victoria, Australia - panoramio.jpg",
+        "source": "https://commons.wikimedia.org/wiki/File:Geat_Ocean_Road,_Victoria,_Australia_-_panoramio.jpg",
+        "author": "Evgeny Fedorov",
+        "license": "CC BY 3.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by/3.0",
+        "width": 3072,
+        "height": 2304,
+        "score": 9.844000000000001,
+        "image": "photos/twelve-apostles/3.jpg",
+        "bytes": 1845603,
+        "sha256": "931569e348d471990fbcdc4940f649be67071a1e3baa786e5bf28a59b0d222f0",
+        "quality": "HD original"
+      }
+    ]
+  },
+  {
+    "id": "cradle",
+    "media": [
+      {
+        "file": "File:Panorama of Cradle Mountain and Dove Lake. Peter Neaum. - panoramio.jpg",
+        "source": "https://commons.wikimedia.org/wiki/File:Panorama_of_Cradle_Mountain_and_Dove_Lake._Peter_Neaum._-_panoramio.jpg",
+        "author": "Peter Neaum",
+        "license": "CC BY 3.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by/3.0",
+        "width": 3048,
+        "height": 1749,
+        "score": 23.659,
+        "image": "photos/cradle/1.jpg",
+        "bytes": 3850255,
+        "sha256": "c3e7d392637314f34158c873df1f24bcd70c7779a339c8c9a39730e831ff8f42",
+        "quality": "HD original"
+      },
+      {
+        "file": "File:Cradle Mountain Dove Lake HDR Stevage.jpg",
+        "source": "https://commons.wikimedia.org/wiki/File:Cradle_Mountain_Dove_Lake_HDR_Stevage.jpg",
+        "author": "Stevage",
+        "license": "CC BY-SA 3.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+        "width": 3859,
+        "height": 2560,
+        "score": 22.08375,
+        "image": "photos/cradle/2.jpg",
+        "bytes": 4133364,
+        "sha256": "ffbf3534fbeeaee576255b23c40c8a6ea5c5cc951e56d3544f0203ebe655246a",
+        "quality": "HD original"
+      },
+      {
+        "file": "File:View of Cradle Mountain across Dove Lake, Tasmania.jpg",
+        "source": "https://commons.wikimedia.org/wiki/File:View_of_Cradle_Mountain_across_Dove_Lake,_Tasmania.jpg",
+        "author": "BennyG3255",
+        "license": "CC BY-SA 4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+        "width": 4032,
+        "height": 3024,
+        "score": 20.74,
+        "image": "photos/cradle/3.jpg",
+        "bytes": 2437584,
+        "sha256": "3d24218f2a7039c2249a79a9ca88d33457765dab19f2c0a9b62c228194427ee9",
+        "quality": "HD original"
+      }
+    ]
+  },
+  {
+    "id": "whitehaven",
+    "media": [
+      {
+        "file": "File:Whitehaven beach.JPG",
+        "source": "https://commons.wikimedia.org/wiki/File:Whitehaven_beach.JPG",
+        "author": "Hikmah Cut Ramadhana",
+        "license": "CC BY-SA 4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+        "width": 7472,
+        "height": 2394,
+        "score": 18.994,
+        "image": "photos/whitehaven/1.jpg",
+        "bytes": 3664236,
+        "sha256": "39d3171b9e955b6687fee17a63a43922b9b2376384651224d8b549ab0890038f",
+        "quality": "HD original"
+      },
+      {
+        "file": "File:Whitehaven Beach - panoramio.jpg",
+        "source": "https://commons.wikimedia.org/wiki/File:Whitehaven_Beach_-_panoramio.jpg",
+        "author": "dnatheist",
+        "license": "CC BY 3.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by/3.0",
+        "width": 5347,
+        "height": 2384,
+        "score": 17.384,
+        "image": "photos/whitehaven/2.jpg",
+        "bytes": 2949135,
+        "sha256": "770d981b9152691fd15f5f8b3881c1de405e2ca601a3a8e60d3e3fc9d791cf9e",
+        "quality": "HD original"
+      },
+      {
+        "file": "File:Whitehaven Beach, Whitsunday Islands National Park.jpg",
+        "source": "https://commons.wikimedia.org/wiki/File:Whitehaven_Beach,_Whitsunday_Islands_National_Park.jpg",
+        "author": "Timothy Wakeham",
+        "license": "CC BY-SA 4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+        "width": 4160,
+        "height": 3120,
+        "score": 15.899999999999999,
+        "image": "photos/whitehaven/3.jpg",
+        "bytes": 670676,
+        "sha256": "d597aead257f8b475dea55c1ced1e5f927ead60fdd1beb02da228460c86b2bc3",
+        "quality": "HD original"
+      }
+    ]
+  },
+  {
+    "id": "moorea",
+    "media": [
+      {
+        "file": "File:NASA-Moorea.jpg",
+        "source": "https://commons.wikimedia.org/wiki/File:NASA-Moorea.jpg",
+        "author": "NASA",
+        "license": "Public domain",
+        "licenseUrl": "",
+        "width": 3024,
+        "height": 2000,
+        "score": 14.78,
+        "image": "photos/moorea/1.jpg",
+        "bytes": 289506,
+        "sha256": "d6ba4e8a6f0efd792bd66a3c5455e2aee3b2d7436de9f080f6e40b97f6619186",
+        "quality": "HD original"
+      },
+      {
+        "file": "File:ISS056-E-99324 - View of the Society Islands.jpg",
+        "source": "https://commons.wikimedia.org/wiki/File:ISS056-E-99324_-_View_of_the_Society_Islands.jpg",
+        "author": "Earth Science and Remote Sensing Unit, NASA Johnson Space Center",
+        "license": "Public domain",
+        "licenseUrl": "",
+        "width": 5568,
+        "height": 3712,
+        "score": 14.7,
+        "image": "photos/moorea/2.jpg",
+        "bytes": 1805861,
+        "sha256": "df3f98224f79c4ab32386eae397c54619ebda1dbd2ad238e4c1729fea607fb1f",
+        "quality": "HD original"
+      },
+      {
+        "file": "File:ISS056-E-173943 - View of the Society Islands.jpg",
+        "source": "https://commons.wikimedia.org/wiki/File:ISS056-E-173943_-_View_of_the_Society_Islands.jpg",
+        "author": "Earth Science and Remote Sensing Unit, NASA Johnson Space Center",
+        "license": "Public domain",
+        "licenseUrl": "",
+        "width": 5568,
+        "height": 3712,
+        "score": 14.7,
+        "image": "photos/moorea/3.jpg",
+        "bytes": 1622592,
+        "sha256": "b51f008024eff712f65807e5ddd7425751173c5aabd12497298e945b055af901",
+        "quality": "HD original"
+      }
+    ]
+  },
+  {
+    "id": "hawaii-napali",
+    "media": [
+      {
+        "file": "File:Sailing along the Napali Coast Kauai, Hawaii - panoramio.jpg",
+        "source": "https://commons.wikimedia.org/wiki/File:Sailing_along_the_Napali_Coast_Kauai,_Hawaii_-_panoramio.jpg",
+        "author": "Michelle Maria",
+        "license": "CC BY 3.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by/3.0",
+        "width": 5184,
+        "height": 3456,
+        "score": 19.7,
+        "image": "photos/hawaii-napali/1.jpg",
+        "bytes": 4933111,
+        "sha256": "0894a3bfb7d49de5dc55c4fbca936f5fa5a208d3a86b1557f02c00de97d91286",
+        "quality": "HD original"
+      },
+      {
+        "file": "File:Sailing along the Napali Coast Kauai, Hawaii - panoramio (2).jpg",
+        "source": "https://commons.wikimedia.org/wiki/File:Sailing_along_the_Napali_Coast_Kauai,_Hawaii_-_panoramio_(2).jpg",
+        "author": "Michelle Maria",
+        "license": "CC BY 3.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by/3.0",
+        "width": 5010,
+        "height": 3172,
+        "score": 19.7,
+        "image": "photos/hawaii-napali/2.jpg",
+        "bytes": 4705726,
+        "sha256": "63697151ac85c4c2b3c41cfa0dfe4a4cd063299276ee5a334a28d03fdd2d361a",
+        "quality": "HD original"
+      },
+      {
+        "file": "File:Sailing along the Napali Coast Kauai, Hawaii - panoramio (9).jpg",
+        "source": "https://commons.wikimedia.org/wiki/File:Sailing_along_the_Napali_Coast_Kauai,_Hawaii_-_panoramio_(9).jpg",
+        "author": "Michelle Maria",
+        "license": "CC BY 3.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by/3.0",
+        "width": 4960,
+        "height": 3082,
+        "score": 19.7,
+        "image": "photos/hawaii-napali/3.jpg",
+        "bytes": 4353186,
+        "sha256": "c1716b93ab812eedb382bf20573dbc212002eb348d6055d96cc9de952d056a21",
+        "quality": "HD original"
+      }
+    ]
+  },
+  {
+    "id": "yosemite",
+    "media": [
+      {
+        "file": "File:Yosemite-Valley-Stagecoach-1900.jpg",
+        "source": "https://commons.wikimedia.org/wiki/File:Yosemite-Valley-Stagecoach-1900.jpg",
+        "author": "J. T. Boysen (ca. 1869-1939)",
+        "license": "Public domain",
+        "licenseUrl": "",
+        "width": 4200,
+        "height": 3152,
+        "score": 15.95,
+        "image": "photos/yosemite/1.jpg",
+        "bytes": 4056811,
+        "sha256": "45adc4543c4967837d87c523b16bbb91d29d5047f80ca7390d4956ee290a6570",
+        "quality": "HD original"
+      },
+      {
+        "file": "File:Yosemite Valley1.jpg",
+        "source": "https://commons.wikimedia.org/wiki/File:Yosemite_Valley1.jpg",
+        "author": "TheUltimateGrass",
+        "license": "CC0",
+        "licenseUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+        "width": 4032,
+        "height": 3024,
+        "score": 15.739999999999998,
+        "image": "photos/yosemite/2.jpg",
+        "bytes": 4449042,
+        "sha256": "493116da61b8a110221c6cb7be56e40186fd05893682709c971345c942308e2d",
+        "quality": "HD original"
+      },
+      {
+        "file": "File:El Capitan and Valley View.jpg",
+        "source": "https://commons.wikimedia.org/wiki/File:El_Capitan_and_Valley_View.jpg",
+        "author": "Melgna",
+        "license": "CC BY-SA 4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+        "width": 3264,
+        "height": 2448,
+        "score": 15.228,
+        "image": "photos/yosemite/3.jpg",
+        "bytes": 2787080,
+        "sha256": "95266729a4d389b50838b7ad09e19d368161be365e929794dff75ead9c42a531",
+        "quality": "HD original"
+      }
+    ]
+  },
+  {
+    "id": "yellowstone",
+    "media": [
+      {
+        "file": "File:Aerial image of Grand Prismatic Spring (view from the west).jpg",
+        "source": "https://commons.wikimedia.org/wiki/File:Aerial_image_of_Grand_Prismatic_Spring_(view_from_the_west).jpg",
+        "author": "Carsten Steger",
+        "license": "CC BY-SA 4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+        "width": 3500,
+        "height": 2800,
+        "score": 26.875,
+        "image": "photos/yellowstone/1.jpg",
+        "bytes": 3862695,
+        "sha256": "eb0a014a4c108fb970f4508b7b7aadd4f9918c53c3e5b2f54b3ff4c9c4493aa8",
+        "quality": "HD original"
+      },
+      {
+        "file": "File:Rim of Grand Prismatic Spring 2017 07.jpg",
+        "source": "https://commons.wikimedia.org/wiki/File:Rim_of_Grand_Prismatic_Spring_2017_07.jpg",
+        "author": "Dirtsc",
+        "license": "CC BY-SA 3.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+        "width": 5176,
+        "height": 3450,
+        "score": 25.5,
+        "image": "photos/yellowstone/2.jpg",
+        "bytes": 4110426,
+        "sha256": "a1178e0b9d6a3cc556e1e47c828be18689c3c4a4d4d37e8c4c3291d9186b8fe9",
+        "quality": "HD original"
+      },
+      {
+        "file": "File:Rim of Grand Prismatic Spring 2017 09.jpg",
+        "source": "https://commons.wikimedia.org/wiki/File:Rim_of_Grand_Prismatic_Spring_2017_09.jpg",
+        "author": "Dirtsc",
+        "license": "CC BY-SA 3.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+        "width": 5106,
+        "height": 3404,
+        "score": 25.5,
+        "image": "photos/yellowstone/3.jpg",
+        "bytes": 4893178,
+        "sha256": "c78411f27281beb83412c3b544ee768f6e206b8eb04a40a981b73f76c6cf7c48",
+        "quality": "HD original"
+      }
+    ]
+  },
+  {
+    "id": "antelope",
+    "media": [
+      {
+        "file": "File:Lower Antelope Canyon, Page (2).jpg",
+        "source": "https://commons.wikimedia.org/wiki/File:Lower_Antelope_Canyon,_Page_(2).jpg",
+        "author": "Supercarwaar",
+        "license": "CC BY-SA 4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+        "width": 6016,
+        "height": 4000,
+        "score": 21.2,
+        "image": "photos/antelope/1.jpg",
+        "bytes": 3789642,
+        "sha256": "51d4981e3cc723eeffc22e60bd972edd1ec4fabb98c61611fe10bbe084615a5e",
+        "quality": "HD original"
+      },
+      {
+        "file": "File:ANTELOPE CANYON, AZ -021 (2968038062).jpg",
+        "source": "https://commons.wikimedia.org/wiki/File:ANTELOPE_CANYON,_AZ_-021_(2968038062).jpg",
+        "author": "ALAN SCHMIERER",
+        "license": "CC0",
+        "licenseUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+        "width": 3008,
+        "height": 2000,
+        "score": 17.96,
+        "image": "photos/antelope/2.jpg",
+        "bytes": 1397657,
+        "sha256": "30f686c826e850beea9a9edea209180bae8127ed3e4b1ca7d339541e128f0666",
+        "quality": "HD original"
+      },
+      {
+        "file": "File:Antelope Canyon (191122797).jpeg",
+        "source": "https://commons.wikimedia.org/wiki/File:Antelope_Canyon_(191122797).jpeg",
+        "author": "Cayetano Gil",
+        "license": "CC BY 3.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by/3.0",
+        "width": 2048,
+        "height": 1365,
+        "score": 14.725,
+        "image": "photos/antelope/3.jpg",
+        "bytes": 855283,
+        "sha256": "31e32e262c22f07e80aadc3bf0c50c6d1d0a0aef60d2b1ae75933fe2e4452f96",
+        "quality": "HD original"
+      }
+    ]
+  },
+  {
+    "id": "monument",
+    "media": [
+      {
+        "file": "File:Rain God Mesa, Monument Valley.jpg",
+        "source": "https://commons.wikimedia.org/wiki/File:Rain_God_Mesa,_Monument_Valley.jpg",
+        "author": "Supercarwaar",
+        "license": "CC BY-SA 4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+        "width": 6016,
+        "height": 4000,
+        "score": 18,
+        "image": "photos/monument/1.jpg",
+        "bytes": 4462038,
+        "sha256": "a86adbff7385a6418daf95e07481d897f43e8ca5b42bab2b1ab3799b08d42937",
+        "quality": "HD original"
+      },
+      {
+        "file": "File:Monument Valley, Utah, US - panoramio (6).jpg",
+        "source": "https://commons.wikimedia.org/wiki/File:Monument_Valley,_Utah,_US_-_panoramio_(6).jpg",
+        "author": "MARELBU",
+        "license": "CC BY 3.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by/3.0",
+        "width": 5184,
+        "height": 3456,
+        "score": 18,
+        "image": "photos/monument/2.jpg",
+        "bytes": 2283816,
+        "sha256": "59a38effa78044450e8cf5586e0fa83840e29980b3d1a3b9134c1b3d3a9baec3",
+        "quality": "HD original"
+      },
+      {
+        "file": "File:Monument Valley, Arizona, US - panoramio (14).jpg",
+        "source": "https://commons.wikimedia.org/wiki/File:Monument_Valley,_Arizona,_US_-_panoramio_(14).jpg",
+        "author": "MARELBU",
+        "license": "CC BY 3.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by/3.0",
+        "width": 5184,
+        "height": 3456,
+        "score": 18,
+        "image": "photos/monument/3.jpg",
+        "bytes": 4484709,
+        "sha256": "9925b24ea316c740902fd194d763eebff4a77e316107a20685ed3858d3032c6e",
+        "quality": "HD original"
+      }
+    ]
+  },
+  {
+    "id": "redwood",
+    "media": [
+      {
+        "file": "File:ISS-64 Redwood National and State Parks, California.jpg",
+        "source": "https://commons.wikimedia.org/wiki/File:ISS-64_Redwood_National_and_State_Parks,_California.jpg",
+        "author": "NASA",
+        "license": "Public domain",
+        "licenseUrl": "",
+        "width": 4928,
+        "height": 2768,
+        "score": 13.768,
+        "image": "photos/redwood/1.jpg",
+        "bytes": 2739257,
+        "sha256": "6ff3e292498c0ca90ef5823de7e9daaba7b770cc659a14c7c186e4fa662d91cf",
+        "quality": "HD original"
+      },
+      {
+        "file": "File:Redwood Fallen Tree with Passage.jpg",
+        "source": "https://commons.wikimedia.org/wiki/File:Redwood_Fallen_Tree_with_Passage.jpg",
+        "author": "Ramakrishna Gundra",
+        "license": "CC BY-SA 4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+        "width": 4032,
+        "height": 3024,
+        "score": 11.04,
+        "image": "photos/redwood/2.jpg",
+        "bytes": 4062356,
+        "sha256": "ec499f1213e86f5cff1a03153c5d82728473fa8fcedebcd9fa7b3867c27d660a",
+        "quality": "HD original"
+      },
+      {
+        "file": "File:Uprooted Redwood Tree.jpg",
+        "source": "https://commons.wikimedia.org/wiki/File:Uprooted_Redwood_Tree.jpg",
+        "author": "Ramakrishna Gundra",
+        "license": "CC BY-SA 4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+        "width": 4032,
+        "height": 3024,
+        "score": 11.04,
+        "image": "photos/redwood/3.jpg",
+        "bytes": 3765369,
+        "sha256": "5e43cceeedf28fc0e28c8bbd630c622f14808e4892a9305df0340d11c843dd5e",
+        "quality": "HD original"
+      }
+    ]
+  },
+  {
+    "id": "glacier-us",
+    "media": [
+      {
+        "file": "File:Grinnell Point and Swiftcurrent Lake in Glacier National Park, Montana, U.S.A.jpg",
+        "source": "https://commons.wikimedia.org/wiki/File:Grinnell_Point_and_Swiftcurrent_Lake_in_Glacier_National_Park,_Montana,_U.S.A.jpg",
+        "author": "IIP Photo Archive",
+        "license": "CC BY 2.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
+        "width": 2560,
+        "height": 1707,
+        "score": 8.907,
+        "image": "photos/glacier-us/1.jpg",
+        "bytes": 3856515,
+        "sha256": "3a85ba8475dad2073f6acc3f7b6d6511c257b3586047b47d65ced11baf6abe29",
+        "quality": "HD original"
+      }
+    ]
+  },
+  {
+    "id": "grand-canyon",
+    "media": [
+      {
+        "file": "File:Grand Canyon South Rim at Sunset.jpg",
+        "source": "https://commons.wikimedia.org/wiki/File:Grand_Canyon_South_Rim_at_Sunset.jpg",
+        "author": "Mgimelfarb",
+        "license": "CC0",
+        "licenseUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+        "width": 7600,
+        "height": 2426,
+        "score": 29.326,
+        "image": "photos/grand-canyon/1.jpg",
+        "bytes": 4108316,
+        "sha256": "49c771b0cd7e7d77f2f83698f8f2fc1562c84812fbaa96ff20ddee38e4c75721",
+        "quality": "HD original"
+      },
+      {
+        "file": "File:USA 09847 Grand Canyon Luca Galuzzi 2007.jpg",
+        "source": "https://commons.wikimedia.org/wiki/File:USA_09847_Grand_Canyon_Luca_Galuzzi_2007.jpg",
+        "author": "Luca Galuzzi ( Lucag )",
+        "license": "CC BY-SA 2.5",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.5",
+        "width": 2000,
+        "height": 1333,
+        "score": 19.833,
+        "image": "photos/grand-canyon/2.jpg",
+        "bytes": 2267217,
+        "sha256": "19a4ceeff4711b66b934f5c14e304821d308dd97d4cc83bf74d9a5e7a2ae25ac",
+        "quality": "HD original"
+      },
+      {
+        "file": "File:Grand Canyon layers.jpg",
+        "source": "https://commons.wikimedia.org/wiki/File:Grand_Canyon_layers.jpg",
+        "author": "Mx. Granger",
+        "license": "CC0",
+        "licenseUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+        "width": 4096,
+        "height": 3072,
+        "score": 18.32,
+        "image": "photos/grand-canyon/3.jpg",
+        "bytes": 4856605,
+        "sha256": "49637ee7da07d92a6a475d43aa4caff5a576974795557f8fa8ea0be50345bada",
+        "quality": "HD original"
+      }
+    ]
+  },
+  {
+    "id": "kenai",
+    "media": [
+      {
+        "file": "File:Kenai Fjords.jpg",
+        "source": "https://commons.wikimedia.org/wiki/File:Kenai_Fjords.jpg",
+        "author": "Radu Vasilescu",
+        "license": "CC BY-SA 4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+        "width": 5333,
+        "height": 3555,
+        "score": 18,
+        "image": "photos/kenai/1.jpg",
+        "bytes": 2106314,
+        "sha256": "7737adcd6aaa84f8fe5883db357712af27229b02da48a282a4596ed145fd371d",
+        "quality": "HD original"
+      },
+      {
+        "file": "File:Kenai Fjords - DPLA - 958b73e07d71db5723db437a00492899.jpg",
+        "source": "https://commons.wikimedia.org/wiki/File:Kenai_Fjords_-_DPLA_-_958b73e07d71db5723db437a00492899.jpg",
+        "author": "Department of the Interior. National Park Service. Alaska Region. (12/2/1980 - 5/1995)",
+        "license": "Public domain",
+        "licenseUrl": "",
+        "width": 6558,
+        "height": 4157,
+        "score": 18,
+        "image": "photos/kenai/2.jpg",
+        "bytes": 3731960,
+        "sha256": "81d8caff035a2d23d018c5fa6ccfb5e6a9947cb76f14d76f408f00abc6e86751",
+        "quality": "HD original"
+      },
+      {
+        "file": "File:Kenai Fjords - DPLA - d1c0ea7ff77b972c8d49f84d3d578e6f.jpg",
+        "source": "https://commons.wikimedia.org/wiki/File:Kenai_Fjords_-_DPLA_-_d1c0ea7ff77b972c8d49f84d3d578e6f.jpg",
+        "author": "Department of the Interior. National Park Service. Alaska Region. (12/2/1980 - 5/1995)",
+        "license": "Public domain",
+        "licenseUrl": "",
+        "width": 6592,
+        "height": 4157,
+        "score": 18,
+        "image": "photos/kenai/3.jpg",
+        "bytes": 4330383,
+        "sha256": "81edf0b48f7670be6b73536698a3f1232dc6bac67d71d758bb5b1d28b488467d",
+        "quality": "HD original"
+      }
+    ]
+  },
+  {
+    "id": "banff",
+    "media": [
+      {
+        "file": "File:Valley of the Ten Peaks'.jpg",
+        "source": "https://commons.wikimedia.org/wiki/File:Valley_of_the_Ten_Peaks%27.jpg",
+        "author": "Khoshhat",
+        "license": "CC BY-SA 4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+        "width": 4608,
+        "height": 2592,
+        "score": 14.752,
+        "image": "photos/banff/1.jpg",
+        "bytes": 4191184,
+        "sha256": "30c9172a8ac62e03e572c0be79ee027dfbffd00f90c4c4f27fec36bd98888ae9",
+        "quality": "HD original"
+      },
+      {
+        "file": "File:.Bow Valley & River.jpg",
+        "source": "https://commons.wikimedia.org/wiki/File:.Bow_Valley_%26_River.jpg",
+        "author": "Khoshhat",
+        "license": "CC BY-SA 4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+        "width": 4608,
+        "height": 2592,
+        "score": 14.052,
+        "image": "photos/banff/2.jpg",
+        "bytes": 3657497,
+        "sha256": "8bd77381a623672d72ce75fa7cccf3bff85ce1571fe7cb78addc6ef60e4815e6",
+        "quality": "HD original"
+      },
+      {
+        "file": "File:2 Mount Rundle.jpg",
+        "source": "https://commons.wikimedia.org/wiki/File:2_Mount_Rundle.jpg",
+        "author": "Khoshhat",
+        "license": "CC BY-SA 4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+        "width": 4608,
+        "height": 2592,
+        "score": 13.352,
+        "image": "photos/banff/3.jpg",
+        "bytes": 2959839,
+        "sha256": "012ad306bc27995779ec15d04ffd5509396e498d78c774b47ad12c708a8bfb23",
+        "quality": "HD original"
+      }
+    ]
+  },
+  {
+    "id": "niagara",
+    "media": [
+      {
+        "file": "File:Niagara Falls 001.JPG",
+        "source": "https://commons.wikimedia.org/wiki/File:Niagara_Falls_001.JPG",
+        "author": "Nandaro",
+        "license": "CC BY-SA 3.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+        "width": 3072,
+        "height": 2304,
+        "score": 19.144,
+        "image": "photos/niagara/1.jpg",
+        "bytes": 952289,
+        "sha256": "44485d2e138a3037d519914943e0efeea4984940cc3a90a807ddbdde095a263e",
+        "quality": "HD original"
+      },
+      {
+        "file": "File:Horseshoe Falls, viewed from Table Rock Centre in Niagara Falls, Ontario.jpg",
+        "source": "https://commons.wikimedia.org/wiki/File:Horseshoe_Falls,_viewed_from_Table_Rock_Centre_in_Niagara_Falls,_Ontario.jpg",
+        "author": "Ethan Sahagun",
+        "license": "CC BY-SA 3.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+        "width": 4928,
+        "height": 3264,
+        "score": 18,
+        "image": "photos/niagara/2.jpg",
+        "bytes": 1681986,
+        "sha256": "8b01821c4c1b947b10d5285b8796b81c9deb0ba3d5444594e5799409b94fb3bd",
+        "quality": "HD original"
+      },
+      {
+        "file": "File:3Falls Niagara.jpg",
+        "source": "https://commons.wikimedia.org/wiki/File:3Falls_Niagara.jpg",
+        "author": "Saffron Blaze",
+        "license": "CC BY-SA 3.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+        "width": 3008,
+        "height": 2000,
+        "score": 16.759999999999998,
+        "image": "photos/niagara/3.jpg",
+        "bytes": 3712403,
+        "sha256": "f6281a0560c711d5356f3ff62036acce342f0348baee8c06a06ab488fb0aef7e",
+        "quality": "HD original"
+      }
+    ]
+  },
+  {
+    "id": "peyto",
+    "media": [
+      {
+        "file": "File:By ovedc - Peyto Lake - 05.jpg",
+        "source": "https://commons.wikimedia.org/wiki/File:By_ovedc_-_Peyto_Lake_-_05.jpg",
+        "author": "Ovedc",
+        "license": "CC BY-SA 4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+        "width": 5312,
+        "height": 2988,
+        "score": 23.688,
+        "image": "photos/peyto/1.jpg",
+        "bytes": 4301619,
+        "sha256": "7c7260c4cae3924b77750a5925731285ecd58629394ae286b2116afd6ee8b130",
+        "quality": "HD original"
+      },
+      {
+        "file": "File:Peyto Lake June 2018.jpg",
+        "source": "https://commons.wikimedia.org/wiki/File:Peyto_Lake_June_2018.jpg",
+        "author": "WhyDon'tWeZJCDJ",
+        "license": "CC BY-SA 4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+        "width": 4032,
+        "height": 2418,
+        "score": 22.958,
+        "image": "photos/peyto/2.jpg",
+        "bytes": 2211761,
+        "sha256": "e7ea1eeb48cb0e089fb01be344b42e61e715853003644b8a2b4a9dbe51346560",
+        "quality": "HD original"
+      },
+      {
+        "file": "File:Peyto Lake (7631711554).jpg",
+        "source": "https://commons.wikimedia.org/wiki/File:Peyto_Lake_(7631711554).jpg",
+        "author": "xlibber",
+        "license": "CC BY 2.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
+        "width": 5120,
+        "height": 2160,
+        "score": 22.86,
+        "image": "photos/peyto/3.jpg",
+        "bytes": 4511238,
+        "sha256": "66bef429fb1a067d34ad582e200f193831291d62251c45e91ee18b3296150214",
+        "quality": "HD original"
+      }
+    ]
+  },
+  {
+    "id": "canada-gros-morne",
+    "media": [
+      {
+        "file": "File:Woody Point NFL.jpg",
+        "source": "https://commons.wikimedia.org/wiki/File:Woody_Point_NFL.jpg",
+        "author": "Mykola Swarnyk",
+        "license": "CC BY-SA 3.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+        "width": 6322,
+        "height": 2512,
+        "score": 13.512,
+        "image": "photos/canada-gros-morne/1.jpg",
+        "bytes": 2088888,
+        "sha256": "854f6f451795e5f8bc075ef0b688b644b5f4ecc04d315f80535243f691d8dbc8",
+        "quality": "HD original"
+      },
+      {
+        "file": "File:Gros Morne NP westernbrook0.jpg",
+        "source": "https://commons.wikimedia.org/wiki/File:Gros_Morne_NP_westernbrook0.jpg",
+        "author": "Slimguy",
+        "license": "CC BY-SA 3.0",
+        "licenseUrl": "http://creativecommons.org/licenses/by-sa/3.0/",
+        "width": 9168,
+        "height": 6168,
+        "score": 12,
+        "image": "photos/canada-gros-morne/2.jpg",
+        "bytes": 1151111,
+        "sha256": "0409c97b26818fbb23f9d7a1ca42c43bfa03fbca9548b6f08bf8aad3a9cf0b5f",
+        "quality": "HD original"
+      },
+      {
+        "file": "File:National Park Gros Morne Newfoundland (41364892141).jpg",
+        "source": "https://commons.wikimedia.org/wiki/File:National_Park_Gros_Morne_Newfoundland_(41364892141).jpg",
+        "author": "Michel Rathwell from Cornwall, Canada",
+        "license": "CC BY 2.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
+        "width": 3504,
+        "height": 2336,
+        "score": 11.716,
+        "image": "photos/canada-gros-morne/3.jpg",
+        "bytes": 4585164,
+        "sha256": "73d7204b3c94299715d196c11de807e552f57aef0050cb7d463a3c20f1f07e4b",
+        "quality": "HD original"
+      }
+    ]
+  },
+  {
+    "id": "quebec-fjord",
+    "media": [
+      {
+        "file": "File:Sacré-Coeur in Saguenay Fjord National Park.jpg",
+        "source": "https://commons.wikimedia.org/wiki/File:Sacr%C3%A9-Coeur_in_Saguenay_Fjord_National_Park.jpg",
+        "author": "Charith.Adkar",
+        "license": "CC BY-SA 4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+        "width": 4470,
+        "height": 2707,
+        "score": 17.9945,
+        "image": "photos/quebec-fjord/1.jpg",
+        "bytes": 2781710,
+        "sha256": "d708e722529a3fbe9531359100858be82bac2a3f30b6e6c153ee7ec803596be5",
+        "quality": "HD original"
+      },
+      {
+        "file": "File:Saguenay Fjord seen from the ferry linking Tadoussac and Baie-Ste-Catherine.jpg",
+        "source": "https://commons.wikimedia.org/wiki/File:Saguenay_Fjord_seen_from_the_ferry_linking_Tadoussac_and_Baie-Ste-Catherine.jpg",
+        "author": "Remi.saias",
+        "license": "CC BY-SA 4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+        "width": 4272,
+        "height": 2848,
+        "score": 17.887999999999998,
+        "image": "photos/quebec-fjord/2.jpg",
+        "bytes": 4700884,
+        "sha256": "6b3b957733c74cb515f937f71b128958cbf24d6a6c906698ee0642d1795b06fb",
+        "quality": "HD original"
+      },
+      {
+        "file": "File:Sainte-Rose-du-Nord View of Saguenay Fjord from the waterfront.jpg",
+        "source": "https://commons.wikimedia.org/wiki/File:Sainte-Rose-du-Nord_View_of_Saguenay_Fjord_from_the_waterfront.jpg",
+        "author": "Ymblanter",
+        "license": "CC BY-SA 4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+        "width": 3648,
+        "height": 2736,
+        "score": 14.995999999999999,
+        "image": "photos/quebec-fjord/3.jpg",
+        "bytes": 4516495,
+        "sha256": "7be268da54a5ef4fad85cf4ed8b0c8a49c656b73df19942eeb230ea8d00215a4",
+        "quality": "HD original"
+      }
+    ]
+  },
+  {
+    "id": "swiss-zermatt",
+    "media": [
+      {
+        "file": "File:Matterhorn sunset 2016 (Unsplash).jpg",
+        "source": "https://commons.wikimedia.org/wiki/File:Matterhorn_sunset_2016_(Unsplash).jpg",
+        "author": "Sam Ferrara samferrara",
+        "license": "CC0",
+        "licenseUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+        "width": 3840,
+        "height": 2560,
+        "score": 27.56,
+        "image": "photos/swiss-zermatt/1.jpg",
+        "bytes": 1914830,
+        "sha256": "d41fcb5693d7cc319583cf7a37ca487dabce490c138e9e34c9d3110ece0a17fc",
+        "quality": "HD original"
+      },
+      {
+        "file": "File:Sunrise on the Matterhorn.jpg",
+        "source": "https://commons.wikimedia.org/wiki/File:Sunrise_on_the_Matterhorn.jpg",
+        "author": "Jean Schmitt",
+        "license": "CC BY-SA 4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+        "width": 6016,
+        "height": 4016,
+        "score": 21.2,
+        "image": "photos/swiss-zermatt/2.jpg",
+        "bytes": 1177446,
+        "sha256": "5ce3f26f58e9dcc28542600522f289a176c627cd91eab842dd26ca62a40c89cf",
+        "quality": "HD original"
+      },
+      {
+        "file": "File:Matterhorn-illuminated-banner-cloud.jpg",
+        "source": "https://commons.wikimedia.org/wiki/File:Matterhorn-illuminated-banner-cloud.jpg",
+        "author": "Kuhnmi",
+        "license": "CC BY-SA 4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+        "width": 5545,
+        "height": 2840,
+        "score": 20.34,
+        "image": "photos/swiss-zermatt/3.jpg",
+        "bytes": 3884590,
+        "sha256": "b4d440a9dfe83b44feee25b0414869904427c2086ff65274b2b4a0dfa333334b",
+        "quality": "HD original"
+      }
+    ]
+  },
+  {
+    "id": "swiss-olar",
+    "media": [
+      {
+        "file": "File:Oeschinensee in summer 2011 (11).JPG",
+        "source": "https://commons.wikimedia.org/wiki/File:Oeschinensee_in_summer_2011_(11).JPG",
+        "author": "Chmee2",
+        "license": "CC BY 3.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by/3.0",
+        "width": 4752,
+        "height": 3168,
+        "score": 21.240000000000002,
+        "image": "photos/swiss-olar/1.jpg",
+        "bytes": 4733942,
+        "sha256": "8c6c374b3d8f73e7e41a5a5a6fcbd3ed44c25d9ae8d33aec82f84973857d2243",
+        "quality": "HD original"
+      },
+      {
+        "file": "File:Oeschinensee in summer 2011 (12).JPG",
+        "source": "https://commons.wikimedia.org/wiki/File:Oeschinensee_in_summer_2011_(12).JPG",
+        "author": "Chmee2",
+        "license": "CC BY 3.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by/3.0",
+        "width": 4752,
+        "height": 3168,
+        "score": 21.240000000000002,
+        "image": "photos/swiss-olar/2.jpg",
+        "bytes": 4118612,
+        "sha256": "d70159aa49f6095e714d5efbb5947b06289e575fa73adfbae3ef678e677740f2",
+        "quality": "HD original"
+      },
+      {
+        "file": "File:Oeschinensee 0437.jpg",
+        "source": "https://commons.wikimedia.org/wiki/File:Oeschinensee_0437.jpg",
+        "author": "Martin Thurnherr",
+        "license": "CC BY-SA 4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+        "width": 3456,
+        "height": 2304,
+        "score": 18.924,
+        "image": "photos/swiss-olar/3.jpg",
+        "bytes": 1951811,
+        "sha256": "6af4d5731d22a579038bebf42a76e21c2b1d45274dc3dd7518599487e2c3c46d",
+        "quality": "HD original"
+      }
+    ]
+  },
+  {
+    "id": "norway-geiranger",
+    "media": [
+      {
+        "file": "File:Geiranger Mountains.jpg",
+        "source": "https://commons.wikimedia.org/wiki/File:Geiranger_Mountains.jpg",
+        "author": "Jonas Tisell",
+        "license": "CC BY 4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by/4.0",
+        "width": 5043,
+        "height": 3362,
+        "score": 14.8,
+        "image": "photos/norway-geiranger/1.jpg",
+        "bytes": 1629387,
+        "sha256": "dd59fa64911f072cbb4cedd5fa172ea0d089a30fb0595df7a63c60de57318a89",
+        "quality": "HD original"
+      },
+      {
+        "file": "File:\"Einer der schönsten Aussichtspunkte Norwegens\". 08.jpg",
+        "source": "https://commons.wikimedia.org/wiki/File:%22Einer_der_sch%C3%B6nsten_Aussichtspunkte_Norwegens%22._08.jpg",
+        "author": "Holger Uwe Schmitt",
+        "license": "CC BY-SA 4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+        "width": 5906,
+        "height": 2425,
+        "score": 14.225000000000001,
+        "image": "photos/norway-geiranger/2.jpg",
+        "bytes": 4244397,
+        "sha256": "94be9b747f8d3f4b77e567fa8b859cb7e2a23484d8658f0e4b29161c0465aab1",
+        "quality": "HD original"
+      },
+      {
+        "file": "File:\"Einer der bekanntesten Fjorde Norwegens\". 05.jpg",
+        "source": "https://commons.wikimedia.org/wiki/File:%22Einer_der_bekanntesten_Fjorde_Norwegens%22._05.jpg",
+        "author": "Holger Uwe Schmitt",
+        "license": "CC BY-SA 4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+        "width": 4350,
+        "height": 3173,
+        "score": 12.9375,
+        "image": "photos/norway-geiranger/3.jpg",
+        "bytes": 4505069,
+        "sha256": "325a00eee380b69e5a04b07ca09641a5af1513dc57935bb3fb19a0bbff349fa9",
+        "quality": "HD original"
+      }
+    ]
+  },
+  {
+    "id": "norway-lyse",
+    "media": [
+      {
+        "file": "File:Lysefjord - 2013.08 - panoramio.jpg",
+        "source": "https://commons.wikimedia.org/wiki/File:Lysefjord_-_2013.08_-_panoramio.jpg",
+        "author": "rheins",
+        "license": "CC BY 3.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by/3.0",
+        "width": 4322,
+        "height": 3242,
+        "score": 16.1025,
+        "image": "photos/norway-lyse/1.jpg",
+        "bytes": 2181675,
+        "sha256": "593110c98d0ab48d5e5aaae17b19eacc051d44a33f85735f39c1939d2fb7c19f",
+        "quality": "HD original"
+      },
+      {
+        "file": "File:Lysefjorden, view from Preikestolen (24244340831).jpg",
+        "source": "https://commons.wikimedia.org/wiki/File:Lysefjorden,_view_from_Preikestolen_(24244340831).jpg",
+        "author": "www.Pixel.la Free Stock Photos",
+        "license": "CC0",
+        "licenseUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+        "width": 3882,
+        "height": 2912,
+        "score": 15.4645,
+        "image": "photos/norway-lyse/2.jpg",
+        "bytes": 3022642,
+        "sha256": "7fc3d671278f63bd6f9661fcd498ed91571d8e886ce3e0e6c4d738a9b9e48e83",
+        "quality": "HD original"
+      },
+      {
+        "file": "File:View-of-Lysefjord-Norway-April-2011.jpg",
+        "source": "https://commons.wikimedia.org/wiki/File:View-of-Lysefjord-Norway-April-2011.jpg",
+        "author": "Acediscovery",
+        "license": "CC BY 4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by/4.0",
+        "width": 3648,
+        "height": 2736,
+        "score": 14.995999999999999,
+        "image": "photos/norway-lyse/3.jpg",
+        "bytes": 2026553,
+        "sha256": "214f2bcee867f49bec55e17024c0a945e53cd72612390d3ba416d858842a4448",
+        "quality": "HD original"
+      }
+    ]
+  },
+  {
+    "id": "norway-senja",
+    "media": [
+      {
+        "file": "File:Husøy i Senja summer.jpg",
+        "source": "https://commons.wikimedia.org/wiki/File:Hus%C3%B8y_i_Senja_summer.jpg",
+        "author": "Jakub Job",
+        "license": "CC BY-SA 4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+        "width": 6561,
+        "height": 3845,
+        "score": 14,
+        "image": "photos/norway-senja/1.jpg",
+        "bytes": 3031569,
+        "sha256": "5adf95bdf2c8ae99c67a2a9107d8d77497b8abe2ef9fd13d0dcbc41b9e2e6264",
+        "quality": "HD original"
+      },
+      {
+        "file": "File:Lavollsfjorden(2).jpg",
+        "source": "https://commons.wikimedia.org/wiki/File:Lavollsfjorden(2).jpg",
+        "author": "Chmee2",
+        "license": "CC BY-SA 3.0",
+        "licenseUrl": "http://creativecommons.org/licenses/by-sa/3.0/",
+        "width": 4273,
+        "height": 1964,
+        "score": 13.005249999999998,
+        "image": "photos/norway-senja/2.jpg",
+        "bytes": 2269854,
+        "sha256": "0b51e630a1d1c31dcb8b170a460a13e473f35c9f7a2d221c3c22c365a2c3257e",
+        "quality": "HD original"
+      },
+      {
+        "file": "File:Finnseter-Senjatroll-2011.jpg",
+        "source": "https://commons.wikimedia.org/wiki/File:Finnseter-Senjatroll-2011.jpg",
+        "author": "Bjørn Christian Tørrissen",
+        "license": "CC BY-SA 3.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+        "width": 4608,
+        "height": 3456,
+        "score": 11.76,
+        "image": "photos/norway-senja/3.jpg",
+        "bytes": 4225685,
+        "sha256": "010fe0a12382179f4ef3f8e1ea665635b303538a47e6418dc5236e98a067c123",
+        "quality": "HD original"
+      }
+    ]
+  },
+  {
+    "id": "ice-jokul",
+    "media": [
+      {
+        "file": "File:Jökulsárlón glacier lagoon (25910198052).jpg",
+        "source": "https://commons.wikimedia.org/wiki/File:J%C3%B6kuls%C3%A1rl%C3%B3n_glacier_lagoon_(25910198052).jpg",
+        "author": "john.purvis",
+        "license": "CC BY 2.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
+        "width": 5436,
+        "height": 3039,
+        "score": 24.5,
+        "image": "photos/ice-jokul/1.jpg",
+        "bytes": 4895477,
+        "sha256": "49c35f90ce8be013a105dbed41e0e4d840239adabc50739714cc02f09110af83",
+        "quality": "HD original"
+      },
+      {
+        "file": "File:Icebergs in Jokulsarlon - Iceland - panoramio.jpg",
+        "source": "https://commons.wikimedia.org/wiki/File:Icebergs_in_Jokulsarlon_-_Iceland_-_panoramio.jpg",
+        "author": "diego_cue",
+        "license": "CC BY-SA 3.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+        "width": 3648,
+        "height": 2736,
+        "score": 18.195999999999998,
+        "image": "photos/ice-jokul/2.jpg",
+        "bytes": 4545958,
+        "sha256": "0ea094b1bd8c5ddcf43851c7e5b966570200ba1b616ee14b31bdfae43c5391ee",
+        "quality": "HD original"
+      },
+      {
+        "file": "File:Jökulsárlón iceberg in the mist.JPG",
+        "source": "https://commons.wikimedia.org/wiki/File:J%C3%B6kuls%C3%A1rl%C3%B3n_iceberg_in_the_mist.JPG",
+        "author": "Borvan53",
+        "license": "CC BY-SA 3.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+        "width": 4000,
+        "height": 2248,
+        "score": 17.648000000000003,
+        "image": "photos/ice-jokul/3.jpg",
+        "bytes": 1496997,
+        "sha256": "33d31dc9f38646cfbbc4e77fcec0fa18b91c0ed5dcb3d4f43cd794214ca976ab",
+        "quality": "HD original"
+      }
+    ]
+  },
+  {
+    "id": "ice-skog",
+    "media": [
+      {
+        "file": "File:Panorama Skógafoss.jpg",
+        "source": "https://commons.wikimedia.org/wiki/File:Panorama_Sk%C3%B3gafoss.jpg",
+        "author": "JavierOlivares",
+        "license": "CC BY-SA 4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+        "width": 5802,
+        "height": 2994,
+        "score": 20.694,
+        "image": "photos/ice-skog/1.jpg",
+        "bytes": 3655431,
+        "sha256": "1e909c5bcfacc12344c7aca3c25e558218afd194f6f31b3463868757a78673fe",
+        "quality": "HD original"
+      },
+      {
+        "file": "File:Skógafoss - Front view.jpg",
+        "source": "https://commons.wikimedia.org/wiki/File:Sk%C3%B3gafoss_-_Front_view.jpg",
+        "author": "Didier Trécherel",
+        "license": "CC BY-SA 4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+        "width": 4752,
+        "height": 3168,
+        "score": 18.740000000000002,
+        "image": "photos/ice-skog/2.jpg",
+        "bytes": 1915514,
+        "sha256": "12cb726bcce33178344745021804d2b9fe263942a15958600660fafe8c126fcd",
+        "quality": "HD original"
+      },
+      {
+        "file": "File:Skógafoss - Top.jpg",
+        "source": "https://commons.wikimedia.org/wiki/File:Sk%C3%B3gafoss_-_Top.jpg",
+        "author": "Didier Trécherel",
+        "license": "CC BY-SA 4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+        "width": 4752,
+        "height": 3168,
+        "score": 18.740000000000002,
+        "image": "photos/ice-skog/3.jpg",
+        "bytes": 1495066,
+        "sha256": "f7a4996d2e3d616cb9f2277b8e7bd34b9296acbf3f831bf235b29a167334d4eb",
+        "quality": "HD original"
+      }
+    ]
+  },
+  {
+    "id": "ice-land",
+    "media": [
+      {
+        "file": "File:Landmannalaugar in summer 2009 (13).jpg",
+        "source": "https://commons.wikimedia.org/wiki/File:Landmannalaugar_in_summer_2009_(13).jpg",
+        "author": "Chmee2 / Valtameri",
+        "license": "CC BY 3.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by/3.0",
+        "width": 3692,
+        "height": 2309,
+        "score": 21.924,
+        "image": "photos/ice-land/1.jpg",
+        "bytes": 2253974,
+        "sha256": "a2f77feb461ae8fa230bc8cecb355b9b483261486cc5c7737d143642dbf2911b",
+        "quality": "HD original"
+      },
+      {
+        "file": "File:Landmannalaugar-pjt.jpg",
+        "source": "https://commons.wikimedia.org/wiki/File:Landmannalaugar-pjt.jpg",
+        "author": "Pjt56 --- If you use the picture outside Wikipedia I would appreciate a short e-mail to pjt56@gmx.net or a message on my discussion page",
+        "license": "CC BY-SA 4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+        "width": 4900,
+        "height": 3052,
+        "score": 18,
+        "image": "photos/ice-land/2.jpg",
+        "bytes": 3362437,
+        "sha256": "cdd5fc4e8387fa811c0164d56c5a8b1226d4a42d1522de274dfb309df4fe169f",
+        "quality": "HD original"
+      },
+      {
+        "file": "File:Marsh in Landmannalaugar - 2013.08 - panoramio.jpg",
+        "source": "https://commons.wikimedia.org/wiki/File:Marsh_in_Landmannalaugar_-_2013.08_-_panoramio.jpg",
+        "author": "rheins",
+        "license": "CC BY 3.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by/3.0",
+        "width": 4608,
+        "height": 3456,
+        "score": 15.76,
+        "image": "photos/ice-land/3.jpg",
+        "bytes": 3168179,
+        "sha256": "cfc83bfbb5f11d6e80224b3360be42715f37355e62dc2eb6800f884f3b10654f",
+        "quality": "HD original"
+      }
+    ]
+  },
+  {
+    "id": "ice-aurora",
+    "media": []
+  },
+  {
+    "id": "scotland-glencoe",
+    "media": [
+      {
+        "file": "File:Glencoe, MN 1.jpg",
+        "source": "https://commons.wikimedia.org/wiki/File:Glencoe,_MN_1.jpg",
+        "author": "Jon Platek",
+        "license": "CC BY-SA 3.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+        "width": 3648,
+        "height": 2169,
+        "score": 15.729,
+        "image": "photos/scotland-glencoe/1.jpg",
+        "bytes": 1622275,
+        "sha256": "92b1e714a188cfb9401647bc8677ae2c0609f2041111d8d536df39a70eda1f2e",
+        "quality": "HD original"
+      },
+      {
+        "file": "File:Glencoe, IL, USA - panoramio (1).jpg",
+        "source": "https://commons.wikimedia.org/wiki/File:Glencoe,_IL,_USA_-_panoramio_(1).jpg",
+        "author": "bogdanstepniak",
+        "license": "CC BY 3.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by/3.0",
+        "width": 3626,
+        "height": 2082,
+        "score": 15.6145,
+        "image": "photos/scotland-glencoe/2.jpg",
+        "bytes": 3303179,
+        "sha256": "86c2d1d5c22ef051c247728c915024ed171d7bc2352616c70c5ec1a1223ba89f",
+        "quality": "HD original"
+      },
+      {
+        "file": "File:Glencoe, IL, USA - panoramio.jpg",
+        "source": "https://commons.wikimedia.org/wiki/File:Glencoe,_IL,_USA_-_panoramio.jpg",
+        "author": "bogdanstepniak",
+        "license": "CC BY 3.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by/3.0",
+        "width": 3401,
+        "height": 1767,
+        "score": 15.01825,
+        "image": "photos/scotland-glencoe/3.jpg",
+        "bytes": 4265617,
+        "sha256": "345b571f4a0345904e3bc3bc961d50c858838c491c1f42ddc4d25a7af19ef2f8",
+        "quality": "HD original"
+      }
+    ]
+  },
+  {
+    "id": "ireland-moher",
+    "media": [
+      {
+        "file": "File:Cliffs of Moher 20160818-1.jpg",
+        "source": "https://commons.wikimedia.org/wiki/File:Cliffs_of_Moher_20160818-1.jpg",
+        "author": "Suicasmo",
+        "license": "CC BY-SA 4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+        "width": 5184,
+        "height": 3456,
+        "score": 21.2,
+        "image": "photos/ireland-moher/1.jpg",
+        "bytes": 4542324,
+        "sha256": "661d09ee6a3658298fbf98782ae66732c137363989bfa7c696b410374b489fff",
+        "quality": "HD original"
+      },
+      {
+        "file": "File:Cliffs of Moher, Irlanda 02.jpg",
+        "source": "https://commons.wikimedia.org/wiki/File:Cliffs_of_Moher,_Irlanda_02.jpg",
+        "author": "Sangianense",
+        "license": "CC BY-SA 4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+        "width": 5184,
+        "height": 3456,
+        "score": 21.2,
+        "image": "photos/ireland-moher/2.jpg",
+        "bytes": 4006425,
+        "sha256": "3f84e54079a7662b2c3abbb3e41d96626a7dc13f9f8913a15c96dd0187c26e2e",
+        "quality": "HD original"
+      },
+      {
+        "file": "File:Cliffs of Moher, Irlanda 06.jpg",
+        "source": "https://commons.wikimedia.org/wiki/File:Cliffs_of_Moher,_Irlanda_06.jpg",
+        "author": "Sangianense",
+        "license": "CC BY-SA 4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+        "width": 5184,
+        "height": 3456,
+        "score": 21.2,
+        "image": "photos/ireland-moher/3.jpg",
+        "bytes": 3765236,
+        "sha256": "39432bdeefb5f396222afce54801b96155b801e8c6cf414a9a629af3e39b51bc",
+        "quality": "HD original"
+      }
+    ]
+  },
+  {
+    "id": "portugal-azores",
+    "media": [
+      {
+        "file": "File:View overlooking the Sete Cidades Lagoon, São Miguel island, Azores (Portugal).jpg",
+        "source": "https://commons.wikimedia.org/wiki/File:View_overlooking_the_Sete_Cidades_Lagoon,_S%C3%A3o_Miguel_island,_Azores_(Portugal).jpg",
+        "author": "Gonçalo Torres",
+        "license": "CC BY-SA 4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+        "width": 5397,
+        "height": 3602,
+        "score": 21,
+        "image": "photos/portugal-azores/1.jpg",
+        "bytes": 4447868,
+        "sha256": "45c3e7e39d4f6fabe9bbbc77c27acb7a639d14da9a6ab6d5bcc68d2f3a98d3a9",
+        "quality": "HD original"
+      },
+      {
+        "file": "File:Town of Sete Cidades, São Miguel island, Azores (Portugal).jpg",
+        "source": "https://commons.wikimedia.org/wiki/File:Town_of_Sete_Cidades,_S%C3%A3o_Miguel_island,_Azores_(Portugal).jpg",
+        "author": "Gonçalo Torres",
+        "license": "CC BY-SA 4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+        "width": 5397,
+        "height": 3602,
+        "score": 21,
+        "image": "photos/portugal-azores/2.jpg",
+        "bytes": 4559094,
+        "sha256": "6809245988f91502d9e4be1433e96eac94661aa9775874e7da1e93749ebc0802",
+        "quality": "HD original"
+      },
+      {
+        "file": "File:Lagoa das Sete Cidades.jpg",
+        "source": "https://commons.wikimedia.org/wiki/File:Lagoa_das_Sete_Cidades.jpg",
+        "author": "Ritinha Domingues",
+        "license": "CC BY-SA 4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+        "width": 4224,
+        "height": 3168,
+        "score": 20.28,
+        "image": "photos/portugal-azores/3.jpg",
+        "bytes": 2078843,
+        "sha256": "6e6a903e03216940708eeb6ee5f42ea7759e6e2f866fb608c546b10fc348e53c",
+        "quality": "HD original"
+      }
+    ]
+  },
+  {
+    "id": "spain-tenerife",
+    "media": []
+  },
+  {
+    "id": "spain-picos",
+    "media": []
+  },
+  {
+    "id": "france-verd",
+    "media": [
+      {
+        "file": "File:Lac de Sainte-Croix 2018.jpg",
+        "source": "https://commons.wikimedia.org/wiki/File:Lac_de_Sainte-Croix_2018.jpg",
+        "author": "Mathieu BROSSAIS",
+        "license": "CC BY-SA 4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+        "width": 4032,
+        "height": 2268,
+        "score": 12.308,
+        "image": "photos/france-verd/1.jpg",
+        "bytes": 1845851,
+        "sha256": "2c523d615bd5d978acd5ff6e3f0c9570633d2413f2046296347f105f2db7439d",
+        "quality": "HD original"
+      },
+      {
+        "file": "File:Gorges du Verdon au tunnels de Fayet -1.JPG",
+        "source": "https://commons.wikimedia.org/wiki/File:Gorges_du_Verdon_au_tunnels_de_Fayet_-1.JPG",
+        "author": "MOSSOT",
+        "license": "CC BY-SA 3.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+        "width": 3648,
+        "height": 2736,
+        "score": 10.296,
+        "image": "photos/france-verd/2.jpg",
+        "bytes": 3614912,
+        "sha256": "e29fd153ef50ef0bc8d66865b3b63a4c321f0537199db9b83afddcaf8c73d439",
+        "quality": "HD original"
+      },
+      {
+        "file": "File:Vue du Chalet de la Maline - panoramio.jpg",
+        "source": "https://commons.wikimedia.org/wiki/File:Vue_du_Chalet_de_la_Maline_-_panoramio.jpg",
+        "author": "lombiedezombie@hotma…",
+        "license": "CC BY 3.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by/3.0",
+        "width": 3648,
+        "height": 2736,
+        "score": 10.296,
+        "image": "photos/france-verd/3.jpg",
+        "bytes": 3674185,
+        "sha256": "06a37ba36f91629b80e25813dc658c1c741f9cc73d2d4f61d45b2940d947bf3f",
+        "quality": "HD original"
+      }
+    ]
+  },
+  {
+    "id": "germany-saxon",
+    "media": [
+      {
+        "file": "File:Karte der Sächsischen Schweiz (um 1904).jpg",
+        "source": "https://commons.wikimedia.org/wiki/File:Karte_der_S%C3%A4chsischen_Schweiz_(um_1904).jpg",
+        "author": "Rudolph Wagner",
+        "license": "Public domain",
+        "licenseUrl": "",
+        "width": 5472,
+        "height": 4100,
+        "score": 12,
+        "image": "photos/germany-saxon/1.jpg",
+        "bytes": 3993867,
+        "sha256": "c86e4447d7ea2adb8fd9c36e8795a024fedd958796644a6344f9574988362cef",
+        "quality": "HD original"
+      },
+      {
+        "file": "File:A view from Kleine Bastei on the Elbe river, Saxon Schweiz, Saxony (2025-08-02).jpg",
+        "source": "https://commons.wikimedia.org/wiki/File:A_view_from_Kleine_Bastei_on_the_Elbe_river,_Saxon_Schweiz,_Saxony_(2025-08-02).jpg",
+        "author": "Olgierd Rudak",
+        "license": "CC BY-SA 4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+        "width": 4032,
+        "height": 3024,
+        "score": 11.04,
+        "image": "photos/germany-saxon/2.jpg",
+        "bytes": 3795444,
+        "sha256": "9a8b32a6c35b2071d5ca59ac75066267e335f9208deec3af6c4cfc5da874fd10",
+        "quality": "HD original"
+      },
+      {
+        "file": "File:Karte der Sächsischen Schweiz (1881).jpg",
+        "source": "https://commons.wikimedia.org/wiki/File:Karte_der_S%C3%A4chsischen_Schweiz_(1881).jpg",
+        "author": "Unknown author Unknown author",
+        "license": "Public domain",
+        "licenseUrl": "",
+        "width": 3436,
+        "height": 2708,
+        "score": 10.003,
+        "image": "photos/germany-saxon/3.jpg",
+        "bytes": 2019759,
+        "sha256": "8d506b37aa94897d456331458c590c4e865f529baa74dc5ba4dcba07bbddcee5",
+        "quality": "HD original"
+      }
+    ]
+  },
+  {
+    "id": "austria-dach",
+    "media": [
+      {
+        "file": "File:I09 841 Dachsteinmassiv.jpg",
+        "source": "https://commons.wikimedia.org/wiki/File:I09_841_Dachsteinmassiv.jpg",
+        "author": "Falk2",
+        "license": "CC BY-SA 4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+        "width": 4494,
+        "height": 2996,
+        "score": 17.613500000000002,
+        "image": "photos/austria-dach/1.jpg",
+        "bytes": 2663107,
+        "sha256": "646012a3c0131d5e34db5353ebf3ae29c56596dc912698516d4660f8db1f00cc",
+        "quality": "HD original"
+      },
+      {
+        "file": "File:I09 833 Dachstein-Südwand.jpg",
+        "source": "https://commons.wikimedia.org/wiki/File:I09_833_Dachstein-S%C3%BCdwand.jpg",
+        "author": "Falk2",
+        "license": "CC BY-SA 4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+        "width": 4494,
+        "height": 2996,
+        "score": 17.613500000000002,
+        "image": "photos/austria-dach/2.jpg",
+        "bytes": 2573688,
+        "sha256": "cfca0ead6c450f45b3436ce8d77c19342ee5e43ea1d6b9a500576d0114eee8e3",
+        "quality": "HD original"
+      },
+      {
+        "file": "File:Dachstein glacier en1967.jpg",
+        "source": "https://commons.wikimedia.org/wiki/File:Dachstein_glacier_en1967.jpg",
+        "author": "Jacquesverlaeken",
+        "license": "CC BY-SA 3.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+        "width": 4213,
+        "height": 2784,
+        "score": 17.05025,
+        "image": "photos/austria-dach/3.jpg",
+        "bytes": 2804287,
+        "sha256": "4588bf036b5d4e6076f6e605a7fc6590ee3ac37b524574eeb029708f0b76d0be",
+        "quality": "HD original"
+      }
+    ]
+  },
+  {
+    "id": "slovenia-soca",
+    "media": [
+      {
+        "file": "File:Il Lusinç a Pieris.jpg",
+        "source": "https://commons.wikimedia.org/wiki/File:Il_Lusin%C3%A7_a_Pieris.jpg",
+        "author": "Klenje",
+        "license": "CC BY-SA 3.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+        "width": 2832,
+        "height": 2128,
+        "score": 5.668,
+        "image": "photos/slovenia-soca/1.jpg",
+        "bytes": 1448954,
+        "sha256": "60e93f127131cfd2b59a690ba779ab06c6fe12ee82bee6517da069c89b86734a",
+        "quality": "HD original"
+      }
+    ]
+  },
+  {
+    "id": "montenegro-kotor",
+    "media": [
+      {
+        "file": "File:Montenegro Bay of Kotor 02.jpg",
+        "source": "https://commons.wikimedia.org/wiki/File:Montenegro_Bay_of_Kotor_02.jpg",
+        "author": "Ad Meskens You are free to use this picture for any purpose as long as you credit its author, Ad Meskens . Example: © Ad Meskens / Wikimedia Commons If you use this work outside of the Wikimedia projects, a message or a copy is very much appreciated. This image is not in the public domain. A statement such as \"From Wikimedia Commons\" or similar is not by itself sufficient. If you do not provide clear attribution to the author you do not comply with the terms of the file's license and you may not use this file. If you are unable or unwilling to provide attribution you should contact Ad Meskens to negotiate a different license.",
+        "license": "CC BY-SA 4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+        "width": 4922,
+        "height": 3322,
+        "score": 16.7,
+        "image": "photos/montenegro-kotor/1.jpg",
+        "bytes": 2776743,
+        "sha256": "8aa9a7da7e0c37ea24406603dff34b8a2076c1c04be6298835482a4e8a5cbdf0",
+        "quality": "HD original"
+      },
+      {
+        "file": "File:Montenegro Bay of Kotor 03.jpg",
+        "source": "https://commons.wikimedia.org/wiki/File:Montenegro_Bay_of_Kotor_03.jpg",
+        "author": "Ad Meskens You are free to use this picture for any purpose as long as you credit its author, Ad Meskens . Example: © Ad Meskens / Wikimedia Commons If you use this work outside of the Wikimedia projects, a message or a copy is very much appreciated. This image is not in the public domain. A statement such as \"From Wikimedia Commons\" or similar is not by itself sufficient. If you do not provide clear attribution to the author you do not comply with the terms of the file's license and you may not use this file. If you are unable or unwilling to provide attribution you should contact Ad Meskens to negotiate a different license.",
+        "license": "CC BY-SA 4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+        "width": 4906,
+        "height": 3888,
+        "score": 16.7,
+        "image": "photos/montenegro-kotor/2.jpg",
+        "bytes": 4064949,
+        "sha256": "6835bdbe6511cefd24dd96d59d02fb1ef75d9cf935c854b55f460fc2917791be",
+        "quality": "HD original"
+      },
+      {
+        "file": "File:Montenegro Bay of Kotor 05.jpg",
+        "source": "https://commons.wikimedia.org/wiki/File:Montenegro_Bay_of_Kotor_05.jpg",
+        "author": "Ad Meskens You are free to use this picture for any purpose as long as you credit its author, Ad Meskens . Example: © Ad Meskens / Wikimedia Commons If you use this work outside of the Wikimedia projects, a message or a copy is very much appreciated. This image is not in the public domain. A statement such as \"From Wikimedia Commons\" or similar is not by itself sufficient. If you do not provide clear attribution to the author you do not comply with the terms of the file's license and you may not use this file. If you are unable or unwilling to provide attribution you should contact Ad Meskens to negotiate a different license.",
+        "license": "CC BY-SA 4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+        "width": 4747,
+        "height": 3327,
+        "score": 16.63375,
+        "image": "photos/montenegro-kotor/3.jpg",
+        "bytes": 3389207,
+        "sha256": "512d37e5f7b0ecd6559025d62131f78091a3154d3db40de6c5612420655f97e3",
+        "quality": "HD original"
+      }
+    ]
+  },
+  {
+    "id": "greece-zante",
+    "media": [
+      {
+        "file": "File:Wik6 Zakynthos Blue Caves.jpg",
+        "source": "https://commons.wikimedia.org/wiki/File:Wik6_Zakynthos_Blue_Caves.jpg",
+        "author": "Ρένια Χατζηλευτέρη",
+        "license": "CC BY-SA 4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+        "width": 4000,
+        "height": 2666,
+        "score": 21.666,
+        "image": "photos/greece-zante/1.jpg",
+        "bytes": 3434176,
+        "sha256": "1743f3af44473166ce0b936c81364874a35a24da2d590d20333fc10b466fb842",
+        "quality": "HD original"
+      },
+      {
+        "file": "File:60 Shades Of Blue (230782093).jpeg",
+        "source": "https://commons.wikimedia.org/wiki/File:60_Shades_Of_Blue_(230782093).jpeg",
+        "author": "Lubomir Mihalik",
+        "license": "CC BY 3.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by/3.0",
+        "width": 2048,
+        "height": 1201,
+        "score": 9.061,
+        "image": "photos/greece-zante/2.jpg",
+        "bytes": 1368353,
+        "sha256": "e2094e5ed858cab78c51734dc5d957fa7065d4a71bb6b1aae11ca26b7511efdd",
+        "quality": "HD original"
+      }
+    ]
+  },
+  {
+    "id": "turkey-cappa",
+    "media": [
+      {
+        "file": "File:Cappadocia Aerial View Landscape.jpg",
+        "source": "https://commons.wikimedia.org/wiki/File:Cappadocia_Aerial_View_Landscape.jpg",
+        "author": "Benh LIEU SONG ( Flickr )",
+        "license": "CC BY-SA 4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+        "width": 5184,
+        "height": 3456,
+        "score": 28.2,
+        "image": "photos/turkey-cappa/1.jpg",
+        "bytes": 4600550,
+        "sha256": "18ba845e1af9077ab54dbab338b2e0bef208c75a4982dc6305071be138291231",
+        "quality": "HD original"
+      },
+      {
+        "file": "File:Cappadociasunrise.jpg",
+        "source": "https://commons.wikimedia.org/wiki/File:Cappadociasunrise.jpg",
+        "author": "Ivankazaryan",
+        "license": "CC BY-SA 4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+        "width": 4023,
+        "height": 2682,
+        "score": 20.210749999999997,
+        "image": "photos/turkey-cappa/2.jpg",
+        "bytes": 4935977,
+        "sha256": "0c0164165765501be49a19f872c2abf03ccc5518c804bc93b32c97d0d345841e",
+        "quality": "HD original"
+      },
+      {
+        "file": "File:Thunderstorm in cappadocia, Urgup, Turkey.jpg",
+        "source": "https://commons.wikimedia.org/wiki/File:Thunderstorm_in_cappadocia,_Urgup,_Turkey.jpg",
+        "author": "Aquinoxmedia",
+        "license": "CC BY-SA 4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+        "width": 5272,
+        "height": 3948,
+        "score": 16.8,
+        "image": "photos/turkey-cappa/3.jpg",
+        "bytes": 1566391,
+        "sha256": "021a31f9f9ed23474e8e6a02a87de67fe13df38ecc61a31f16cb17692f2c0644",
+        "quality": "HD original"
+      }
+    ]
+  }
+]

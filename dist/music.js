@@ -79,8 +79,9 @@
     const start = performance.now();
     const from = audio.volume;
     function fade(now) {
-      const progress = Math.min(1, (now - start) / (duration * 1000));
-      audio.volume = from + (end - from) * progress;
+      // A RAF timestamp can precede a fade started later in that same frame.
+      const progress = Math.max(0, Math.min(1, (now - start) / (duration * 1000)));
+      audio.volume = Math.max(0, Math.min(1, from + (end - from) * progress));
       if (progress < 1) volumeFrame = requestAnimationFrame(fade);
     }
     volumeFrame = requestAnimationFrame(fade);

@@ -2,17 +2,14 @@
  'use strict';
  const dialog=document.getElementById('winter-cosmos-dialog');
  if(!dialog)return;
+ // A native dialog inside a hidden route still has zero layout dimensions.
+ // Keep this independent epilogue outside Destination's display:none panel.
+ if(dialog.parentElement!==document.body)document.body.append(dialog);
  const root=document.getElementById('cosmos-root');
  const canvas=document.getElementById('cosmos-stars');
  const ctx=canvas.getContext('2d',{alpha:true});
  const reduced=window.matchMedia?.('(prefers-reduced-motion:reduce)');
  const stages=['cosmos-intro','cosmos-blessings','cosmos-apod','cosmos-gallery','cosmos-creator','cosmos-closing'].map(id=>document.getElementById(id));
- const wishes=[
-   '蜡烛会灭，你会有黑夜，但我会为你点灯。',
-   '希望比起过去的时间，未来的日子里能够更幸福。',
-   '我希望你一切都好，希望所有俗套的祝福也都在你身上灵验。',
-   '但愿你的道路漫长，充满奇迹，充满发现。'
- ];
  const photos=[
    ['Breathe in the blue','海风与晴天'],
    ['Last light','日落之前'],
@@ -39,6 +36,9 @@
  const previewPhoto=document.getElementById('cosmos-lightbox-photo');
  const previewCaption=document.getElementById('cosmos-lightbox-caption');
  const closeButton=document.getElementById('cosmos-close');
+ const closeLabel=document.getElementById('cosmos-close-label');
+ const starReader=document.getElementById('library-reader');
+ const parents=[null,null,1,1,3,4];
  let current=0,selected=-1,returnFocus=null,photoFocus=null,introTimer=0;
  let raf=0,last=0,w=0,h=0,dpr=1,twinkles=[],shooting=[];
  const between=(a,b)=>a+Math.random()*(b-a);
@@ -69,12 +69,19 @@
    document.getElementById('cosmos-lightbox-close').focus({preventScroll:true});
  }
  function closePhoto(){preview.hidden=true;selected=-1;photoFocus?.focus?.({preventScroll:true});photoFocus=null}
+ function updateBackControl(){
+   const reading=current===1&&!starReader.hidden;
+   const label=reading||current===2||current===3?'返回星空':current===4?'返回相册':current===5?'返回画室':'退出宇宙';
+   closeLabel.textContent=label;
+   closeButton.dataset.action=reading||parents[current]!==null?'back':'exit';
+   closeButton.setAttribute('aria-label',label==='退出宇宙'?'退出宇宙，返回刚才的页面':label);
+ }
  document.getElementById('cosmos-lightbox-close').addEventListener('click',closePhoto);
  document.getElementById('cosmos-lightbox-prev').addEventListener('click',()=>openPhoto(selected-1));
  document.getElementById('cosmos-lightbox-next').addEventListener('click',()=>openPhoto(selected+1));
  preview.addEventListener('click',e=>{if(e.target===preview)closePhoto()});
  function showStage(n, commitTransition=false){
-   const names=['universe','universe','universe','gallery','creator','closing'];
+   const names=['universe','starlight','universe','gallery','creator','closing'];
    if (!commitTransition && window.WINTER_TRANSITIONS && stages[current].classList.contains('is-active')) {
      return window.WINTER_TRANSITIONS.navigate({
        from:names[current],to:names[n],element:stages[current],
@@ -83,12 +90,12 @@
    }
    clearTimeout(introTimer);
     current=n;
+    updateBackControl();
     dialog.dataset.filmScene=n===3?'gallery':n===4?'creator':n===5?'closing':'universe';
     const intro=document.getElementById('cosmos-intro');
     intro.classList.remove('is-complete');
     if(n===0){void intro.offsetWidth;introTimer=setTimeout(()=>{if(dialog.open&&current===0)intro.classList.add('is-complete')},reduced?.matches?0:10900);}
    stages.forEach((stage,i)=>{stage.classList.toggle('is-active',i===n);stage.setAttribute('aria-hidden',String(i!==n))});
-   if(n===1){const wish=document.getElementById('cosmos-wish-text');wish.textContent='选一颗星星，让祝福慢慢亮起来。'}
    root.scrollTop=0;dialog.scrollTop=0;
     document.dispatchEvent(new CustomEvent('winter:cosmos-stage',{detail:{stage:stages[n].id}}));
    syncSky();
@@ -104,7 +111,7 @@
       x:Math.random()*w,y:Math.random()*h,r:between(.3,1.6),phase:between(0,6.283),alpha:between(.27,.8),speed:between(.2,.7)
    }));
  }
- function skyActive(){return dialog.open&&current<3&&!document.hidden&&dialog.dataset.motion!=='off'&&!reduced?.matches}
+ function skyActive(){return dialog.open&&current<3&&current!==1&&!document.hidden&&dialog.dataset.motion!=='off'&&!reduced?.matches}
  function syncSky(){
    if(raf){cancelAnimationFrame(raf);raf=0}
    if(!skyActive()){if(ctx)ctx.clearRect(0,0,w,h);return}
@@ -139,6 +146,8 @@
  }
  function close(){
    if(!preview.hidden){closePhoto();return}
+   if(current===1&&!starReader.hidden){document.getElementById('library-reader-close').click();return}
+   if(parents[current]!==null){showStage(parents[current]);return}
    if(dialog.open)dialog.close();
  }
  closeButton.addEventListener('click',close);
@@ -146,7 +155,12 @@
    clearTimeout(introTimer);
     if(raf){cancelAnimationFrame(raf);raf=0}shooting=[];returnFocus?.focus?.({preventScroll:true});
  });
- dialog.addEventListener('cancel',e=>{if(!preview.hidden){e.preventDefault();closePhoto()}});
+ const hasParentView=()=>!preview.hidden||parents[current]!==null||current===1&&!starReader.hidden;
+ // Handle nested Escape before the browser's CloseWatcher. Repeated native
+ // cancel requests can be non-cancelable and otherwise dismiss the entire sky.
+ dialog.addEventListener('keydown',e=>{if(e.key==='Escape'&&hasParentView()){e.preventDefault();e.stopPropagation();close()}});
+ dialog.addEventListener('cancel',e=>{if(hasParentView()){e.preventDefault();close()}});
+ new MutationObserver(updateBackControl).observe(starReader,{attributes:true,attributeFilter:['hidden']});
  document.addEventListener('keydown',e=>{
    if(!dialog.open || preview.hidden)return;
    if(e.key==='ArrowRight'){e.preventDefault();openPhoto(selected+1)}
@@ -168,12 +182,5 @@
  document.getElementById('cosmos-to-closing').addEventListener('click',()=>showStage(5));
  document.getElementById('cosmos-closing-back').addEventListener('click',()=>showStage(4));
  document.getElementById('cosmos-closing-home').addEventListener('click',()=>{dialog.close();location.hash='#home';});
- document.querySelectorAll('[data-wish]').forEach(button=>button.addEventListener('click',()=>{
-   const index=Number(button.dataset.wish);
-   button.classList.add('is-lit');
-   const paragraph=document.getElementById('cosmos-wish-text');
-   paragraph.textContent=wishes[index];
-   paragraph.style.animation='none';void paragraph.offsetWidth;paragraph.style.animation='';
- }));
  document.addEventListener('winter:cosmos-open',open);
 })();

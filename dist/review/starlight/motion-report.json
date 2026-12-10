@@ -1,0 +1,66 @@
+{
+  "engine": "WebKit",
+  "version": "26.5",
+  "physicalDevice": false,
+  "viewport": [
+    1376,
+    1032
+  ],
+  "dpr": 2,
+  "idleCanvasFrames": [
+    2,
+    2
+  ],
+  "nativeAnimation": [
+    {
+      "phase": 4838,
+      "opacity": "0.601762"
+    },
+    {
+      "phase": 14958,
+      "opacity": "0.912489"
+    }
+  ],
+  "held": {
+    "active": true,
+    "render": "canvas",
+    "quality": "layered",
+    "canvasIdle": false,
+    "state": "ready",
+    "entries": 33,
+    "texts": 30,
+    "visible": [
+      "original-wish-1",
+      "original-wish-2",
+      "original-wish-3",
+      "original-wish-4",
+      "birth-and-tomorrows",
+      "stream-in-your-name",
+      "mobius",
+      "subjectively-love",
+      "meant-to-meet"
+    ],
+    "read": [],
+    "selected": null,
+    "pan": 36.6,
+    "canvas": [
+      2752,
+      2064
+    ],
+    "dpr": 2,
+    "fps": 0,
+    "frames": 3,
+    "paintMs": 2.0440000000000005,
+    "traceSamples": 2,
+    "returningDust": 0,
+    "pointer": {
+      "x": 1000,
+      "y": 543
+    },
+    "reduced": false
+  },
+  "readText": "但愿你的道路漫长，充满奇迹，充满发现。",
+  "blankSpaceCloses": true,
+  "errors": [],
+  "video": "ipad-native-touch.mp4"
+}

@@ -1,0 +1,34 @@
+{
+  "engine": "Chromium",
+  "physicalDevice": false,
+  "results": [
+    {
+      "case": "failed preload and first opening recover on retry",
+      "passed": true,
+      "requests": 3,
+      "paragraphs": 173
+    },
+    {
+      "case": "native Chromium touch scroll",
+      "passed": true,
+      "scrollTop": 380
+    },
+    {
+      "case": "Our World first entry into Letter and browser back/forward",
+      "passed": true
+    },
+    {
+      "case": "orientation change during unfolding resolves to a complete readable sheet",
+      "passed": true
+    },
+    {
+      "case": "Escape cancels an opening without leaking the letter",
+      "passed": true
+    },
+    {
+      "case": "rapid navigation cancels pending seal/paper animations",
+      "passed": true
+    }
+  ],
+  "errors": []
+}

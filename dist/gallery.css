@@ -1,7 +1,7 @@
 /* The exhibition frame shared by the original routes. Navigation stays in one place. */
 :root {
   --gallery-edge: clamp(20px,4.4vw,90px);
-  --gallery-header: 70px;
+  --gallery-header: 84px;
   --gallery-ink: #25364a;
   --gallery-rule: #283c4e30;
 }
@@ -22,7 +22,7 @@ body { padding: 0; }
   height: var(--gallery-header);
   min-height: var(--gallery-header);
   padding: 0 var(--gallery-edge);
-  gap: 10px;
+  gap: clamp(12px,2vw,28px);
   align-content: center;
   border-bottom: 1px solid var(--gallery-rule);
   color: var(--gallery-ink);
@@ -40,7 +40,7 @@ body { padding: 0; }
 .app-shell .glass-nav {
   display: flex;
   justify-content: center;
-  gap: clamp(8px,2.45vw,39px);
+  gap: clamp(12px,2vw,30px);
   min-width: 0;
   width: auto;
   padding: 0;
@@ -55,34 +55,50 @@ body { padding: 0; }
 .app-shell .glass-nav button {
   position: relative;
   padding: 0 5px;
-  min-height: 44px;
+  min-width: 80px;
+  min-height: 64px;
   border-radius: 0;
   background: none;
   color: inherit;
-  font: 500 .83rem/1.3 var(--sans);
+  font: 500 .9rem/1.3 var(--sans);
   letter-spacing: 0;
 }
-.app-shell .glass-nav button[aria-selected="true"]::after {
+.app-shell .glass-nav button::after {
   content: "";
   position: absolute;
-  inset: auto 5px 7px;
+  inset: auto 5px 2px;
   height: 1px;
   background: currentColor;
+  opacity: 0;
+  transform: scaleX(.35);
+  transition: opacity 260ms ease,transform 360ms cubic-bezier(.2,.7,.2,1);
 }
+.app-shell .glass-nav button[aria-selected="true"]::after { opacity: 1; transform: scaleX(1); }
+.app-shell .glass-nav button[aria-selected="true"] { font-weight: 600; }
+.app-shell .glass-nav button:active { transform: none; }
+.chapter-nav-label { display: grid; justify-items: center; gap: 6px; white-space: nowrap; }
+.chapter-nav-label small { font: 400 11px/1.3 var(--sans); letter-spacing: .025em; opacity: .72; }
 .app-shell .header-actions { gap: 6px; color: inherit; }
 .app-shell .header-actions :is(.winter-music-toggle,.motion-toggle) {
-  width: 44px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  width: auto;
   height: 44px;
   min-width: 44px;
   min-height: 44px;
-  padding: 10px;
-  border: 1px solid var(--gallery-rule);
+  padding: 8px;
+  border: 0;
+  border-radius: 0;
   background: transparent;
   color: inherit;
   box-shadow: none;
   -webkit-backdrop-filter: none;
   backdrop-filter: none;
 }
+.app-shell .header-actions svg { flex: none; width: 18px; height: 18px; }
+.action-label { font: 400 12px/1.4 var(--sans); white-space: nowrap; }
 .app-shell .header-actions .motion-toggle { border-color: transparent; }
 .app-shell :is(button,a,[tabindex]):focus-visible { outline-color: currentColor; }
 
@@ -104,25 +120,21 @@ body { padding: 0; }
 }
 .app-shell[data-destination="letter"] .memory-layout {
   display: grid;
-  grid-template-columns: minmax(0,.94fr) minmax(0,1fr);
-  grid-template-areas: "lake countries" "lake notes";
+  grid-template-columns: minmax(210px,.65fr) minmax(0,1.35fr);
+  grid-template-areas: "countries notes";
   width: min(1120px,100%);
   min-height: 0;
-  gap: 14px clamp(24px,5vw,70px);
+  gap: clamp(28px,6vw,92px);
   align-items: start;
   align-content: start;
   margin: clamp(20px,4vh,38px) auto 20px;
 }
-.letter-lake { grid-area: lake; margin: 0; min-width: 0; }
-.letter-lake .memory-backdrop { position: relative; display: block; isolation: isolate; width: 100%; }
-.letter-lake img { display: block; width: 100%; height: auto; }
-.letter-lake figcaption { margin-top: 9px; color: #546272; font: .74rem/1.5 var(--sans); }
 .app-shell[data-destination="letter"] .country-selector {
   grid-area: countries;
   display: flex;
-  flex-direction: row;
+  flex-direction: column;
   flex-wrap: wrap;
-  align-items: center;
+  align-items: flex-start;
   justify-content: flex-start;
   width: auto;
   margin: 0;
@@ -131,16 +143,16 @@ body { padding: 0; }
   border-radius: 0;
   background: none;
   box-shadow: none;
-  gap: 14px;
+  gap: 24px;
 }
 .app-shell[data-destination="letter"] .country-button {
   display: flex;
   flex-direction: row;
   align-items: center;
-  gap: 8px;
+  gap: 18px;
   width: auto;
   min-height: 44px;
-  padding: 6px 5px;
+  padding: 12px 0;
   border: 0;
   border-radius: 0;
   background: none;
@@ -148,9 +160,9 @@ body { padding: 0; }
   color: #344e65;
 }
 .app-shell[data-destination="letter"] .country-button[aria-pressed="true"] { box-shadow: inset 0 -1px currentColor; }
-.app-shell[data-destination="letter"] .flag-frame { width: 28px; height: 20px; box-shadow: none; border: 0; margin: 0; }
-.app-shell[data-destination="letter"] .country-name { color: inherit; letter-spacing: .05em; }
-.app-shell[data-destination="letter"] .country-hint { display: none; }
+.app-shell[data-destination="letter"] .flag-frame { width: 50px; height: 32px; box-shadow: none; border: 0; margin: 0; }
+.app-shell[data-destination="letter"] .country-name { color: inherit; letter-spacing: .015em; font:500 15px/1.5 var(--sans); white-space:normal; }
+.app-shell[data-destination="letter"] .country-hint { display:block; color:#526459; font:400 13px/1.9 var(--cn-serif); text-align:left; margin:6px 0; }
 .app-shell[data-destination="letter"] .memory-wall {
   grid-area: notes;
   width: 100%;
@@ -257,19 +269,31 @@ body { padding: 0; }
   .app-shell[data-destination="afterword"] .afterword-copy h2 { font-size: clamp(1.9rem,5.3vw,3.3rem); }
 }
 @media (max-width: 720px) {
-  .app-shell[data-destination="letter"] .memory-layout { grid-template-columns: minmax(0,1fr); grid-template-areas: "countries" "notes" "lake"; gap: 17px; }
+  .app-shell[data-destination="letter"] .memory-layout { grid-template-columns: minmax(0,1fr); grid-template-areas: "countries" "notes"; gap: 26px; }
+  .app-shell[data-destination="letter"] .country-selector { flex-direction:row; flex-wrap:nowrap; justify-content:space-between; gap:16px; }
+  .app-shell[data-destination="letter"] .country-button { max-width:calc(50% - 8px); gap:10px; }
+  .app-shell[data-destination="letter"] .country-name { font-size:12px; }
+  .app-shell[data-destination="letter"] .flag-frame { width:34px; height:25px; flex:none; }
+  .app-shell[data-destination="letter"] .country-hint { display:none; }
+}
+@media (max-width: 900px) {
+  :root { --gallery-header: calc(118px + env(safe-area-inset-top)); }
+  .app-shell .site-header { grid-template-columns: 1fr auto; grid-template-rows: 44px 64px; gap: 0 8px; padding: max(10px,env(safe-area-inset-top)) var(--gallery-edge) 0; }
+  .app-shell .glass-nav { grid-area: 2 / 1 / auto / -1; justify-self: stretch; justify-content: space-between; width: 100%; gap: 0; }
+  .app-shell .glass-nav button { flex: 1; min-width: 0; padding-inline: 5px; }
+  .app-shell .header-actions { grid-area: 1 / 2; }
 }
 @media (max-width: 600px) {
-  :root { --gallery-edge: 16px; --gallery-header: 57px; }
-  .app-shell .site-header { grid-template-columns: auto minmax(0,1fr) auto; gap: 3px; padding-inline: 9px; }
+  :root { --gallery-edge: 16px; }
   .app-shell .brand-symbol { display: none; }
-  .app-shell .brand > span { font-size: .67rem; letter-spacing: .08em; }
-  .app-shell .glass-nav { gap: 3px; }
-  .app-shell .glass-nav button { font-size: .70rem; padding-inline: 3px; }
-  .app-shell .header-actions { gap: 1px; }
+  .app-shell .brand > span { font-size: .8rem; letter-spacing: .08em; }
+  .app-shell .glass-nav button { font-size: clamp(10px,2.9vw,13px); padding-inline:1px; }
+  .chapter-nav-label small { font-size: clamp(8.5px,2.25vw,10px); }
+  .app-shell .header-actions { gap: 0; }
 }
 @media (prefers-reduced-motion: reduce) {
   .home-retouch, .app-shell[data-page="home"] .home-art .landscape img { transition: none; }
+  .app-shell .glass-nav button::after { transition: none; }
 }
 
 /* Make the invitation the only initial interaction affordance near the cake. */

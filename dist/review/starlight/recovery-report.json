@@ -1,0 +1,248 @@
+{
+  "engine": "Chromium",
+  "physicalDevice": false,
+  "results": [
+    {
+      "case": "reduced",
+      "diagnostics": {
+        "active": true,
+        "render": "canvas",
+        "quality": "layered",
+        "canvasIdle": true,
+        "state": "ready",
+        "entries": 33,
+        "texts": 30,
+        "visible": [
+          "original-wish-1",
+          "original-wish-2",
+          "original-wish-3",
+          "original-wish-4",
+          "birth-and-tomorrows",
+          "mobius",
+          "subjectively-love"
+        ],
+        "read": [
+          "original-wish-1"
+        ],
+        "selected": null,
+        "pan": 0,
+        "canvas": [
+          780,
+          1688
+        ],
+        "dpr": 2,
+        "fps": 0.9677731539727086,
+        "frames": 4,
+        "paintMs": 0.2996800000029558,
+        "traceSamples": 1,
+        "returningDust": 0,
+        "pointer": {
+          "x": 97.44999694824219,
+          "y": 478.4800109863281
+        },
+        "reduced": true
+      },
+      "errors": []
+    },
+    {
+      "case": "motion-paused",
+      "diagnostics": {
+        "active": true,
+        "render": "canvas",
+        "quality": "layered",
+        "canvasIdle": true,
+        "state": "ready",
+        "entries": 33,
+        "texts": 30,
+        "visible": [
+          "original-wish-1",
+          "original-wish-2",
+          "original-wish-3",
+          "original-wish-4",
+          "birth-and-tomorrows",
+          "mobius",
+          "subjectively-love"
+        ],
+        "read": [
+          "original-wish-1"
+        ],
+        "selected": null,
+        "pan": 0,
+        "canvas": [
+          780,
+          1688
+        ],
+        "dpr": 2,
+        "fps": 1.16509514749522,
+        "frames": 4,
+        "paintMs": 0.44941000000276843,
+        "traceSamples": 1,
+        "returningDust": 0,
+        "pointer": {
+          "x": 97.44999694824219,
+          "y": 478.4800109863281
+        },
+        "reduced": true
+      },
+      "errors": []
+    },
+    {
+      "case": "no-canvas",
+      "diagnostics": {
+        "active": true,
+        "render": "dom",
+        "quality": "layered",
+        "canvasIdle": true,
+        "state": "ready",
+        "entries": 33,
+        "texts": 30,
+        "visible": [
+          "original-wish-1",
+          "original-wish-2",
+          "original-wish-4",
+          "birth-and-tomorrows",
+          "mobius",
+          "subjectively-love"
+        ],
+        "read": [
+          "original-wish-1"
+        ],
+        "selected": null,
+        "pan": 0,
+        "canvas": [
+          780,
+          1688
+        ],
+        "dpr": 2,
+        "fps": 1.153847041420801,
+        "frames": 5,
+        "paintMs": 0,
+        "traceSamples": 1,
+        "returningDust": 19,
+        "pointer": {
+          "x": 97.44999694824219,
+          "y": 478.4800109863281
+        },
+        "reduced": false
+      },
+      "errors": []
+    },
+    {
+      "case": "storage-denied",
+      "diagnostics": {
+        "active": true,
+        "render": "canvas",
+        "quality": "layered",
+        "canvasIdle": false,
+        "state": "ready",
+        "entries": 33,
+        "texts": 30,
+        "visible": [
+          "original-wish-1",
+          "original-wish-2",
+          "original-wish-4",
+          "birth-and-tomorrows",
+          "mobius",
+          "subjectively-love"
+        ],
+        "read": [
+          "original-wish-1"
+        ],
+        "selected": null,
+        "pan": 0,
+        "canvas": [
+          780,
+          1688
+        ],
+        "dpr": 2,
+        "fps": 10.633449794926326,
+        "frames": 39,
+        "paintMs": 1.0454957677232746,
+        "traceSamples": 0,
+        "returningDust": 0,
+        "pointer": null,
+        "reduced": false
+      },
+      "errors": []
+    },
+    {
+      "case": "retry",
+      "diagnostics": {
+        "active": true,
+        "render": "canvas",
+        "quality": "layered",
+        "canvasIdle": false,
+        "state": "ready",
+        "entries": 33,
+        "texts": 30,
+        "visible": [
+          "original-wish-1",
+          "original-wish-2",
+          "original-wish-3",
+          "original-wish-4",
+          "birth-and-tomorrows",
+          "mobius",
+          "subjectively-love"
+        ],
+        "read": [
+          "original-wish-1"
+        ],
+        "selected": null,
+        "pan": 0,
+        "canvas": [
+          780,
+          1688
+        ],
+        "dpr": 2,
+        "fps": 30.968740927126674,
+        "frames": 73,
+        "paintMs": 0.5793148146612792,
+        "traceSamples": 0,
+        "returningDust": 0,
+        "pointer": null,
+        "reduced": false
+      },
+      "errors": []
+    },
+    {
+      "case": "expanded-130",
+      "diagnostics": {
+        "active": true,
+        "render": "canvas",
+        "quality": "layered",
+        "canvasIdle": false,
+        "state": "ready",
+        "entries": 130,
+        "texts": 127,
+        "visible": [
+          "birth-and-tomorrows",
+          "stream-in-your-name",
+          "mobius",
+          "subjectively-love",
+          "meant-to-meet",
+          "what-matters"
+        ],
+        "read": [
+          "original-wish-1",
+          "future-unknown-id",
+          "original-wish-4"
+        ],
+        "selected": null,
+        "pan": 116.68800000000002,
+        "canvas": [
+          780,
+          1688
+        ],
+        "dpr": 2,
+        "fps": 53.123462862764384,
+        "frames": 140,
+        "paintMs": 0.5412908095764856,
+        "traceSamples": 0,
+        "returningDust": 19,
+        "pointer": null,
+        "reduced": false
+      },
+      "errors": []
+    }
+  ]
+}

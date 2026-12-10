@@ -1,68 +1,19 @@
-import { setupHomePrints } from './home-prints.js';
-
 const shell = document.getElementById('main');
 const frame = document.getElementById('night-bloom-frame');
-const album = document.getElementById('home-photographs');
-const viewer = document.getElementById('home-photo-viewer');
-const openPhotos = document.getElementById('home-photos-toggle');
-const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)');
-const motionOff = () => reducedMotion.matches || shell.dataset.motion === 'off';
-const printedPhotos = setupHomePrints(album, motionOff);
+const cosmos = document.getElementById('winter-cosmos-dialog');
 const voice = new Audio();
-voice.preload = 'none';
+voice.preload = 'metadata';
 voice.setAttribute('playsinline', '');
-const endpoint = './api/gwen-voice';
-const lockedMessage = '这段录音需要 Gwen 分享的私人预览链接。';
-let voiceFailure = '';
-let unlockVoice;
-let loadingVoice;
-let voiceURL;
-
-function prepareVoice() {
-  if (voiceURL) return Promise.resolve(true);
-  if (!loadingVoice) {
-    loadingVoice = fetch(endpoint, { cache: 'no-store' }).then(async response => {
-      if (response.status === 403) { voiceFailure = lockedMessage; return false; }
-      if (!response.ok) throw new Error(`Voice HTTP ${response.status}`);
-      const recording = await response.blob();
-      if (!recording.size || recording.type !== 'audio/mp4') throw new Error('Unexpected voice format');
-      // The original M4A keeps its movie metadata at the end. Give WebKit the
-      // complete file so it can seek to that metadata before it starts playing.
-      voiceURL = URL.createObjectURL(recording);
-      voice.src = voiceURL;
-      return true;
-    }).catch(() => {
-      voiceFailure = '录音暂时无法加载，请再试一次。';
-      return false;
-    }).finally(() => { loadingVoice = null; });
-  }
-  return loadingVoice;
-}
-
-// The share capability stays out of HTTP URLs and browser referrers.
-function authorizeSharedVoice() {
+// Range-aware audio delivery lets Safari seek the original M4A metadata directly.
+// play() runs in the tap itself, without waiting for an authentication fetch.
+voice.src = './api/gwen-voice';
+function discardLegacyVoiceLink() {
   if (!location.hash.startsWith('#home?')) return;
-  const capability = new URLSearchParams(location.hash.slice(6)).get('voice');
-  if (!capability) return;
-  history.replaceState(history.state, '', '#home');
-  if (!/^[A-Za-z0-9_-]{43}$/.test(capability)) {
-    voiceFailure = lockedMessage;
-    return;
-  }
-  voiceFailure = '';
-  unlockVoice = fetch(endpoint, {
-    method: 'POST', headers: { Authorization: `Bearer ${capability}` }, cache: 'no-store'
-  }).then(response => {
-    if (response.status === 204) return prepareVoice();
-    voiceFailure = lockedMessage;
-    return false;
-  }).catch(() => {
-    voiceFailure = '暂时连不上录音，请重新打开私人链接。';
-    return false;
-  }).finally(() => { unlockVoice = null; });
+  if (new URLSearchParams(location.hash.slice(6)).has('voice'))
+    history.replaceState(history.state, '', '#home');
 }
-authorizeSharedVoice();
-window.addEventListener('hashchange', authorizeSharedVoice);
+discardLegacyVoiceLink();
+window.addEventListener('hashchange', discardLegacyVoiceLink);
 
 const scene = () => frame.contentWindow?.winterBloom;
 function syncVoice() {
@@ -70,21 +21,21 @@ function syncVoice() {
   scene()?.setVoicePlaying(playing);
   document.dispatchEvent(new CustomEvent('winter:voice-playing', { detail: playing }));
 }
-for (const event of ['play', 'pause', 'ended', 'error']) {
+for (const event of ['play', 'pause', 'ended']) {
   voice.addEventListener(event, syncVoice);
 }
+voice.addEventListener('error', () => {
+  voice.pause();
+  syncVoice();
+  scene()?.voiceNotice('录音暂时无法加载，请再点一次重试。');
+});
 let startingVoice = false;
 document.addEventListener('winter:voice-toggle', async () => {
   if (!voice.paused && !voice.ended) { voice.pause(); return; }
   if (startingVoice) return;
   startingVoice = true;
   try {
-    // With a share link the file is usually ready before the first tap, so
-    // play() can run directly in the browser's user activation.
-    if (!voiceURL && !await (unlockVoice || prepareVoice())) {
-      scene()?.voiceNotice(voiceFailure);
-      return;
-    }
+    if (voice.error) voice.load();
     if (voice.ended) voice.currentTime = 0;
     await voice.play();
   } catch (error) {
@@ -96,73 +47,22 @@ document.addEventListener('winter:voice-toggle', async () => {
   }
 });
 window.addEventListener('pagehide', event => {
-  if (event.persisted || !voiceURL) return;
+  if (event.persisted) return;
   voice.pause();
-  URL.revokeObjectURL(voiceURL);
 });
 
 function syncScene() {
   const isHome = shell.dataset.page === 'home';
-  if (isHome && !frame.getAttribute('src')) frame.src = frame.dataset.src;
-  scene()?.setActive(isHome && !album.open);
-  if (!isHome) {
-    if (viewer.open) viewer.close();
-    if (album.open) album.close();
-  }
+  const covered = document.body.dataset.ourWorldOpen === 'true' || cosmos.open;
+  // Do not create a new Home WebGL/iframe surface behind a closing atlas top layer.
+  // The body observer starts it after the chapter transition actually releases it.
+  if (isHome && !covered && !frame.getAttribute('src')) frame.src = frame.dataset.src;
+  scene()?.setActive(isHome && !covered);
 
 }
 new MutationObserver(syncScene).observe(shell, { attributes: true, attributeFilter: ['data-page'] });
+new MutationObserver(syncScene).observe(document.body, { attributes: true, attributeFilter: ['data-our-world-open'] });
+new MutationObserver(syncScene).observe(cosmos, { attributes: true, attributeFilter: ['open'] });
 frame.addEventListener('load', () => { syncScene(); syncVoice(); });
 
-let printLayout = 0;
-function layoutPrints() {
-  if (!album.open || printLayout) return;
-  printLayout = requestAnimationFrame(() => {
-    printLayout = 0;
-    if (album.open) printedPhotos.projectFlow(innerHeight);
-  });
-}
-openPhotos.addEventListener('click', () => {
-  album.showModal();
-  album.scrollTop = 0;
-  syncScene();
-  layoutPrints();
-});
-album.addEventListener('close', () => {
-  cancelAnimationFrame(printLayout);
-  printLayout = 0;
-  printedPhotos.reset();
-  syncScene();
-});
-album.addEventListener('scroll', layoutPrints, { passive: true });
-window.addEventListener('resize', layoutPrints);
-album.querySelector('.home-photographs-close').addEventListener('click', () => album.close());
-viewer.querySelector('button').addEventListener('click', () => viewer.close());
-viewer.addEventListener('click', event => { if (event.target === viewer) viewer.close(); });
-viewer.addEventListener('close', () => viewer.querySelector('img').removeAttribute('src'));
-document.getElementById('home-photo-enter').addEventListener('click', () => {
-  album.close();
-  document.getElementById('tab-destination').click();
-});
-
-for (const print of album.querySelectorAll('.home-photo-print')) {
-  const image = print.querySelector('img');
-  const error = print.querySelector('.home-photo-error');
-  function updateImage() {
-    const failed = !image.naturalWidth;
-    print.disabled = failed;
-    error.hidden = !failed;
-    if (failed) print.dataset.photoState = 'error';
-  }
-  image.addEventListener('load', updateImage);
-  image.addEventListener('error', updateImage);
-  if (image.complete) updateImage();
-  print.addEventListener('click', event => {
-    if (!printedPhotos.permitsClick(event, print) || print.disabled) return;
-    const preview = viewer.querySelector('img');
-    preview.src = image.currentSrc;
-    preview.alt = image.alt;
-    viewer.showModal();
-  });
-}
 syncScene();

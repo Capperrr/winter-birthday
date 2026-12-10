@@ -2,7 +2,7 @@
   const shell = document.getElementById('main');
   const navigation = document.getElementById('page-tabs');
   const tabs = Array.from(navigation.querySelectorAll('[role="tab"]'));
-  const panels = Array.from(document.querySelectorAll('[role="tabpanel"]'));
+  const panels = Array.from(document.querySelectorAll('[role="tabpanel"]')).filter(panel => panel.id !== 'panel-our-world');
   const dreamPhoto = document.getElementById('dream-photo');
   const editor = document.getElementById('note-editor');
   const birthdayDialog = document.getElementById('birthday-dialog');
@@ -51,7 +51,7 @@
   }
 
   function showPage(requestedRoute, updateHistory = false, commitTransition = false) {
-    let route = ['home', 'about', 'destination', 'unlock', 'cake', 'letter', 'journey', 'afterword', 'finale'].includes(requestedRoute) ? requestedRoute : 'home';
+    let route = ['home', 'about', 'destination', 'unlock', 'cake', 'letter', 'journey', 'afterword', 'finale', 'private-letter'].includes(requestedRoute) ? requestedRoute : 'home';
     if (['cake', 'letter', 'afterword', 'finale'].includes(route) && !memoryUnlocked) route = 'unlock';
     else if (['letter', 'afterword', 'finale'].includes(route) && !celebrationCompleted) route = 'cake';
     if (!commitTransition && window.WINTER_TRANSITIONS && currentRoute !== null) {
@@ -127,8 +127,8 @@
       shell.dataset.destination = 'idle';
       envelopeStage.inert = true;
     }
-    document.querySelector('meta[name="theme-color"]').content = route === 'finale' ? '#f3eee4' : route === 'afterword' ? '#1c2b3a' : route === 'journey' ? '#f0efe9' : route === 'cake' ? '#16282a' : ['unlock', 'letter'].includes(route) ? '#eee7d4' : page === 'about' ? '#eae7d9' : page === 'destination' ? '#a0acb9' : '#000000';
-    document.title = route === 'finale' ? '很荣幸参与你的25岁 — WINTER' : route === 'afterword' ? '而我偏偏在那里遇见了你 — WINTER' : route === 'journey' ? '你走过的路，我陪你再走一遍 — WINTER & GWEN' : route === 'cake' ? '为你点亮生日 — WINTER' : route === 'letter' ? '两个国家，都有和你一起的时光 — WINTER' : route === 'unlock' ? 'Happy ____ WINTERRRR' : page === 'about' ? '写给25岁的自己 — WINTER' : page === 'destination' ? '一封生日来信 — WINTER' : 'For WINTER — 生日快乐';
+    document.querySelector('meta[name="theme-color"]').content = route === 'private-letter' ? '#e9e3d8' : route === 'finale' ? '#f3eee4' : route === 'afterword' ? '#1c2b3a' : route === 'journey' ? '#f0efe9' : route === 'cake' ? '#16282a' : ['unlock', 'letter'].includes(route) ? '#eee7d4' : page === 'about' ? '#eae7d9' : page === 'destination' ? '#a0acb9' : '#000000';
+    document.title = route === 'private-letter' ? 'Loving the Tangible You in Finite Time — WINTER' : route === 'finale' ? '很荣幸参与你的25岁 — WINTER' : route === 'afterword' ? '而我偏偏在那里遇见了你 — WINTER' : route === 'journey' ? '你走过的路，我陪你再走一遍 — WINTER & GWEN' : route === 'cake' ? '为你点亮生日 — WINTER' : route === 'letter' ? '两个国家，都有和你一起的时光 — WINTER' : route === 'unlock' ? 'Happy ____ WINTERRRR' : page === 'about' ? '写给25岁的自己 — WINTER' : page === 'destination' ? '一封生日来信 — WINTER' : 'For WINTER — 生日快乐';
     if ((previousRoute === 'cake') !== (route === 'cake')) document.dispatchEvent(new CustomEvent('winter:celebration-route', { detail: { active: route === 'cake' } }));
     if (wasAbout !== (page === 'about')) document.dispatchEvent(new CustomEvent('winter:journey-route', { detail: { active: page === 'about' } }));
     if (route === 'journey' && previousRoute !== route) {
@@ -240,8 +240,25 @@
   document.getElementById('open-journey').addEventListener('click', event => {
     event.preventDefault();
     if (shell.dataset.page !== 'about') return;
+    if (currentRoute === 'journey') {
+      aboutPanel.dispatchEvent(new CustomEvent('winter:about-journey-enter'));
+      journeyPage.scrollIntoView({block:'start',behavior:reducedMotion.matches?'instant':'smooth'});
+      return;
+    }
     showPage('journey', true);
     journeyTitle.focus({ preventScroll: true });
+  });
+  document.addEventListener('winter:about-section-request', event => {
+    const section=event.detail;
+    if(shell.dataset.page!=='about'||!['photos','notes'].includes(section))return;
+    const commit=()=>{
+      if(currentRoute==='journey')showPage('about',true,true);
+      aboutPanel.dispatchEvent(new CustomEvent('winter:about-section-show',{detail:{section,transitioned:true}}));
+    };
+    if(currentRoute==='journey'){
+      if(window.WINTER_TRANSITIONS)window.WINTER_TRANSITIONS.navigate({from:'journey',to:'about',commit});
+      else commit();
+    }else aboutPanel.dispatchEvent(new CustomEvent('winter:about-section-show',{detail:{section,transitioned:false}}));
   });
   function returnToAbout() {
     if (shell.dataset.page !== 'about') return;
@@ -262,7 +279,10 @@
   selectCountry(null);
 
   tabs.forEach((tab, index) => {
-    tab.addEventListener('click', () => showPage(tab.dataset.page, true));
+    // Our World is a primary chapter; its host retains the birthday scene underneath.
+    tab.addEventListener('click', () => {
+      if (tab.dataset.page !== 'our-world') showPage(tab.dataset.page, true);
+    });
     tab.addEventListener('keydown', event => {
       let target;
       if (event.key === 'ArrowRight') target = (index + 1) % tabs.length;
@@ -271,11 +291,24 @@
       else if (event.key === 'End') target = tabs.length - 1;
       else return;
       event.preventDefault();
-      showPage(tabs[target].dataset.page, true);
+      if (tabs[target].dataset.page === 'our-world') window.WINTER_OUR_WORLD?.open();
+      else showPage(tabs[target].dataset.page, true);
       if (!birthdayDialog.open) tabs[target].focus();
     });
   });
-  window.addEventListener('popstate', () => showPage(location.hash.slice(1)));
+  // The atlas has already performed the outgoing transition and released its native dialog.
+  // Commit synchronously before the host reveals the new content; never stack an unrelated
+  // birthday dialog or create a Home iframe while that top layer is still closing.
+  document.addEventListener('winter:chapter-navigate', event => {
+    if (!['home','about','destination','private-letter'].includes(event.detail)) return;
+    showPage(event.detail,false,true);
+    // Replace the atlas session, rather than leaving its obsolete return URL in history.
+    history.replaceState(null,'','#'+event.detail);
+    window.WINTER_SCENES?.sync();
+  });
+  // Our World's host owns its history entry without re-running the birthday scene.
+  const atlasOwnsHistory = () => /^#our-world(?:\/|$)/.test(location.hash) || window.WINTER_OUR_WORLD?.handlesHistory?.();
+  window.addEventListener('popstate', () => { if (!atlasOwnsHistory()) showPage(location.hash.slice(1)); });
   document.getElementById('letter-next').addEventListener('click', () => {
     if (currentRoute !== 'letter') return;
     showPage('afterword', true);
@@ -286,7 +319,7 @@
   document.getElementById('finale-back')?.addEventListener('click',()=>showPage('afterword',true));
   document.getElementById('finale-home')?.addEventListener('click',()=>showPage('home',true));
   document.getElementById('afterword-home')?.addEventListener('click',()=>showPage('home',true));
-  window.addEventListener('hashchange', () => showPage(location.hash.slice(1)));
+  window.addEventListener('hashchange', () => { if (!atlasOwnsHistory()) showPage(location.hash.slice(1)); });
 
   const storageKey = 'winter-about-notes-v1';
   const noteButtons = Array.from(document.querySelectorAll('[data-note-id]'));

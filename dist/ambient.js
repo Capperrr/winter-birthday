@@ -55,7 +55,6 @@
       });
     } else if (key === 'letter') {
       reveal(document.querySelector('.letter-page-header'),80);
-      reveal(document.querySelector('.letter-lake'),190);
       reveal(document.querySelector('.country-selector'),290);
     } else if (key === 'afterword') {
       animate(document.querySelector('.afterword-heading'),[

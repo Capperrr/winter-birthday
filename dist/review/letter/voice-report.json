@@ -1,0 +1,51 @@
+{
+  "engine": "Chromium",
+  "url": "http://127.0.0.1:4305/",
+  "firstTap": {
+    "paused": false,
+    "ended": false,
+    "time": 2.947751,
+    "duration": 163.136,
+    "muted": false,
+    "error": null,
+    "src": "http://127.0.0.1:4305/api/gwen-voice",
+    "activations": [
+      true
+    ],
+    "decodedBytes": 30804
+  },
+  "musicDuringVoice": [
+    0
+  ],
+  "musicAfterVoice": [
+    0.34037819504737854
+  ],
+  "continuedAcross": [
+    "About Me",
+    "Letter",
+    "Our World"
+  ],
+  "noPrivateLink": true,
+  "requests": [
+    {
+      "url": "http://127.0.0.1:4305/api/gwen-voice",
+      "method": "GET",
+      "authorization": false,
+      "privateCookie": false
+    },
+    {
+      "url": "http://127.0.0.1:4305/api/gwen-voice",
+      "method": "GET",
+      "authorization": false,
+      "privateCookie": false
+    },
+    {
+      "url": "http://127.0.0.1:4305/api/gwen-voice",
+      "method": "GET",
+      "authorization": false,
+      "privateCookie": false
+    }
+  ],
+  "errors": [],
+  "physicalDevice": false
+}

@@ -147,19 +147,7 @@ async function run(browser, name, viewport, device) {
 
     await tapControl(home.locator('#go'));
     await scene.waitForFunction(() => window.bloomProbe.uniforms.uHover < .05);
-    await tapControl(page.locator('#home-photos-toggle'));
-    const album = page.locator('#home-photographs');
-    await album.locator('.home-photo-bay:enabled').waitFor();
-    await album.locator('.home-photo-bay').click();
-    await page.locator('#home-photo-viewer[open] img').waitFor();
-    await page.locator('.home-photo-viewer-close').click();
-    await album.locator('[data-print-step="1"]').click();
-    await album.locator('[data-active-photo="road"]').waitFor();
-    for (const photo of ['couple','sand']) {
-      await album.locator(`[data-photo="${photo}"]`).scrollIntoViewIfNeeded();
-      await album.locator(`[data-photo="${photo}"]:enabled`).waitFor();
-    }
-    await album.locator('.home-photographs-close').click();
+    assert.equal(await page.locator('#home-photos-toggle,#home-photographs,#home-photo-viewer').count(),0);
 
     await tapControl(page.locator('#tab-about'));
     await page.waitForURL('**/#about');

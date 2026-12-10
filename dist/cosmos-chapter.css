@@ -6,8 +6,11 @@
 .cosmos-root {position:relative;min-height:100dvh;isolation:isolate;background:radial-gradient(ellipse at 51% 28%,#24305b 0,#0d1932 30%,#080c1b 65%,#05060e 100%);overflow:hidden}
 .cosmos-root::before{content:"";position:absolute;inset:0;opacity:.26;pointer-events:none;z-index:-1;background:radial-gradient(ellipse at 70% 78%,#9a779d45,transparent 36%),radial-gradient(ellipse at 20% 30%,#b7bbc85a,transparent 42%)}
 #cosmos-stars{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:0}
-.cosmos-close{position:fixed;right:clamp(15px,4vw,35px);top:calc(16px + env(safe-area-inset-top));z-index:20;min-width:40px;height:40px;background:#fff1;color:#eee7dc;border:1px solid #d8cdbb66;border-radius:50%;font:25px/1 var(--sans);cursor:pointer}
+.cosmos-close{position:fixed;right:clamp(15px,4vw,35px);top:calc(16px + env(safe-area-inset-top));z-index:20;display:inline-flex;align-items:center;justify-content:center;gap:9px;min-width:106px;min-height:44px;padding:0 7px;background:none;color:#e4e8ed;border:0;border-radius:0;font:400 12px/1.5 var(--sans);letter-spacing:.025em;cursor:pointer;transition:scale 160ms ease}
 .cosmos-close:active{scale:.94}
+.cosmos-close:focus-visible,.cosmos-lightbox-close:focus-visible{outline:1px solid currentColor;outline-offset:3px}
+.cosmos-back-arrow,.cosmos-exit-cross{font:400 21px/1 Georgia,serif;letter-spacing:0}
+.cosmos-close[data-action="exit"] .cosmos-back-arrow,.cosmos-close[data-action="back"] .cosmos-exit-cross{display:none}
 .cosmos-stage{position:relative;z-index:2;display:none;min-height:100dvh;padding:clamp(68px,13vh,140px) 24px 80px;flex-direction:column;align-items:center;justify-content:center;text-align:center}
 .cosmos-stage.is-active{display:flex}
 .cosmos-overline{font:500 10px/1.9 var(--sans);letter-spacing:3px;color:#c0b3c0;margin:0 0 22px}
@@ -22,16 +25,6 @@
 .cosmos-continue{display:inline-flex;align-items:center;justify-content:center;gap:12px;min-height:48px;margin-top:38px;padding:12px 25px;border:1px solid #cfc5b6a3;border-radius:32px;color:#efece4;background:linear-gradient(120deg,#798ba52f,#b8a2a321);font:400 12px/1.5 var(--cn-serif);cursor:pointer;transition:transform .2s,background .2s,box-shadow .2s}
 .cosmos-continue:active{transform:scale(.96)}
 .cosmos-continue:hover{background:#fff2;box-shadow:0 5px 22px #d6c9cc29}
-.cosmos-stage-stars .cosmos-quote{margin:20px auto 0;min-height:112px;max-width:680px;color:#f3eddd;font:400 clamp(17px,2.3vw,28px)/1.9 var(--cn-serif);animation:cosmos-write .6s ease both}
-.cosmos-stage-stars .cosmos-quote[hidden]{display:none}
-.constellation-map{position:relative;width:min(900px,100%);height:clamp(320px,46vh,460px);margin:7px auto 0;border:1px solid #e9e4d713;border-radius:50%;background:radial-gradient(ellipse at 46% 51%,#e3d3f215,transparent 65%)}
-.constellation-map::before{content:"";position:absolute;inset:15% 14%;border:1px dashed #cad4e41f;border-radius:50%;transform:rotate(-15deg)}
-.cosmos-star{position:absolute;top:var(--y);left:var(--x);width:56px;height:56px;display:grid;place-items:center;transform:translate(-50%,-50%);border:0;color:#fff3d9;background:transparent;cursor:pointer;touch-action:manipulation;filter:drop-shadow(0 0 6px #f1dfbf)}
-.cosmos-star::before{content:"";position:absolute;inset:15px;border-radius:50%;background:#e6e4e6;box-shadow:0 0 19px 4px #b6c3ef9c}
-.cosmos-star::after{content:"✦";position:relative;font:28px/1 Georgia,serif;text-shadow:0 0 22px #fff9dd;transition:transform .3s}
-.cosmos-star:active::after,.cosmos-star:hover::after{transform:scale(1.4)}
-.cosmos-star.is-lit::before{box-shadow:0 0 24px 7px #ffe0a6bb}
-.constellation-hint{margin:8px 0 0;color:#a7b2c9;font:12px/1.5 var(--cn-serif);letter-spacing:1px}
 .cosmos-stage-apod{background:linear-gradient(175deg,#101426bd,#090b16e8);padding-top:clamp(70px,9vh,100px)}
 .cosmos-stage-apod h2{margin:0;font:400 clamp(44px,7vw,98px)/1.2 'Cormorant Garamond',Georgia,serif;color:#e5e1da;letter-spacing:1px}
 .cosmos-stage-apod h3{margin:10px 0 30px;color:#e0d1bb;font:400 clamp(17px,2.3vw,30px)/1.55 var(--cn-serif)}
@@ -62,7 +55,8 @@
 .cosmos-lightbox-photo{display:block;max-width:min(490px,75vw);width:min(440px,75vw);aspect-ratio:440/572;background-image:url('assets/winter-memory-atlas.avif');background-size:400% 500%;background-position:var(--pic-x) var(--pic-y);background-repeat:no-repeat;background-color:#e7e2d9;border:9px solid #f3eee4;box-shadow:0 27px 60px #000a}
 .cosmos-lightbox-caption{margin-top:18px;color:#e8e0d5;font:400 19px/1.6 var(--cn-serif)}
 .cosmos-lightbox-nav{border:1px solid #c2b7aa8c;background:#ffffff12;color:#fff7eb;width:43px;height:43px;border-radius:50%;font:25px/1 Georgia;cursor:pointer}
-.cosmos-lightbox-close{position:fixed;right:24px;top:24px;border:1px solid #fff8;background:#fff1;color:white;width:44px;height:44px;border-radius:50%;cursor:pointer;font:26px/1 Georgia}
+.cosmos-lightbox-close{position:fixed;right:24px;top:24px;display:inline-flex;align-items:center;justify-content:center;gap:10px;min-width:106px;min-height:44px;padding:0 7px;border:0;background:none;color:#eee7dc;border-radius:0;cursor:pointer;font:400 12px/1.5 var(--sans)}
+.cosmos-lightbox-close span:last-child{font:400 23px/1 Georgia,serif}
 #finale-phone-start[hidden]{display:none!important}
 .finale-phone-question{font:400 14px/1.6 var(--cn-serif);color:#806572;margin:14px auto 4px}
 @media(max-width:900px){.photo-wall{grid-template-columns:repeat(3,minmax(0,1fr));gap:25px 15px}}
@@ -83,7 +77,7 @@ img.cosmos-lightbox-photo {
  box-shadow:0 27px 60px #000a;
 }
 #winter-cosmos-dialog[open] .cosmos-root {
- animation:cosmos-unfold .92s cubic-bezier(.18,.71,.22,1) both;
+ animation:cosmos-unfold .92s cubic-bezier(.18,.71,.22,1) backwards;
 }
 @keyframes cosmos-unfold {
  from{clip-path:circle(0% at 50% 48%);opacity:.58}

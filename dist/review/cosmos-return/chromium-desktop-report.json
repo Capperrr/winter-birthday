@@ -1,0 +1,59 @@
+{
+  "engine": "Chromium",
+  "version": "156.0.8078.79",
+  "viewport": [
+    1440,
+    1000
+  ],
+  "dpr": 2,
+  "physicalDevice": false,
+  "reduced": false,
+  "checks": [
+    "tap/read/collect and right-swipe hint visible",
+    "right drag works",
+    "read saves stable star ID",
+    "reader back stays in sky",
+    "zoom back stays in expanded album",
+    "album back restores sky pan and read state",
+    "astronomy back stays in sky",
+    "Escape follows same hierarchy",
+    "book original retained without source warning",
+    "only explicit root exit returns to About"
+  ],
+  "saved": {
+    "active": true,
+    "render": "canvas",
+    "quality": "layered",
+    "canvasIdle": false,
+    "state": "ready",
+    "entries": 33,
+    "texts": 30,
+    "visible": [
+      "original-wish-1",
+      "original-wish-2",
+      "original-wish-3",
+      "original-wish-4",
+      "birth-and-tomorrows",
+      "stream-in-your-name",
+      "mobius"
+    ],
+    "read": [
+      "original-wish-1"
+    ],
+    "selected": null,
+    "pan": -271.52552711833306,
+    "canvas": [
+      2880,
+      2000
+    ],
+    "dpr": 2,
+    "fps": 1.578905818267935,
+    "frames": 25,
+    "paintMs": 2.0639195153411114,
+    "traceSamples": 0,
+    "returningDust": 0,
+    "pointer": null,
+    "reduced": false
+  },
+  "errors": []
+}
