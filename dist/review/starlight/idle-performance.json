@@ -1,0 +1,85 @@
+{
+  "engine": "WebKit",
+  "physicalDevice": false,
+  "viewport": [
+    1376,
+    1032
+  ],
+  "dpr": 2,
+  "start": {
+    "active": true,
+    "render": "canvas",
+    "quality": "layered",
+    "canvasIdle": true,
+    "state": "ready",
+    "entries": 33,
+    "texts": 30,
+    "visible": [
+      "original-wish-1",
+      "original-wish-2",
+      "original-wish-3",
+      "original-wish-4",
+      "birth-and-tomorrows",
+      "stream-in-your-name",
+      "mobius",
+      "subjectively-love",
+      "meant-to-meet"
+    ],
+    "read": [],
+    "selected": null,
+    "pan": 0,
+    "canvas": [
+      2752,
+      2064
+    ],
+    "dpr": 2,
+    "fps": 0.757002271006813,
+    "frames": 3,
+    "paintMs": 0.5950000000000001,
+    "traceSamples": 0,
+    "returningDust": 0,
+    "pointer": null,
+    "reduced": false
+  },
+  "native": {
+    "fps": 41.62537165510406,
+    "frames": 84,
+    "canvasFrames": 3,
+    "phase": 5093
+  },
+  "end": {
+    "active": true,
+    "render": "canvas",
+    "quality": "layered",
+    "canvasIdle": true,
+    "state": "ready",
+    "entries": 33,
+    "texts": 30,
+    "visible": [
+      "original-wish-1",
+      "original-wish-2",
+      "original-wish-3",
+      "original-wish-4",
+      "birth-and-tomorrows",
+      "stream-in-your-name",
+      "mobius",
+      "subjectively-love",
+      "meant-to-meet"
+    ],
+    "read": [],
+    "selected": null,
+    "pan": 0,
+    "canvas": [
+      2752,
+      2064
+    ],
+    "dpr": 2,
+    "fps": 0.757002271006813,
+    "frames": 3,
+    "paintMs": 0.5950000000000001,
+    "traceSamples": 0,
+    "returningDust": 0,
+    "pointer": null,
+    "reduced": false
+  }
+}

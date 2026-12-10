@@ -1,0 +1,140 @@
+{
+  "engine": "Chromium",
+  "viewport": [
+    1440,
+    1000
+  ],
+  "dpr": 2,
+  "physicalDevice": false,
+  "initial": {
+    "active": true,
+    "render": "canvas",
+    "quality": "layered",
+    "canvasIdle": false,
+    "state": "ready",
+    "entries": 33,
+    "texts": 30,
+    "visible": [
+      "original-wish-1",
+      "original-wish-2",
+      "original-wish-3",
+      "original-wish-4",
+      "birth-and-tomorrows",
+      "stream-in-your-name",
+      "mobius",
+      "subjectively-love",
+      "meant-to-meet"
+    ],
+    "read": [],
+    "selected": null,
+    "pan": 0,
+    "canvas": [
+      2880,
+      2000
+    ],
+    "dpr": 2,
+    "fps": 5.9014458542342885,
+    "frames": 10,
+    "paintMs": 0.49039194009409914,
+    "traceSamples": 0,
+    "returningDust": 0,
+    "pointer": null,
+    "reduced": false
+  },
+  "held": {
+    "active": true,
+    "render": "canvas",
+    "quality": "composited",
+    "canvasIdle": false,
+    "state": "ready",
+    "entries": 33,
+    "texts": 30,
+    "visible": [
+      "original-wish-1",
+      "original-wish-2",
+      "original-wish-3",
+      "original-wish-4",
+      "birth-and-tomorrows",
+      "stream-in-your-name",
+      "mobius",
+      "subjectively-love",
+      "meant-to-meet"
+    ],
+    "read": [],
+    "selected": null,
+    "pan": 26.840074462890623,
+    "canvas": [
+      2880,
+      2000
+    ],
+    "dpr": 2,
+    "fps": 0.2666737779674125,
+    "frames": 27,
+    "paintMs": 0.5783416475193531,
+    "traceSamples": 4,
+    "returningDust": 0,
+    "pointer": {
+      "x": 1014.7999877929688,
+      "y": 571
+    },
+    "reduced": false
+  },
+  "runtime": {
+    "active": true,
+    "render": "canvas",
+    "quality": "composited",
+    "canvasIdle": true,
+    "state": "ready",
+    "entries": 33,
+    "texts": 30,
+    "visible": [
+      "original-wish-4",
+      "birth-and-tomorrows",
+      "stream-in-your-name",
+      "mobius",
+      "subjectively-love",
+      "meant-to-meet",
+      "what-matters",
+      "same-moon",
+      "seen-soul"
+    ],
+    "read": [
+      "original-wish-4"
+    ],
+    "selected": null,
+    "pan": 350.03964811272425,
+    "canvas": [
+      2880,
+      2000
+    ],
+    "dpr": 2,
+    "fps": 0.07874387766351168,
+    "frames": 200,
+    "paintMs": 0.7525047082176661,
+    "traceSamples": 0,
+    "returningDust": 0,
+    "pointer": null,
+    "reduced": false
+  },
+  "pressed": [
+    0.95,
+    1
+  ],
+  "released": "none",
+  "checks": [
+    "30 complete texts + 3 silent stars",
+    "data-driven positions",
+    "48px invisible touch areas",
+    "native drag responds before release",
+    "inertia without accidental read",
+    "card-free legible reading",
+    "text returns as dust",
+    "stable read ID persists",
+    "offstage render stops",
+    "19-photo gallery and enlargement retained",
+    "China lake and caption removed",
+    "United Kingdom spelling",
+    "four nav labels press and rebound"
+  ],
+  "errors": []
+}

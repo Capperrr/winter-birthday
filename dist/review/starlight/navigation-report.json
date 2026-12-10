@@ -1,0 +1,34 @@
+{
+  "engine": "Chromium",
+  "viewport": [
+    1440,
+    1000
+  ],
+  "dpr": 1,
+  "checks": [
+    "four primary chapters",
+    "bilingual labels",
+    "three-part About path",
+    "visible continuation cue",
+    "22 notes retained",
+    "five original journey stops",
+    "return restores scroll and station",
+    "explicit route navigation",
+    "Destination gate retained",
+    "Home artwork and controls retained"
+  ],
+  "before": {
+    "hash": "#journey",
+    "scroll": 4225,
+    "mode": "notes",
+    "stop": "4"
+  },
+  "after": {
+    "hash": "#journey",
+    "scroll": 4225,
+    "mode": "notes",
+    "stop": "4"
+  },
+  "errors": [],
+  "physicalDevice": false
+}

@@ -58,7 +58,7 @@ const records=JSON.parse(fs.readFileSync(path.join(__dirname,'../dist/assets/sta
    const closed=(await diag()).frames;await p.waitForTimeout(400);assert.equal((await diag()).frames,closed);
    await p.evaluate(()=>document.dispatchEvent(new CustomEvent('winter:cosmos-open')));await tap(p.locator('#cosmos-to-stars'));await p.waitForFunction(()=>WINTER_STAR_LIBRARY.diagnostics().active);
    assert.ok((await diag()).read.includes(id));
-   await p.waitForTimeout(1600);const firstFps=await diag();await p.waitForFunction(n=>WINTER_STAR_LIBRARY.diagnostics().frames>n+8,firstFps.frames,{timeout:10000});const runtime=await diag();assert.ok(runtime.frames>firstFps.frames);assert.ok(runtime.paintMs<25);
+   await p.waitForFunction(()=>WINTER_STAR_LIBRARY.diagnostics().canvasIdle,{},{timeout:15000});const firstFps=await diag();const light=p.locator('.library-star-target:not([hidden]) .library-star-fallback').first();const phase=await light.evaluate(e=>e.getAnimations()[0]?.currentTime);await p.waitForTimeout(700);const runtime=await diag();const laterPhase=await light.evaluate(e=>e.getAnimations()[0]?.currentTime);assert.ok(laterPhase>phase,'native star animation continues without full canvas repaint');assert.equal(runtime.frames,firstFps.frames,'idle retina canvas is not repainted');assert.ok(runtime.paintMs<25);
    await shot('read-starlight');
    await tap(p.locator('#library-to-gallery'));await p.locator('#cosmos-gallery.is-active').waitFor({state:'attached'});assert.equal(await p.locator('.photo-memory').count(),19);
    await tap(p.locator('.memory-expand'));await p.waitForFunction(()=>document.querySelector('#cosmos-photo-wall').dataset.expanded==='true');await p.waitForTimeout(1300);

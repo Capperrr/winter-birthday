@@ -29,6 +29,8 @@ Reading persists as a set of stable IDs in `winter-star-library-read-v1`. Unknow
 - A transparent, scrollable article owns text reading. It is not another dialog or card. Blank sky, its close control, and Escape return to exploration. On closing, particles start from the displayed glyph positions and return to the selected star.
 - Read neighbours can form short, sparse constellation segments. Meteors are ambient and never require fast clicks. Hidden text is discovered by proximity or unhurried exploration, with no task completion state.
 - Rendering stops when the chapter is hidden, Cosmos closes, the document is hidden, or Our World covers it. Reduced motion / manually paused motion remove the continuous loop while preserving exploration and reading. If Canvas is unavailable, native DOM stars and the same text targets remain usable.
+- Idle readable stars now use independently phased native compositing. The full Retina Canvas sleeps once input, inertia, focus and returning dust settle; native twinkling and atmospheric light continue. Rare meteors wake a short drawing burst. This avoids repainting the entire display just to change a few pinpoints.
+- Slow image compositors can cache the existing photographic planes and exposure into one lossless PNG at the current DPR. This retains background detail and full-resolution text/stars; it reduces background parallax only on that performance tier. Rotation rebuilds the cache. An image failure retains the previous background and does not enter an endless retry loop.
 - Cosmos is portaled outside the hidden Destination panel. Native `dialog.open` does not make a `display:none` ancestor visible; that old structure otherwise produced a zero-size “open” universe.
 
 ## Running and verification

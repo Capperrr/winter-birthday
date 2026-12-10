@@ -1,0 +1,33 @@
+✔ without camera and hand recogniser, pinch cannot light any candle (7.446473ms)
+✔ lighter hovers at the same wick without lighting other nearby wicks (4.469804ms)
+✔ the 5 independent wick collisions light one at a time and complete once (4.811673ms)
+✔ releasing the pinch does not erase the already lit candles (2.045844ms)
+✔ artwork readiness gates ignition even when a camera is live (1.414958ms)
+✔ portrait wick geometry and camera restart preserve partial progress (2.344732ms)
+✔ the old instant-ignite code path must stay disconnected (2.1536ms)
+✔ an ordinary listener can GET or HEAD the complete audio without cookies or tokens (1.80436ms)
+✔ Safari can request the first bytes, the M4A metadata at the end, and open-ended ranges (0.792397ms)
+✔ invalid or multipart ranges are rejected without exposing extra data (0.38896ms)
+✔ ETag and If-Range support seeking without serving a mismatched partial response (0.377652ms)
+✔ the service reads the single recording once, while rejecting write methods (0.313835ms)
+✔ a missing recording produces a retryable error, never a private-link prompt (0.331923ms)
+PASS: Five stops and their original photo credits, return to About, mouse/touch/pen swipes, saved notes, modal guards, and route/visibility cleanup.
+✔ tests/journey.test.cjs (80.617707ms)
+✔ 100 original geographic records retain three local, attributed photographs (22.456193ms)
+✔ all 269 deployed original photographs retain their exact bytes and provenance (3392.291125ms)
+✔ 31 supplements and all 600 optimized images have verified hashes; no upscaling (2046.727773ms)
+✔ credits and the deployed report describe the same complete local archive (27.300421ms)
+PASS: Single birthday thank-you confirmation; knot untying, flap and expanding paper; case-insensitive puzzle and guarded routes; cake blessing; default China and UK switching; cancellation at every phase; reduced motion; original note storage. DOM logic, not browser rendering.
+PASS: Embedded About Journey links and focus, independent deep link, and gated two-country letter → afterword → finale.
+✔ tests/routes.test.cjs (111.832177ms)
+✔ all four original wishes retain their exact private wording (0.786258ms)
+✔ the collection contains at least 30 complete texts and preserves all 23 new contributions (0.260511ms)
+✔ stable IDs, independent metadata, readable spacing and explicitly unverified book references (2.745206ms)
+ℹ tests 22
+ℹ suites 0
+ℹ pass 22
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 6079.812573

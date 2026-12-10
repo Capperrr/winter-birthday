@@ -1,0 +1,137 @@
+{
+  "engine": "WebKit",
+  "viewport": [
+    390,
+    844
+  ],
+  "dpr": 2,
+  "physicalDevice": false,
+  "initial": {
+    "active": true,
+    "render": "canvas",
+    "quality": "layered",
+    "canvasIdle": false,
+    "state": "ready",
+    "entries": 33,
+    "texts": 30,
+    "visible": [
+      "original-wish-1",
+      "original-wish-2",
+      "original-wish-3",
+      "original-wish-4",
+      "birth-and-tomorrows",
+      "mobius",
+      "subjectively-love"
+    ],
+    "read": [],
+    "selected": null,
+    "pan": 0,
+    "canvas": [
+      780,
+      1688
+    ],
+    "dpr": 2,
+    "fps": 17.374517374517374,
+    "frames": 25,
+    "paintMs": 0.5465356227933585,
+    "traceSamples": 0,
+    "returningDust": 0,
+    "pointer": null,
+    "reduced": false
+  },
+  "held": {
+    "active": true,
+    "render": "canvas",
+    "quality": "layered",
+    "canvasIdle": false,
+    "state": "ready",
+    "entries": 33,
+    "texts": 30,
+    "visible": [
+      "original-wish-1",
+      "original-wish-2",
+      "original-wish-3",
+      "original-wish-4",
+      "birth-and-tomorrows",
+      "mobius",
+      "subjectively-love",
+      "meant-to-meet"
+    ],
+    "read": [],
+    "selected": null,
+    "pan": 26.84,
+    "canvas": [
+      780,
+      1688
+    ],
+    "dpr": 2,
+    "fps": 0,
+    "frames": 31,
+    "paintMs": 0.6205004379129252,
+    "traceSamples": 2,
+    "returningDust": 0,
+    "pointer": {
+      "x": 259,
+      "y": 482
+    },
+    "reduced": false
+  },
+  "runtime": {
+    "active": true,
+    "render": "canvas",
+    "quality": "composited",
+    "canvasIdle": true,
+    "state": "ready",
+    "entries": 33,
+    "texts": 30,
+    "visible": [
+      "what-matters",
+      "same-moon",
+      "seen-soul",
+      "your-years",
+      "give-to-now",
+      "born-with-nothing",
+      "like-a-tree",
+      "your-hands",
+      "desire-and-destiny"
+    ],
+    "read": [
+      "what-matters"
+    ],
+    "selected": null,
+    "pan": 406.960242742719,
+    "canvas": [
+      780,
+      1688
+    ],
+    "dpr": 2,
+    "fps": 0,
+    "frames": 104,
+    "paintMs": 0.6790296217001974,
+    "traceSamples": 0,
+    "returningDust": 0,
+    "pointer": null,
+    "reduced": false
+  },
+  "pressed": [
+    0.95,
+    1
+  ],
+  "released": "none",
+  "checks": [
+    "30 complete texts + 3 silent stars",
+    "data-driven positions",
+    "48px invisible touch areas",
+    "native drag responds before release",
+    "inertia without accidental read",
+    "card-free legible reading",
+    "text returns as dust",
+    "stable read ID persists",
+    "offstage render stops",
+    "19-photo gallery and enlargement retained",
+    "China lake and caption removed",
+    "United Kingdom spelling",
+    "four nav labels press and rebound"
+  ],
+  "errors": []
+}

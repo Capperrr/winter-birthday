@@ -73,7 +73,7 @@ img.cosmos-lightbox-photo {
  box-shadow:0 27px 60px #000a;
 }
 #winter-cosmos-dialog[open] .cosmos-root {
- animation:cosmos-unfold .92s cubic-bezier(.18,.71,.22,1) both;
+ animation:cosmos-unfold .92s cubic-bezier(.18,.71,.22,1) backwards;
 }
 @keyframes cosmos-unfold {
  from{clip-path:circle(0% at 50% 48%);opacity:.58}

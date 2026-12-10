@@ -9,6 +9,7 @@ const body=document.getElementById('library-reading-body');
 const closeButton=document.getElementById('library-reader-close');
 const status=document.getElementById('library-load-status');
 const retry=document.getElementById('library-retry');
+const environment=root.querySelector('.library-environment');
 const reduced=matchMedia('(prefers-reduced-motion:reduce)');
 let ctx=null;
 try{ctx=canvas.getContext('2d',{alpha:true});}catch{}
@@ -24,11 +25,14 @@ let pan=0,velocity=0,gesture=null,suppressUntil=0,hoverId=null,selected=null,foc
 let entered=0,trace=[],particles=[],frameCount=0,lastFps=0,fpsFrames=0,fps=0,lowFrames=0,slow=false,paintMs=0;
 let tilt={x:0,y:0},pointer={x:0,y:0,until:0};
 let bounds={left:0,top:0};
+let flatUrl='',flatSize='',failedFlatSize='',baking=false,quality='layered';
+let ambientTimer=0,meteorAt=-Infinity;
 const clamp=(x,a=0,b=1)=>Math.max(a,Math.min(b,x));
 const mod=(x,n)=>((x%n)+n)%n;
 const seed=i=>{const n=Math.sin(i*127.1+311.7)*43758.5453;return n-Math.floor(n);};
 const dust=Array.from({length:160},(_,i)=>({x:seed(i+1),y:seed(i+210),z:.2+seed(i+44)*.8,r:.25+seed(i+97)*.75,phase:seed(i+33)*Math.PI*2}));
 root.dataset.render=ctx?'canvas':'dom';
+root.dataset.quality=quality;
 field.tabIndex=0;
 
 function live(){return dialog.open&&stage.classList.contains('is-active')&&!document.hidden&&!document.body.dataset.ourWorldOpen;}
@@ -46,6 +50,39 @@ function measure(){
  dpr=Math.min(devicePixelRatio||1,2);
  const cw=Math.round(w*dpr),ch=Math.round(h*dpr);
  if(canvas.width!==cw||canvas.height!==ch){canvas.width=cw;canvas.height=ch;ctx?.setTransform(dpr,0,0,dpr,0,0);}
+ if(quality==='composited'&&flatSize!==`${cw}x${ch}`)compositeEnvironment();
+}
+// Software compositors can spend far more time blending full-screen image planes
+// than drawing the stars. Bake those SAME local layers once at the current Retina
+// resolution; keep the interactive stars, touch response and text at full quality.
+async function compositeEnvironment(){
+ if(baking||!ctx||!w||!h)return;
+ const width=Math.round(w*dpr),height=Math.round(h*dpr),key=`${width}x${height}`;
+ if(failedFlatSize===key)return;
+ baking=true;let complete=false;
+ try{
+  const images=[...environment.querySelectorAll('picture img')];
+  const decoded=await Promise.all(images.map(img=>img.decode().then(()=>true).catch(()=>false)));
+  if(!decoded[0])return;
+  const plate=document.createElement('canvas');plate.width=width;plate.height=height;
+  const ink=plate.getContext('2d',{alpha:false});if(!ink)return;
+  ink.fillStyle='#030812';ink.fillRect(0,0,width,height);
+  for(let i=0;i<images.length;i++){
+   if(!decoded[i])continue;
+   const img=images[i],scale=Math.max(width/img.naturalWidth,height/img.naturalHeight)*[1.025,1.035,1.04][i];
+   const iw=img.naturalWidth*scale,ih=img.naturalHeight*scale;
+   ink.globalAlpha=[.43,.22,.7][i]*(i===1 ? .7 : 1);ink.drawImage(img,(width-iw)*.54,(height-ih)*.5,iw,ih);
+  }
+  ink.globalAlpha=1;
+  const side=ink.createLinearGradient(0,0,width,0);side.addColorStop(0,'#030813b0');side.addColorStop(.76,'#03081300');ink.fillStyle=side;ink.fillRect(0,0,width,height);
+  const top=ink.createLinearGradient(0,0,0,height);for(const [point,color] of [[0,'#020713b3'],[.5,'#02071316'],[.7,'#02081215'],[1,'#02061199']])top.addColorStop(point,color);ink.fillStyle=top;ink.fillRect(0,0,width,height);
+  const blob=await new Promise(resolve=>plate.toBlob(resolve,'image/png'));if(!blob)return;
+  const url=URL.createObjectURL(blob),image=new Image();image.className='library-composite';image.alt='';image.src=url;
+  try{await image.decode();}catch{URL.revokeObjectURL(url);return;}
+  environment.querySelector('.library-composite')?.remove();environment.prepend(image);
+  if(flatUrl)URL.revokeObjectURL(flatUrl);flatUrl=url;flatSize=key;quality='composited';root.dataset.quality=quality;
+  complete=true;failedFlatSize='';
+ }finally{baking=false;if(!complete)failedFlatSize=key;if(quality==='composited'&&active&&key!==`${Math.round(w*dpr)}x${Math.round(h*dpr)}`)queueMicrotask(compositeEnvironment);}
 }
 function project(record,withFocus=true){
  let x=mod(record.position.x*spacing-pan,period);
@@ -164,6 +201,9 @@ function paint(t,dt=.016){
   const isRead=read.has(record.id),awake=!record.hidden||discovered.has(record.id),hot=record.id===hoverId||record===focusRecord&&focusDepth>.1;
   const reveal=isMoving?clamp((t-entered-(i%5)*110)/900):1;
   const readable=!!record.body&&awake&&(record===selected||!buttons.get(record.id)?.hidden);
+  // The tiny native light and its invisible touch target share one position.
+  // Native compositing twinkles while idle without uploading a full Retina canvas.
+  if(readable&&record!==selected)continue;
   let alpha=(readable ? .76 : .35)*(awake?1:.48)*reveal;
   if(isMoving)alpha*=.89+.11*Math.sin(t*(.00026+(i%7)*.000019)+i*1.713);
   if(selected&&record!==selected)alpha*=obscured(p.x,p.y)?0:.25;
@@ -171,7 +211,7 @@ function paint(t,dt=.016){
   drawStar(p.x,p.y,radius,isRead?'#e6d0a2':record.color,alpha,readable);
  }
  // A quiet meteor is ambient only. It never contains time-limited, missable content.
- const meteor=mod(t-entered,29000);if(isMoving&&!selected&&t-entered>9000&&meteor<1300){
+ const meteor=t-meteorAt;if(isMoving&&!selected&&meteor>=0&&meteor<1300){
   const k=meteor/1300,x=w*.78-k*w*.25,y=safeTop*.72+k*70;ctx.globalAlpha=Math.sin(k*Math.PI)*.32;ctx.strokeStyle='#d3deea';ctx.lineWidth=.9;ctx.beginPath();ctx.moveTo(x,y);ctx.lineTo(x+26,y-9);ctx.stroke();
  }
  particles=particles.filter(p=>t-p.start<p.duration);
@@ -184,6 +224,7 @@ function tick(t){
  raf=0;if(!active)return;
  const elapsed=last?t-last:16,dt=clamp(elapsed/1000,.001,.25);last=t;
  if(elapsed>32)lowFrames++;else lowFrames=Math.max(0,lowFrames-1);if(lowFrames>40)slow=true;
+ if(quality==='layered'&&lowFrames>6&&t-entered>1500&&!gesture&&!selected)compositeEnvironment();
  if(!gesture&&Math.abs(velocity)>.2){const decay=Math.exp(-4.7*dt);pan+=velocity*(1-decay)/4.7;velocity*=decay;}else if(!gesture)velocity=0;
  const livePointer=pointer.until>t&&!selected;
  tilt.x+=((livePointer?(pointer.x/w-.5)*2:0)-tilt.x)*(1-Math.exp(-dt*5));
@@ -198,9 +239,16 @@ function tick(t){
  setPlane('--sky-near-x',-tilt.x*Math.min(14,w*.012)-drift*2);setPlane('--sky-near-y',-tilt.y*5);
  trace=trace.filter(p=>t-p.t<950);paint(t,dt);frameCount++;fpsFrames++;
  if(t-lastFps>1000){fps=fpsFrames*1000/(t-(lastFps||t-1000));fpsFrames=0;lastFps=t;}
- if(moving()&&ctx)raf=requestAnimationFrame(tick);
+ const settling=Math.abs(velocity)>.2||Math.abs(tilt.x)+Math.abs(tilt.y)>.004||Math.abs(focusDepth-(selected?1:0))>.002;
+ const animating=gesture||livePointer||settling||trace.length||particles.length||t-meteorAt<1300||t-entered<2400;
+ if(moving()&&ctx&&animating)raf=requestAnimationFrame(tick);
+ else scheduleAmbient();
 }
-function requestFrame(){if(active&&!raf)raf=requestAnimationFrame(tick);}
+function requestFrame(){if(active&&!raf){last=0;lastFps=performance.now();fpsFrames=0;fps=0;raf=requestAnimationFrame(tick);}}
+function scheduleAmbient(){
+ if(ambientTimer||!active||!moving()||!ctx)return;
+ ambientTimer=setTimeout(()=>{ambientTimer=0;if(active&&moving()&&!selected){meteorAt=performance.now();requestFrame();}scheduleAmbient();},23000+seed(frameCount+8)*8000);
+}
 async function load(){
  if(records.length)return;
  if(loading)return loading;
@@ -209,11 +257,12 @@ async function load(){
   const ids=new Set();
   for(const record of data.entries){if(!record.id||ids.has(record.id)||typeof record.body!=='string'||!Number.isFinite(record.position?.x)||!Number.isFinite(record.position?.y))throw Error('Invalid star record');ids.add(record.id);}
   records=data.entries;
-  for(const record of records){
+  for(const [index,record] of records.entries()){
    if(!record.body)continue;
    const b=document.createElement('button');b.type='button';b.className='library-star-target';b.dataset.starId=record.id;
    b.setAttribute('aria-label','星光：'+record.body.slice(0,22)+(record.body.length>22?'…':''));
-   const fallback=document.createElement('span');fallback.className='library-star-fallback';fallback.textContent='✦';fallback.setAttribute('aria-hidden','true');b.append(fallback);
+   b.style.setProperty('--star-color',record.color);b.style.setProperty('--star-size',(2.5+record.position.depth*1.2).toFixed(2)+'px');b.style.setProperty('--star-cycle',(12+seed(index+93)*15).toFixed(2)+'s');b.style.setProperty('--star-phase',(-seed(index+34)*27).toFixed(2)+'s');
+   const fallback=document.createElement('span');fallback.className='library-star-fallback';fallback.setAttribute('aria-hidden','true');b.append(fallback);
    b.addEventListener('click',()=>openRecord(record));b.addEventListener('pointerenter',()=>{hoverId=record.id;requestFrame();});b.addEventListener('pointerleave',()=>{hoverId=null;requestFrame();});b.addEventListener('focus',()=>{hoverId=record.id;requestFrame();});b.addEventListener('blur',()=>{hoverId=null;requestFrame();});
    buttons.set(record.id,b);field.append(b);
   }
@@ -224,7 +273,8 @@ async function load(){
 function sync(){
  const next=live();active=next;root.dataset.active=String(next);root.dataset.reduced=String(!moving());
  dialog.dataset.libraryActive=String(next);
- if(!next){if(raf)cancelAnimationFrame(raf);raf=0;gesture=null;velocity=0;trace=[];return;}
+ if(!next){if(raf)cancelAnimationFrame(raf);raf=0;clearTimeout(ambientTimer);ambientTimer=0;gesture=null;velocity=0;trace=[];return;}
+ if(!moving()){clearTimeout(ambientTimer);ambientTimer=0;}
  if(!records.length&&root.dataset.state!=='error')load();measure();last=0;requestFrame();
 }
 function touchPoint(x,y){
@@ -261,7 +311,7 @@ field.addEventListener('keydown',event=>{
  const visible=[...buttons.values()].filter(b=>!b.hidden);visible[Math.floor(visible.length/2)]?.focus({preventScroll:true});requestFrame();
 });
 root.addEventListener('click',event=>{
- if(selected&&!event.target.closest('.library-reader,.library-footer,.library-star-target'))closeReader();
+ if(selected&&!event.target.closest('.library-reading-body,.library-reading-source,.library-reader button,.library-footer,.library-star-target'))closeReader();
 });
 closeButton.addEventListener('click',()=>closeReader());
 dialog.addEventListener('cancel',event=>{if(selected){event.preventDefault();closeReader();}});
@@ -272,8 +322,8 @@ document.addEventListener('winter:cosmos-stage',event=>{if(event.detail.stage!==
 new MutationObserver(sync).observe(dialog,{attributes:true,attributeFilter:['open','data-motion']});
 new MutationObserver(sync).observe(document.body,{attributes:true,attributeFilter:['data-our-world-open']});
 document.addEventListener('visibilitychange',sync);window.addEventListener('resize',()=>{measure();requestFrame();},{passive:true});reduced.addEventListener('change',sync);
-window.addEventListener('pagehide',()=>{active=false;if(raf)cancelAnimationFrame(raf);raf=0;});window.addEventListener('pageshow',sync);
-window.WINTER_STAR_LIBRARY={diagnostics:()=>({active,render:root.dataset.render,state:root.dataset.state,entries:records.length,texts:records.filter(r=>r.body).length,visible:[...buttons].filter(([,b])=>!b.hidden).map(([id])=>id),read:[...read],selected:selected?.id||null,pan,canvas:[canvas.width,canvas.height],dpr,fps,frames:frameCount,paintMs,traceSamples:trace.length,returningDust:particles.length,pointer:trace.length?{x:pointer.x,y:pointer.y}:null,reduced:!moving()}),explore:delta=>{pan+=delta;requestFrame();}};
+window.addEventListener('pagehide',()=>{active=false;if(raf)cancelAnimationFrame(raf);raf=0;clearTimeout(ambientTimer);ambientTimer=0;});window.addEventListener('pageshow',sync);
+window.WINTER_STAR_LIBRARY={diagnostics:()=>({active,render:root.dataset.render,quality,canvasIdle:!raf,state:root.dataset.state,entries:records.length,texts:records.filter(r=>r.body).length,visible:[...buttons].filter(([,b])=>!b.hidden).map(([id])=>id),read:[...read],selected:selected?.id||null,pan,canvas:[canvas.width,canvas.height],dpr,fps,frames:frameCount,paintMs,traceSamples:trace.length,returningDust:particles.length,pointer:trace.length?{x:pointer.x,y:pointer.y}:null,reduced:!moving()}),explore:delta=>{pan+=delta;requestFrame();}};
 sync();
 // A review link opens this existing Cosmos chapter without changing the birthday unlock state.
 if(new URLSearchParams(location.search).get('preview')==='starlight'){
