@@ -16,7 +16,7 @@ signature, produces 7,711 Unicode characters and SHA-256:
 
 - Every fresh entry starts with a sealed paper envelope. The manuscript is
   loaded locally on first entry; its body stays hidden and inert until opened.
-- The custom SVG wax impression contains C, I, a heart, I and G. It is the only
+- The custom SVG wax impression reads “love u”, in lowercase italic lettering. It is the only
   opening control. The new component has no ribbon or bow interaction.
 - The seal lifts; the triangular flap rotates around its fold; the folded sheet
   rises from the envelope. The same article element then moves to its actual

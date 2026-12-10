@@ -8,7 +8,7 @@ Home's separate four-photo exhibition has been removed at the user's request. Th
 
 The former four-wish Cosmos stage is now the independent literary sky “未寄出的星光”. Its data, renderer and reading UI live in `star-library.json`, `star-library.js` and `star-library.css`. The original four wishes are preserved verbatim. Book attributions supplied by the user are recorded under `source.supplied` until independently verified; do not present those as verified citations. See `docs/STAR_LIBRARY.md` for the schema, lifecycle, checks and device limitations.
 
-Letter is now a fifth independent primary chapter after Our World, at **`#private-letter`**. Do not replace the birthday-gated **`#letter`** two-country memories route. The C / I / heart / I / G wax seal and measured paper-unfold interaction live in `private-letter.*`; the entire supplied 173-paragraph manuscript is in `assets/letters/finite-time.json`. Preserve it verbatim. See `docs/PRIVATE_LETTER.md` for lifecycle, source checksum and checks.
+Letter is now a fifth independent primary chapter after Our World, at **`#private-letter`**. Do not replace the birthday-gated **`#letter`** two-country memories route. The “love u” wax seal and measured paper-unfold interaction live in `private-letter.*`; the entire supplied 173-paragraph manuscript is in `assets/letters/finite-time.json`. Preserve it verbatim. See `docs/PRIVATE_LETTER.md` for lifecycle, source checksum and checks.
 
 **Canonical repository:** https://github.com/Capperrr/winter-birthday  
 **Production branch:** `main`  
