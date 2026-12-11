@@ -92,11 +92,21 @@ are not added to the website.
 
 ## Outstanding deployment/access verification
 
-At preparation time the environment has **no connected Cloudflare account or
-Cloudflare credential**. The authenticated accounts API returns 403 for missing
-credentials. A public `pages.dev` deployment, edge-runtime verification and
-mainland mobile-network tests are therefore still pending; a local build is
-not presented as an online deployment.
+The user connected the GitHub repository to the **winter-birthday** Pages
+project. The first deployment of `905be1a` succeeded as
+`b0a94596-13f1-4697-89f9-aabe210f8504`; its stable public address is
+<https://winter-birthday.pages.dev/>. Pushes to `feature/cloudflare-pages` now
+deploy automatically. Read the GitHub **Cloudflare Pages check run** for the
+current deployment SHA and immutable URL.
+
+Direct Cloudflare API credentials are still unavailable. Live checks are
+therefore essential: the first published build served the static site but
+returned 503 for audio despite passing Node adapter checks. The edge-native
+fetch is now explicitly bound to its global receiver; sanitised error-stage
+headers identify any remaining failure without exposing private upstream data.
+The cause and resolution must be verified on the actual deployed Worker.
+Full online media checks and mainland-network tests must be recorded separately
+from the passing local adapter tests.
 
 Cloudflare Free capacity is sufficient for the complete archive, but capacity
 does not guarantee mainland reachability. After deployment, test the actual

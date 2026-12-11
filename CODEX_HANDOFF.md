@@ -11,11 +11,17 @@ Do not merge main, remove photos/modules, or lower image/renderer quality.
 The branch localises the exact existing fonts and MediaPipe 1.2.3 dependencies,
 and adds Cloudflare Pages audio proxy/configuration with Vercel compatibility.
 See `docs/CLOUDFLARE_DEPLOYMENT.md` for verified checks and deployment settings.
-The environment currently has no Cloudflare account credential/connection;
-the accounts API returns 403 for missing credentials. **Cloudflare deployment
-and mainland-network verification remain pending.** Do not invent a pages.dev
-URL or describe the local Node adapter as a published site. Login/GitHub import
-must occur in the user's own Cloudflare account before online verification.
+The user has now connected the GitHub repository to the Cloudflare Pages
+project **winter-birthday**, using this feature branch. The first successful
+deployment is `b0a94596-13f1-4697-89f9-aabe210f8504` at `905be1a`; the public
+address is **https://winter-birthday.pages.dev/**. Pushes to this branch deploy
+automatically. Check the Cloudflare Pages GitHub check run for the deployed SHA
+and immutable URL. Direct Cloudflare API credentials remain unavailable, so use
+the GitHub build record and real HTTPS checks. The first online smoke check
+found audio proxy 503s despite a successful build; edge-runtime compatibility
+and live audio verification must be completed before claiming full readiness.
+Mainland-network verification is still pending. Do not present Cloud browser
+tests as tests on a physical iPad or a mainland cellular network.
 
 ## Current preview work — 2026-12-07
 

@@ -5,6 +5,23 @@ const {join} = require('node:path');
 const modulePromise = import('../dist/_worker.js');
 const request = (name, options) => new Request('https://winter.example/api/' + name, options);
 
+test('the default fetch retains its native global receiver in the edge runtime', async () => {
+  const {createMediaHandler} = await modulePromise;
+  const original = globalThis.fetch;
+  let handler;
+  try {
+    globalThis.fetch = function () {
+      'use strict';
+      assert.equal(this, globalThis, 'Native edge fetch requires its global receiver');
+      return Promise.resolve(new Response('audio', {headers:{'Content-Type':'audio/mp4'}}));
+    };
+    handler = createMediaHandler();
+  } finally { globalThis.fetch = original; }
+  const response = await handler(request('gwen-voice'), {});
+  assert.equal(response.status, 200);
+  assert.equal(await response.text(), 'audio');
+});
+
 test('Pages media proxy preserves native seeking and never forwards credentials', async () => {
   const {createMediaHandler} = await modulePromise;
   let seen;

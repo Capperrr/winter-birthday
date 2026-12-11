@@ -11,7 +11,7 @@ const sources = new Map([
   }]
 ]);
 
-export function createMediaHandler(fetcher = globalThis.fetch) {
+export function createMediaHandler(fetcher = globalThis.fetch.bind(globalThis)) {
   return async function handle(request, env) {
     const source = sources.get(new URL(request.url).pathname);
     if (!source) return env.ASSETS.fetch(request);
@@ -28,13 +28,18 @@ export function createMediaHandler(fetcher = globalThis.fetch) {
     for (const name of ['Range', 'If-Range', 'If-None-Match']) {
       if (request.headers.has(name)) forwarded.set(name, request.headers.get(name));
     }
+    let stage = 'timeout-setup';
     try {
       // A fixed upstream, never an arbitrary URL, cookie or client credential.
+      const signal = AbortSignal.timeout(20000);
+      stage = 'upstream-fetch';
       const upstream = await fetcher(source.url, {
         method: request.method, headers: forwarded, redirect: 'error',
-        signal: AbortSignal.timeout(20000)
+        signal
       });
+      stage = 'upstream-status-' + upstream.status;
       if (![200, 206, 304, 416].includes(upstream.status)) throw new Error('Upstream unavailable');
+      stage = 'upstream-content-type';
       if ([200, 206].includes(upstream.status) &&
           !/^(audio\/|application\/octet-stream)/i.test(upstream.headers.get('Content-Type') || '')) {
         throw new Error('Unexpected media response');
@@ -43,12 +48,18 @@ export function createMediaHandler(fetcher = globalThis.fetch) {
                            'Accept-Ranges', 'ETag', 'Last-Modified', 'Content-Disposition']) {
         if (upstream.headers.has(name)) headers.set(name, upstream.headers.get(name));
       }
+      stage = 'response-stream';
       const body = request.method === 'HEAD' || upstream.status === 304 ? null : upstream.body;
       return new Response(body, {status: upstream.status, headers});
-    } catch {
+    } catch (error) {
       headers.set('Cache-Control', 'no-store');
       headers.set('Content-Type', 'application/json; charset=utf-8');
       headers.set('Retry-After', '30');
+      // Safe operational diagnostics; never expose an upstream body, credential or stack.
+      headers.set('X-Winter-Media-Stage', stage);
+      headers.set('X-Winter-Media-Error',
+        /illegal invocation/i.test(error?.message || '') ? 'receiver-binding' :
+        error?.name === 'TimeoutError' ? 'timeout' : 'unavailable');
       return new Response(JSON.stringify({error: '音频暂时无法加载，请稍后重试。'}),
                           {status: 503, headers});
     }
