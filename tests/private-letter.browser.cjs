@@ -36,7 +36,7 @@ const cases=(process.env.WINTER_CASES||(web?'landscape,portrait,split,phone':'de
    const bodyBox=await p.locator('#private-letter-body').boundingBox();assert.ok(bodyBox.x>=20&&bodyBox.x+bodyBox.width<=width-20);
    const font=await p.locator('#private-letter-body p').first().evaluate(e=>({size:parseFloat(getComputedStyle(e).fontSize),line:parseFloat(getComputedStyle(e).lineHeight)}));assert.ok(font.size>=17&&font.line>=font.size*2);
    const sheet=await p.locator('#private-letter-sheet').boundingBox();assert.ok(sheet.x>=0&&sheet.x+sheet.width<=width+1);
-   if(web&&touch)await p.keyboard.press('PageDown');else{await p.mouse.move(width*.54,height*.7);await p.mouse.wheel(0,960);}await p.waitForTimeout(850);assert.ok(await p.locator('#panel-private-letter').evaluate(e=>e.scrollTop)>80);await shot('body');
+   if(web&&touch)await p.keyboard.press('PageDown');else{await p.mouse.move(width*.54,height*.7);await p.mouse.wheel(0,960);}await p.waitForFunction(()=>document.querySelector('#panel-private-letter').scrollTop>80,undefined,{timeout:5000});await shot('body');
    if(!process.env.WINTER_SKIP_ATLAS){
     const before=await p.locator('#panel-private-letter').evaluate(e=>e.scrollTop);await tap('#tab-our-world');await p.waitForFunction(()=>WINTER_OUR_WORLD.diagnostics().phase==='open');
     assert.equal(await p.locator('.world-chapter-nav button').count(),5);await tap('[data-return-from-world]');await p.waitForFunction(()=>WINTER_OUR_WORLD.diagnostics().phase==='closed');

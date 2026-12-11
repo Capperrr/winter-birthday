@@ -60,11 +60,11 @@ async function getDetector(){
  if(detector)return detector;
  if(!loaded){
   loaded=(async()=>{
-   const base='https://cdn.jsdelivr.net/npm/@mediapipe/tasks-vision@1.2.3';
+   const base=new URL('assets/vendor/mediapipe/1.2.3',document.baseURI).href;
    const mp=await import(base+'/vision_bundle.mjs');
    const files=await mp.FilesetResolver.forVisionTasks(base+'/wasm');
    const options={baseOptions:{
-      modelAssetPath:'https://storage.googleapis.com/mediapipe-models/hand_landmarker/hand_landmarker/float16/1/hand_landmarker.task',
+      modelAssetPath:new URL('assets/vendor/mediapipe/models/hand_landmarker.float16-v1.task',document.baseURI).href,
       delegate:'GPU'
      },runningMode:'VIDEO',numHands:2,
      minHandDetectionConfidence:.5,minHandPresenceConfidence:.5,minTrackingConfidence:.5};
