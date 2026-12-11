@@ -1,5 +1,22 @@
 # WINTER / Codex handoff — use the current production code
 
+## Free hosting preparation — 2026-12-11
+
+The current hosting work is **`feature/cloudflare-pages` / PR #15**, stacked on
+`feature/our-world-integration` / PR #14 at `81585d4c3c7e568d70361e3125e9b563d60e0454`.
+The user prioritises mainland friends opening the complete site for free and
+does not own a domain. Keep Our World and the existing Vercel/Tencent deployments.
+Do not merge main, remove photos/modules, or lower image/renderer quality.
+
+The branch localises the exact existing fonts and MediaPipe 1.2.3 dependencies,
+and adds Cloudflare Pages audio proxy/configuration with Vercel compatibility.
+See `docs/CLOUDFLARE_DEPLOYMENT.md` for verified checks and deployment settings.
+The environment currently has no Cloudflare account credential/connection;
+the accounts API returns 403 for missing credentials. **Cloudflare deployment
+and mainland-network verification remain pending.** Do not invent a pages.dev
+URL or describe the local Node adapter as a published site. Login/GitHub import
+must occur in the user's own Cloudflare account before online verification.
+
 ## Current preview work — 2026-12-07
 
 The active user request continues `feature/our-world-integration` / PR #14. **Do not merge main or change production without the user's confirmation.** This current instruction overrides the historical production/merge workflow below. Keep the V17 Home flower engine, direct voice service, birthday interactions and Our World photo archive intact.
