@@ -85,7 +85,7 @@ function stopCamera(message){
  lastVideoTime=-1;pinchWas=false;stablePose='';poseFrames=0;poseFired=false;swipeStart=null;
  if(shell) shell.dataset.cakeHandReady='false';
  if(message)tell(message);
- else if(mode==='camera')tell('摄像头已关闭。随时可以重新开启，触摸仍可使用。');
+ else if(mode==='camera')tell(shell?.dataset.destination==='cake'&&$('cake-page')?.dataset.cakeState==='unlit'?'摄像头已关闭，已点亮的蜡烛会保留。可重新开启镜头继续。':'摄像头已关闭。随时可以重新开启，触摸仍可使用。');
 }
 async function startCamera(){
  if(gestureBusy||mode!=='camera')return;
@@ -122,14 +122,14 @@ async function startCamera(){
     frame=requestAnimationFrame(track);
   }catch(_){
     if(request!==cameraRequest)return;
-    stopCamera('手势识别暂不可用。请检查网络后重新开启镜头。');
+    stopCamera(/MicroMessenger/i.test(navigator.userAgent)?'微信未能载入手势识别。请点右上角「…」在系统浏览器打开，再开启镜头。':'手势识别暂不可用。请检查网络后重新开启镜头。');
     document.dispatchEvent(new CustomEvent('winter:hand-model-unavailable'));
   }
  }catch(err){
   if(request!==cameraRequest)return;
-  const msg=err?.name==='NotAllowedError'?'没有获得摄像头权限，请在浏览器设置里允许访问。':
+  const msg=err?.name==='NotAllowedError'?(/MicroMessenger/i.test(navigator.userAgent)?'微信尚未允许网页使用摄像头。请检查相机权限，或点右上角「…」在系统浏览器打开。':'没有获得摄像头权限，请在浏览器设置里允许访问。'):
    err?.name==='NotFoundError'?'设备上没有找到可用摄像头。':
-   '摄像头/识别模型加载失败，请检查网络，或继续使用触摸模式。';
+   /MicroMessenger/i.test(navigator.userAgent)?'微信当前未能开启摄像头或手势识别。请点右上角「…」在系统浏览器打开，再允许相机。':'摄像头或识别模型未载入，请检查相机权限与网络后重试。';
   stopCamera(msg);
  }finally{if(request===cameraRequest){gestureBusy=false;startButton.disabled=false}}
 }

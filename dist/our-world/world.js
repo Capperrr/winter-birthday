@@ -1,4 +1,5 @@
 import { createGlobeRenderer } from "./globe-renderer.js";
+import { bindGlobeGestures } from "./globe-input.js";
 export async function createOurWorld(
   root,
   { places, asset, onExit = () => {}, onLocationChange = () => {} },
@@ -85,6 +86,8 @@ export async function createOurWorld(
       keep = new Set(seen.map((x) => x.i));
     for (const [i, e] of pinEls)
       if (!keep.has(i)) {
+        // Keep the active touch's DOM target attached until the finger releases.
+        if (pointers.size) { e.style.visibility = 'hidden'; continue; }
         e.remove();
         pinEls.delete(i);
       }
@@ -95,14 +98,12 @@ export async function createOurWorld(
         e.className = "pin";
         e.setAttribute("aria-label", p.name);
         e.dataset.label = p.en;
-        e.onclick = () => {
-          if (index === i) arrive(i);
-          else select(i);
-        };
+        e.onclick = () => arrive(i);
         $("pins").append(e);
         pinEls.set(i, e);
       }
       e.classList.toggle("active", i === index);
+      e.style.visibility = '';
       e.style.left = 50 + v.x * sphereR * zoom * 100 + "%";
       e.style.top = 50 - v.y * sphereR * zoom * 100 + "%";
       e.style.opacity = i === index ? "1" : String(0.4 + 0.6 * v.z);
@@ -217,12 +218,11 @@ export async function createOurWorld(
       distance: Math.hypot(pts[0].x - pts[1].x, pts[0].y - pts[1].y),
     };
   }
-  globe.addEventListener("pointerdown", (e) => {
+  function beginDrag(e) {
     if (!isActive) return;
     lastInput = performance.now();
     velocityLon = velocityLat = 0;
     pointers.set(e.pointerId, { x: e.clientX, y: e.clientY });
-    globe.setPointerCapture(e.pointerId);
     if (pointers.size === 1) {
       drag = { x: e.clientX, y: e.clientY, lon: targetLon, lat: targetLat };
       lastPointer = { x: e.clientX, y: e.clientY, t: performance.now() };
@@ -237,8 +237,8 @@ export async function createOurWorld(
       lastPointer = null;
     }
     wake();
-  });
-  globe.addEventListener("pointermove", (e) => {
+  }
+  function moveDrag(e) {
     if (!pointers.has(e.pointerId)) return;
     const now = performance.now(),
       w = globe.clientWidth;
@@ -277,7 +277,7 @@ export async function createOurWorld(
     }
     dirty = true;
     wake();
-  });
+  }
   function release(e) {
     if (!pointers.has(e.pointerId)) return;
     pointers.delete(e.pointerId);
@@ -289,12 +289,13 @@ export async function createOurWorld(
     pinch = null;
     if (e.type !== "pointerup") velocityLon = velocityLat = 0;
     lastInput = performance.now();
+    dirty = true;
     wake();
   }
-  ["pointerup", "pointercancel", "lostpointercapture"].forEach((type) =>
-    globe.addEventListener(type, release),
-  );
-  globe.addEventListener(
+  const input = bindGlobeGestures($("instrument"), {
+    enabled: () => isActive && !sheetsOpen(), start:beginDrag, move:moveDrag, end:release
+  });
+  $("instrument").addEventListener(
     "wheel",
     (e) => {
       if (!isActive) return;
@@ -998,6 +999,7 @@ export async function createOurWorld(
       isActive = value;
       root.host.dataset.active = String(value);
       if (!value) {
+        input.cancel();
         ++flightToken;
         flying = false;
         $("field").classList.remove("flying");
@@ -1039,6 +1041,7 @@ export async function createOurWorld(
     }),
     dispose() {
       isActive = false;
+      input.dispose();
       cancelAnimationFrame(frameId);
       renderer.dispose();
       resizeObserver.disconnect();

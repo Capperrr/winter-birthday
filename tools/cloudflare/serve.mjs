@@ -10,6 +10,7 @@ import worker from '../../dist/_worker.js';
 
 const root = resolve(fileURLToPath(new URL('../../dist/', import.meta.url)));
 const port = Number(process.env.PORT || 4310);
+let failVoiceOnce = process.env.WINTER_VOICE_FAIL_ONCE === '1';
 const types = {'.html':'text/html; charset=utf-8', '.css':'text/css; charset=utf-8',
   '.js':'text/javascript; charset=utf-8', '.mjs':'text/javascript; charset=utf-8',
   '.json':'application/json', '.svg':'image/svg+xml', '.webp':'image/webp',
@@ -35,6 +36,13 @@ const env = {ASSETS: {async fetch(request) {
 }}};
 createServer(async (req, res) => {
   try {
+    // Opt-in local regression fixture. It is never included in the Pages Worker.
+    if (failVoiceOnce && req.url.startsWith('/api/gwen-voice')) {
+      failVoiceOnce = false;
+      res.writeHead(503, {'Content-Type':'application/json','Cache-Control':'no-store'});
+      res.end('{"error":"temporary local test failure"}');
+      return;
+    }
     const request = new Request(new URL(req.url, 'http://127.0.0.1:' + port),
                                 {method:req.method, headers:req.headers});
     const response = await worker.fetch(request, env);

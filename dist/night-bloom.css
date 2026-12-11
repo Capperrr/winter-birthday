@@ -1,4 +1,8 @@
 /* The site chrome sits over the unchanged V17 composition. */
+.winter-voice-player { display:block;position:fixed;width:1px;height:1px;opacity:0;pointer-events:none;left:0;bottom:0; }
+.winter-voice-tap { position:fixed;z-index:35;display:block;padding:0;border:0;background:transparent;cursor:pointer;touch-action:manipulation;-webkit-tap-highlight-color:transparent; }
+.winter-voice-tap[hidden] { display:none!important; }
+.winter-voice-tap:focus-visible { outline:1px solid #eee6cf;outline-offset:2px;border-radius:4px; }
 html:has(#main[data-page="home"]) { background: #000; }
 #main[data-page="home"] {
   --gallery-ink: #f5efe2;

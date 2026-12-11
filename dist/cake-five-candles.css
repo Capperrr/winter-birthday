@@ -1,4 +1,5 @@
 /* Five individual birthday wicks. Hidden until actual air-lighter collision. */
+.grand-blow-help{margin:16px 0 0;color:#52645c;font:400 14px/1.9 var(--cn-serif);}
 .cake-page .grand-candle-flame.candle-is-lit{
  opacity:1!important;
  scale:1!important;
@@ -63,6 +64,11 @@
 @media(max-width:760px),(max-aspect-ratio:4/5){
  .winter-candle-progress{left:15px;bottom:clamp(26px,5.2%,66px);padding:7px 10px}
 }
+@media(max-width:380px){.winter-candle-pinch-hint .winter-pinch-glyph{display:none}}
+@media(max-height:760px) and (max-width:760px){
+ .app-shell[data-destination='cake'] .winter-cake-camera-enable{top:calc(var(--gallery-header) + 5px);font-size:12px}
+ .winter-candle-pinch-hint .winter-pinch-glyph{display:none}
+}
 @media(prefers-reduced-motion:reduce){
  .winter-wick-spark{animation:none;opacity:0}
  .cake-page .grand-candle-flame.candle-is-lit{animation:none!important}
@@ -97,7 +103,8 @@
 }
 .winter-candle-pinch-hint[hidden]{display:none!important}
 .winter-candle-pinch-hint span:not(.winter-pinch-glyph){display:flex;flex-direction:column;gap:4px}
-.winter-candle-pinch-hint small{font-size:clamp(8px,.75vw,10px);font-weight:400;letter-spacing:.025em;color:#e6e8e6;opacity:.93}
+.winter-candle-pinch-hint b{font-weight:500;white-space:normal;font-size:13px;line-height:1.5}
+.winter-candle-pinch-hint small{white-space:normal;font:400 11px/1.6 var(--sans);letter-spacing:.025em;color:#e6e8e6;opacity:.93}
 .winter-candle-pinch-hint .winter-pinch-glyph{font-size:23px;line-height:1;color:#f9dca5}
 .cake-page[data-cake-state]:not([data-cake-state='unlit']) .winter-candle-pinch-hint{
  display:none!important;
@@ -105,7 +112,7 @@
 @media(max-width:760px),(max-aspect-ratio:4/5){
  .winter-candle-pinch-hint{max-width:min(250px,calc(100% - 30px));padding:8px 12px 9px;gap:6px;font-size:11px}
  .winter-candle-pinch-hint .winter-pinch-glyph{font-size:18px}
- .winter-candle-pinch-hint small{font-size:9px}
+ .winter-candle-pinch-hint small{font-size:11px}
 }
 @media(prefers-reduced-motion:reduce){
  .winter-candle-pinch-hint{transition:none!important;animation:none!important}

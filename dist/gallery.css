@@ -296,8 +296,7 @@ body { padding: 0; }
   .app-shell .glass-nav button::after { transition: none; }
 }
 
-/* Make the invitation the only initial interaction affordance near the cake. */
-.app-shell[data-destination="cake"]:not([data-cake-hand-ready="true"]) .winter-candle-pinch-hint { visibility: hidden; }
+/* Keep the step cue readable before permission, model loading and hand recognition. */
 .app-shell[data-destination="cake"] .winter-cake-camera-enable {
   min-height: 44px;
   border-radius: 3px;

@@ -90,7 +90,7 @@ manuscript and five-candle rules are covered by `npm test`. Browser reports go
 under `/workspace/artifacts/winter-cloudflare/` in the task environment; they
 are not added to the website.
 
-## Outstanding deployment/access verification
+## Online verification and remaining access checks
 
 The user connected the GitHub repository to the **winter-birthday** Pages
 project. The first deployment of `905be1a` succeeded as
@@ -109,9 +109,12 @@ reject all 3xx responses so no redirect destination is requested. Native fetch
 also retains its global receiver. Sanitised error-stage headers diagnose
 remaining failures without exposing private upstream data.
 See <https://developers.cloudflare.com/workers/runtime-apis/request/#redirect-handling>.
-The resolution must be verified on the actual deployed Worker.
-Full online media checks and mainland-network tests must be recorded separately
-from the passing local adapter tests.
+The fix at `be32014` was verified on deployment
+`9c73fae1-5a23-4bf3-a081-8e3aee09c930`: real HEAD 200, byte-range 206, and
+Chromium/WebKit playback, seeking, music ducking/recovery and uninterrupted
+recording across chapters. The recording remains outside the public repository.
+See `WECHAT_COMPATIBILITY.md` for subsequent iPhone touch-target fixes and the
+remaining in-app-browser and forced-failure verification limits.
 
 Cloudflare Free capacity is sufficient for the complete archive, but capacity
 does not guarantee mainland reachability. After deployment, test the actual
