@@ -101,10 +101,15 @@ current deployment SHA and immutable URL.
 
 Direct Cloudflare API credentials are still unavailable. Live checks are
 therefore essential: the first published build served the static site but
-returned 503 for audio despite passing Node adapter checks. The edge-native
-fetch is now explicitly bound to its global receiver; sanitised error-stage
-headers identify any remaining failure without exposing private upstream data.
-The cause and resolution must be verified on the actual deployed Worker.
+returned 503 for audio despite passing Node adapter checks. The actual cause is
+the `redirect: "error"` fetch option: Workers only enables it by default for
+compatibility dates on/after **2026-12-22**, or with `fetch_redirect_error`.
+This project uses 2026-12-01. Use the supported `manual` mode and explicitly
+reject all 3xx responses so no redirect destination is requested. Native fetch
+also retains its global receiver. Sanitised error-stage headers diagnose
+remaining failures without exposing private upstream data.
+See <https://developers.cloudflare.com/workers/runtime-apis/request/#redirect-handling>.
+The resolution must be verified on the actual deployed Worker.
 Full online media checks and mainland-network tests must be recorded separately
 from the passing local adapter tests.
 

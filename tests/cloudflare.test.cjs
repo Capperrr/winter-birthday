@@ -22,6 +22,21 @@ test('the default fetch retains its native global receiver in the edge runtime',
   assert.equal(await response.text(), 'audio');
 });
 
+test('compatible redirect handling rejects a redirect without requesting its destination', async () => {
+  const {createMediaHandler} = await modulePromise;
+  let calls = 0;
+  const handler = createMediaHandler(async (_url, options) => {
+    calls++;
+    assert.equal(options.redirect, 'manual');
+    return new Response(null, {status:302, headers:{Location:'https://other.example/private'}});
+  });
+  const response = await handler(request('gwen-voice'), {});
+  assert.equal(response.status, 503);
+  assert.equal(response.headers.get('X-Winter-Media-Stage'), 'upstream-status-302');
+  assert.equal(response.headers.get('Location'), null);
+  assert.equal(calls, 1);
+});
+
 test('Pages media proxy preserves native seeking and never forwards credentials', async () => {
   const {createMediaHandler} = await modulePromise;
   let seen;

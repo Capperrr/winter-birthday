@@ -34,7 +34,9 @@ export function createMediaHandler(fetcher = globalThis.fetch.bind(globalThis)) 
       const signal = AbortSignal.timeout(20000);
       stage = 'upstream-fetch';
       const upstream = await fetcher(source.url, {
-        method: request.method, headers: forwarded, redirect: 'error',
+        // Workers before 2026-12-22 need a flag for redirect:"error".
+        // Manual mode works across runtimes; the allowlist below rejects 3xx.
+        method: request.method, headers: forwarded, redirect: 'manual',
         signal
       });
       stage = 'upstream-status-' + upstream.status;
