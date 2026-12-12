@@ -28,7 +28,7 @@ pinchHint.className='winter-candle-pinch-hint';
 pinchHint.id='winter-candle-pinch-instructions';
 pinchHint.setAttribute('role','status');
 pinchHint.setAttribute('aria-live','polite');
-pinchHint.innerHTML='<span class="winter-pinch-glyph" aria-hidden="true">✧</span><span><b></b><small></small></span>';
+pinchHint.innerHTML='<span><b></b><small></small></span>';
 const hintTitle=pinchHint.querySelector('b'),hintDetail=pinchHint.querySelector('small');
 const cameraNote=$('winter-cake-camera-note');
 pinchHint.hidden=true;
@@ -65,7 +65,7 @@ function placeHint(){
  });
 }
 function updateHint(){
- const visible=current()&&page.dataset.sceneReady==='true'&&lit.size<5&&!held;
+ const visible=current()&&page.dataset.sceneReady==='true'&&lit.size<5;
  pinchHint.hidden=!visible;
  if(cameraNote)cameraNote.hidden=visible;
  if(visible){
@@ -77,9 +77,15 @@ function updateHint(){
   }else if(shell.dataset.cakeHandReady!=='true'){
    title=compact?'识别准备中':'正在准备手势识别';
    detail=compact?'让手保持入镜':'镜头已开启，稍等片刻；让整只手保持入镜';
+  }else if(!handVisible){
+   title='让整只手进入镜头';
+   detail='退远一点，让手完整入镜';
+  }else if(held){
+   title='捏住了，慢慢移动';
+   detail='让火焰碰到每根烛芯';
   }else{
-   title=lit.size?'已点亮 '+lit.size+' / 5，继续捏合':'在镜头前捏合拇指与食指';
-   detail=compact?'保持捏合，让火焰碰烛芯':'保持捏合，移动火焰碰到每根烛芯';
+   title='捏合拇指与食指';
+   detail='像轻轻捏住一粒盐';
   }
   // One readable cue, including permission/model errors, rather than two
   // overlapping status messages beside the camera button on a small phone.
@@ -101,12 +107,12 @@ function updateHint(){
 }
 const text=progress.querySelector('.winter-candle-count');
 const lit=new Set();
-let held=false,handName=null,releaseFrames=0,missedFrames=0;
+let held=false,handVisible=false,handName=null,releaseFrames=0,missedFrames=0;
 let base={x:0,y:0},tip={x:0,y:0},candidate=-1,dwellStart=0;
 let ignitionTime=0,lastWick=null,exitRequired=false,finished=false;
 const clock=()=>performance.now();
 const current=()=>shell.dataset.destination==='cake'&&!page.hidden && page.dataset.cakeState==='unlit';
-const canIgnite=()=>current()&&page.dataset.sceneReady==='true'&&shell.dataset.cakeCamera==='on'&&shell.dataset.cakeHandReady==='true'&&window.WINTER_GESTURES?.active===true;
+const canIgnite=()=>current()&&!$('winter-cake-guide')?.open&&page.dataset.sceneReady==='true'&&shell.dataset.cakeCamera==='on'&&shell.dataset.cakeHandReady==='true'&&window.WINTER_GESTURES?.active===true;
 const clearCandidate=()=>{candidate=-1;dwellStart=0;};
 function updateProgress(){
  text.textContent=lit.size+' / 5';
@@ -115,7 +121,7 @@ function updateProgress(){
  updateHint();
 }
 function reset(){
- lit.clear();finished=false;release();exitRequired=false;lastWick=null;ignitionTime=0;clearCandidate();
+ lit.clear();finished=false;handVisible=false;release();exitRequired=false;lastWick=null;ignitionTime=0;clearCandidate();
  for(const flame of [...flamesWide,...flamesTall])flame.classList.remove('candle-is-lit');
  updateProgress();
 }
@@ -217,6 +223,7 @@ function checkIgnition(view) {
 document.addEventListener('winter:hand-frame',event=>{
  if(!canIgnite()||finished)return;
  const hands=(event.detail?.hands||[]).filter(h=>h.visible);
+ if(handVisible!==Boolean(hands.length)){handVisible=Boolean(hands.length);updateHint();}
  if(!hands.length){
   if(held&&++missedFrames>9)release();
   return;
@@ -232,7 +239,8 @@ document.addEventListener('winter:hand-frame',event=>{
   if(++releaseFrames>=3)release();
  }
 });
-document.addEventListener('winter:camera-stopped',()=>{if(held)release()});
+document.addEventListener('winter:camera-stopped',()=>{handVisible=false;if(held)release();else updateHint()});
+document.addEventListener('winter:cake-guide-shown',()=>{handVisible=false;if(held)release();else updateHint()});
 document.addEventListener('winter:celebration-route',()=>reset());
 document.addEventListener('visibilitychange',()=>{if(document.hidden)release()});
 window.addEventListener('resize',()=>{if(held)release()},{passive:true});

@@ -33,6 +33,18 @@ camera/hand wick contacts remain mandatory. See `docs/WECHAT_COMPATIBILITY.md`:
 normal browser playback and native touch pass; forced 503 recovery still fails
 in the Linux WebKit test, and physical iPhone/WeChat verification is pending.
 
+## Clear birthday instructions and phone capture — 2026-12-12
+
+The user clarified that visitors did not know to pinch thumb/index in front of
+the camera, and reported photography returning instead. The current follow-up
+adds the first-visit lesson and persistent, live next-action cue in `cake-guide.*`
+and `cake-five-candles.*`. Keep the five real hand/wick contacts mandatory.
+The phone entry's controls are no longer clipped by the handwriting reveal or
+activated during the automatic scroll. Its shutter is labelled 拍照 and the
+separate 关闭相机 control sits above the phone. See `docs/CAKE_GUIDANCE.md` for
+the actual photographic-hand test, full-motion capture checks and device limits.
+Keep this work on the same Cloudflare feature branch / PR #15; no main merge.
+
 ## Current preview work — 2026-12-07
 
 The active user request continues `feature/our-world-integration` / PR #14. **Do not merge main or change production without the user's confirmation.** This current instruction overrides the historical production/merge workflow below. Keep the V17 Home flower engine, direct voice service, birthday interactions and Our World photo archive intact.

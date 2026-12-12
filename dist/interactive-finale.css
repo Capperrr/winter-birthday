@@ -99,6 +99,13 @@
 .finale-actions{display:flex;flex-wrap:wrap;justify-content:center;gap:12px;margin:20px auto}
 .finale-actions button{min-height:45px;padding:12px 19px;border:1px solid #987b7c;border-radius:25px;background:#fff7ed;color:#755659;font:11px/1.5 var(--cn-serif);cursor:pointer}
 .finale-actions #finale-home{background:#866176;color:white}
+.finale-phone-start:disabled{opacity:.55;cursor:wait}
+@media(max-width:760px){
+ .finale-actions{display:grid;grid-template-columns:1fr 1fr;max-width:370px;gap:12px}
+ .finale-actions #finale-phone-start{grid-column:1/-1;grid-row:1}
+ .finale-actions #finale-replay{grid-column:1;grid-row:2}
+ .finale-actions #finale-home{grid-column:2;grid-row:2}
+}
 .finale-confetti{position:fixed;inset:0;width:100vw;height:100vh;z-index:12;pointer-events:none}
 .finale-balloons{position:fixed;inset:0;pointer-events:none;overflow:hidden;z-index:11}
 .finale-balloon{position:absolute;left:var(--float-x);bottom:-25vh;width:clamp(26px,5vw,54px);height:clamp(37px,7vw,75px);border-radius:48% 52% 48% 50%;background:radial-gradient(circle at 32% 25%,#ffffffbf,transparent 24%),var(--float-color);box-shadow:inset -7px -9px 10px #311c2824,1px 4px 7px #755b6470;transform-origin:bottom center;animation:balloon-float var(--float-duration,7s) var(--float-delay,0s) linear forwards}
@@ -239,7 +246,7 @@
   margin: 26px auto 0;
   position: relative;
   z-index: 10;
-  animation: handwritten-note 1200ms 150ms cubic-bezier(.19,.75,.28,1) both;
 }
+.finale-surprise>.gwen-final-birthday{animation:handwritten-note 1200ms 150ms cubic-bezier(.19,.75,.28,1) both}
 @keyframes handwritten-note { from{clip-path:inset(0 100% 0 0);opacity:.1}to{clip-path:inset(0 0 0 0);opacity:1} }
-@media(prefers-reduced-motion:reduce) { .finale-newspaper::after,.finale-surprise,.finale-photo-whole { animation:none!important; } }
+@media(prefers-reduced-motion:reduce) { .finale-newspaper::after,.finale-surprise>.gwen-final-birthday,.finale-photo-whole { animation:none!important; } }

@@ -19,14 +19,15 @@
   <link rel="stylesheet" href="journey.css?v=journey-text-nav">
   <link rel="stylesheet" href="music.css?v=gentle-eight-1">
   <link rel="stylesheet" href="personal-album.css?v=living-gallery-20261122">
-  <link rel="stylesheet" href="interactive-finale.css?v=living-scenes-1">
+  <link rel="stylesheet" href="interactive-finale.css?v=phone-tap-1">
   <link rel="stylesheet" href="portrait-coverflow.css?v=coverflow-3d-20261118-2">
-  <link rel="stylesheet" href="gwen-handwriting-phone.css?v=living-scenes-1">
+  <link rel="stylesheet" href="gwen-handwriting-phone.css?v=phone-tap-1">
   <link rel="stylesheet" href="cosmos-chapter.css?v=cosmos-return-2">
-  <link rel="stylesheet" href="gesture-controls.css?v=gesture-01">
+  <link rel="stylesheet" href="gesture-controls.css?v=cake-guide-1">
+  <link rel="stylesheet" href="cake-guide.css?v=1">
   <link rel="stylesheet" href="winter-refinement.css?v=starlight-20261207-1">
   <link rel="stylesheet" href="living-water.css?v=depth-20261122">
-  <link rel="stylesheet" href="cake-five-candles.css?v=wechat-help-1">
+  <link rel="stylesheet" href="cake-five-candles.css?v=cake-guide-1">
   <link rel="stylesheet" href="journey-coverflow.css?v=about-journey">
   <link rel="stylesheet" href="journey-sticky-story.css?v=reading-path-1">
   <link rel="stylesheet" href="about-entry.css?v=reading-path-1">
@@ -41,15 +42,16 @@
   <script src="motion.js?v=living-scenes-1" defer></script>
   <script src="living-water.js?v=depth-20261122" defer></script>
   <script src="music.js?v=domestic-assets-1" defer></script>
-  <script src="interactive-finale.js?v=living-scenes-1" defer></script>
+  <script src="interactive-finale.js?v=phone-tap-1" defer></script>
   <script src="portrait-coverflow.js?v=ipad-touch-20261118" defer></script>
   <script src="about-entry.js?v=reading-path-1" defer></script>
-  <script src="gwen-handwriting-phone.js?v=living-scenes-1" defer></script>
+  <script src="gwen-handwriting-phone.js?v=phone-tap-1" defer></script>
   <script src="cosmos-chapter.js?v=cosmos-return-2" defer></script>
   <script src="cosmos-glass-album.js?v=living-gallery-20261122-2" defer></script>
-  <script src="gesture-controls.js?v=wechat-help-1" defer></script>
+  <script src="gesture-controls.js?v=cake-guide-1" defer></script>
   <script src="creator-studio.js?v=wechat-help-1" defer></script>
-  <script src="cake-five-candles.js?v=wechat-help-1" defer></script>
+  <script src="cake-five-candles.js?v=cake-guide-1" defer></script>
+  <script src="cake-guide.js?v=1" defer></script>
   <script src="ambient.js?v=starlight-20261207-1" defer></script>
   <link rel="stylesheet" href="cinematic-scenes.css?v=winter-world-1">
   <script src="cinematic-scenes.js?v=winter-world-1" defer></script>
@@ -453,6 +455,7 @@
   <canvas id="finale-confetti" class="finale-confetti" aria-hidden="true"></canvas>
 </section>
 <dialog id="winter-phone-dialog" class="winter-phone-dialog" aria-labelledby="winter-phone-title" aria-modal="true">
+ <button id="winter-phone-close" type="button" aria-label="关闭相机，返回生日页">关闭相机 <span aria-hidden="true">×</span></button>
  <div class="winter-phone-stage">
   <h2 id="winter-phone-title" class="sr-only">拿起手机，拍下生日照片并生成锁屏</h2>
   <div class="winter-phone-shell" id="winter-phone-shell" data-mode="camera">
@@ -466,8 +469,8 @@
           <div class="winter-camera-reticle" aria-hidden="true"><span></span><span></span><span></span><span></span></div>
           <div class="winter-camera-photo-caption">我很荣幸，能够参与你的25岁。</div>
         </div>
-        <div class="winter-camera-controls"><span>PHOTO</span><button id="winter-shutter" type="button" aria-label="按下快门，拍摄生日合照"><span></span></button><span>1×</span></div>
-        <p class="winter-camera-hint">轻点白色快门，留住这一刻</p>
+        <div class="winter-camera-controls"><span>PHOTO</span><button id="winter-shutter" type="button" aria-label="拍照，生成生日合照锁屏"><span class="winter-shutter-disc" aria-hidden="true"></span><strong class="winter-shutter-label" aria-hidden="true">拍照</strong></button><span>1×</span></div>
+        <p class="winter-camera-hint" id="winter-camera-hint" role="status">轻点“拍照”，留住这一刻</p>
       </div>
       <div class="winter-phone-lockscreen" id="winter-phone-lockscreen" hidden>
         <img class="winter-lock-wallpaper" id="winter-lock-wallpaper" alt="刚才拍摄的生日壁纸">
@@ -492,7 +495,6 @@
   <div class="winter-phone-tools">
     <button id="winter-phone-reset" type="button" hidden>重拍 ↺</button>
     <a id="winter-wallpaper-save" href="#" download="WINTER-25-wallpaper.png" hidden>存为壁纸 <span aria-hidden="true">↓</span></a>
-    <button id="winter-phone-close" type="button" aria-label="关闭手机，返回生日页">返回 ×</button>
   </div>
  </div>
 </dialog>
@@ -649,6 +651,7 @@
 
   <!-- Gesture control stays optional; camera access occurs ONLY after a direct tap. -->
   <aside id="winter-gesture-dock" class="gesture-dock" data-mode="touch" data-camera="off" aria-label="WINTER 手势交互控制">
+    <button type="button" id="winter-cake-help" class="cake-help-open" aria-haspopup="dialog" aria-controls="winter-cake-guide" hidden>点火方法</button>
     <button type="button" id="winter-gesture-toggle" class="gesture-launch" aria-expanded="false" aria-controls="winter-gesture-panel" aria-label="切换触摸与隔空手势">✋<span class="gesture-live-indicator" aria-hidden="true"></span></button>
     <div id="winter-gesture-panel" class="gesture-panel" hidden>
       <header class="gesture-panel-head"><span>交互方式</span><button type="button" id="winter-gesture-minimise" aria-label="收起手势面板">×</button></header>
@@ -668,6 +671,29 @@
     </div>
     <div id="winter-gesture-cursor" class="gesture-air-cursor" aria-hidden="true" hidden><span>✦</span></div>
   </aside>
+  <dialog id="winter-cake-guide" class="cake-guide" aria-labelledby="cake-guide-title" aria-describedby="cake-guide-intro">
+    <button type="button" id="cake-guide-close" class="cake-guide-close" aria-label="关闭点火方法">×</button>
+    <p class="cake-guide-eyebrow">点火小提示</p>
+    <h2 id="cake-guide-title" tabindex="-1">捏合手指，点亮蜡烛。</h2>
+    <p id="cake-guide-intro">在镜头前，用拇指和食指完成这个小动作。</p>
+    <svg class="cake-guide-hand" viewBox="0 0 220 112" role="img" aria-label="食指向下、拇指向上，轻轻捏在一起">
+      <g fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+        <path class="cake-guide-index" d="M167 38c-18 0-32-12-50-15-24-4-49 3-51 20-1 9 8 13 16 6 8-9 19-12 31-6l23 14"/>
+        <path class="cake-guide-thumb" d="M167 94c-20 0-35-12-49-17L80 67c-9-2-14-8-12-14 3-5 11-5 19-2l32 10"/>
+        <path d="M164 38c11-2 20 1 28 7m-58 15 16 2m-12 12 16 2"/>
+      </g>
+      <circle class="cake-guide-contact" cx="70" cy="50" r="10" fill="none" stroke="#b99560" stroke-width="1.6"/>
+      <g fill="currentColor" font-size="12" font-family="system-ui,sans-serif"><text x="23" y="30">食指</text><text x="23" y="85">拇指</text></g>
+    </svg>
+    <ol class="cake-guide-steps">
+      <li><span aria-hidden="true">01</span><div><strong>让整只手进入镜头</strong><p>放稳手机，退远一点，在小窗里看见自己的手。</p></div></li>
+      <li><span aria-hidden="true">02</span><div><strong>拇指与食指捏在一起</strong><p>像捏住一粒盐，拿起画面里的打火机。</p></div></li>
+      <li><span aria-hidden="true">03</span><div><strong>保持捏合，移动火焰</strong><p>碰到一根烛芯，稍停一下，再去点下一根。</p></div></li>
+    </ol>
+    <p class="cake-guide-finish">点亮五根蜡烛后，就可以许愿吹灭了。</p>
+    <button type="button" id="cake-guide-start" class="cake-guide-start">开启镜头，开始点火</button>
+    <button type="button" id="cake-guide-later" class="cake-guide-later">先看看蛋糕</button>
+  </dialog>
   <dialog id="winter-our-world-dialog" class="our-world-dialog" aria-label="Our World · 我们的地球旅行册">
     <section id="panel-our-world" class="our-world-chapter" role="tabpanel" aria-labelledby="tab-our-world">
     <header class="world-section-header" tabindex="-1" aria-label="Our World · 一起看世界的主导航">

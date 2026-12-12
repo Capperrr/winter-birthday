@@ -21,8 +21,8 @@
 .winter-candle-progress{
  position:absolute;
  z-index:12;
- bottom:clamp(35px,7.8%,92px);
- left:clamp(20px,5.4%,86px);
+ bottom:calc(max(16px,env(safe-area-inset-bottom)) + 8px);
+ left:calc(max(12px,env(safe-area-inset-left)) + 208px);
  padding:8px 11px;
  border:1px solid rgba(255,249,229,.27);
  border-radius:28px;
@@ -61,21 +61,17 @@
  30%{scale:1.8;opacity:1}
  100%{scale:.3;opacity:0}
 }
-@media(max-width:760px),(max-aspect-ratio:4/5){
- .winter-candle-progress{left:15px;bottom:clamp(26px,5.2%,66px);padding:7px 10px}
-}
-@media(max-width:380px){.winter-candle-pinch-hint .winter-pinch-glyph{display:none}}
+@media(max-width:760px),(max-aspect-ratio:4/5){.winter-candle-progress{padding:7px 10px}}
+@media(max-width:600px){.winter-candle-progress{bottom:calc(max(12px,env(safe-area-inset-bottom)) + 8px)}}
 @media(max-height:760px) and (max-width:760px){
  .app-shell[data-destination='cake'] .winter-cake-camera-enable{top:calc(var(--gallery-header) + 5px);font-size:12px}
- .winter-candle-pinch-hint .winter-pinch-glyph{display:none}
 }
 @media(prefers-reduced-motion:reduce){
  .winter-wick-spark{animation:none;opacity:0}
  .cake-page .grand-candle-flame.candle-is-lit{animation:none!important}
 }
 
-/* Five-wick AR gesture cue — anchored above the candle flames by JS.
-   Bottom edge never touches any wick; disappears once pinching/lighting starts. */
+/* Keep the next physical action visible above the real candle wicks. */
 .winter-candle-pinch-hint{
  position:absolute;
  z-index:10;
@@ -102,16 +98,14 @@
  text-shadow:0 1px 5px rgba(0,13,28,.65);
 }
 .winter-candle-pinch-hint[hidden]{display:none!important}
-.winter-candle-pinch-hint span:not(.winter-pinch-glyph){display:flex;flex-direction:column;gap:4px}
+.winter-candle-pinch-hint span{display:flex;flex-direction:column;gap:4px}
 .winter-candle-pinch-hint b{font-weight:500;white-space:normal;font-size:13px;line-height:1.5}
 .winter-candle-pinch-hint small{white-space:normal;font:400 11px/1.6 var(--sans);letter-spacing:.025em;color:#e6e8e6;opacity:.93}
-.winter-candle-pinch-hint .winter-pinch-glyph{font-size:23px;line-height:1;color:#f9dca5}
 .cake-page[data-cake-state]:not([data-cake-state='unlit']) .winter-candle-pinch-hint{
  display:none!important;
 }
 @media(max-width:760px),(max-aspect-ratio:4/5){
  .winter-candle-pinch-hint{max-width:min(250px,calc(100% - 30px));padding:8px 12px 9px;gap:6px;font-size:11px}
- .winter-candle-pinch-hint .winter-pinch-glyph{font-size:18px}
  .winter-candle-pinch-hint small{font-size:11px}
 }
 @media(prefers-reduced-motion:reduce){

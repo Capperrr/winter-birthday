@@ -32,7 +32,8 @@ function harness(camera=true, aspect='wide'){
   shell.dataset.destination='cake';shell.dataset.cakeCamera=camera?'on':'off';
   shell.dataset.cakeHandReady=camera?'true':'false';
   anchor.getBoundingClientRect=()=>({left:11,top:11,width:2,height:2});
-  const elements={'cake-page':page,'main':shell,'grand-lighter':lighter,'lighter-flame-anchor':anchor,'cake-art-slot':plane};
+  const guide=box();guide.open=false;
+  const elements={'cake-page':page,'main':shell,'grand-lighter':lighter,'lighter-flame-anchor':anchor,'cake-art-slot':plane,'winter-cake-guide':guide};
   const document={
     hidden:false,getElementById:id=>elements[id],
     createElement:()=>box(),
@@ -50,7 +51,7 @@ function harness(camera=true, aspect='wide'){
     const [x,y] = (aspect === 'wide' ? desktop : portrait)[wick];
     for(let i=0;i<frames;i++)send(x / canvasWidth * 1000, y / canvasWidth * 1000);
   };
-  return {send,hold,page,shell,wide,tall,window, stop: () => {
+  return {send,hold,page,shell,wide,tall,window,guide, stop: () => {
     shell.dataset.cakeCamera = 'off';
     window.WINTER_GESTURES.active = false;
     document.dispatchEvent(new Event('winter:camera-stopped'));
@@ -79,6 +80,10 @@ test('artwork readiness gates ignition even when a camera is live', () => {
  a.page.dataset.sceneReady = 'false';
  a.hold(0);
  assert.equal(a.count, 0);
+});
+test('reading the gesture demonstration cannot accidentally ignite a candle',()=>{
+ const a=harness();a.guide.open=true;a.hold(0,30);assert.equal(a.count,0);
+ a.guide.open=false;a.hold(0,20);assert.equal(a.count,1);
 });
 test('portrait wick geometry and camera restart preserve partial progress', () => {
  const a = harness(true, 'portrait');

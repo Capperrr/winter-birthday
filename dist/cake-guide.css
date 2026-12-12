@@ -1,0 +1,33 @@
+.cake-help-open{pointer-events:auto;min-height:44px;padding:0 16px;border:1px solid #d6cdb3a8;border-radius:24px;background:#f8f2eae8;color:#344c4a;font:500 12px/1.5 var(--sans);box-shadow:0 5px 18px #10292330}
+.cake-help-open[hidden]{display:none!important}
+.gesture-dock[data-cake-locked='true']{display:flex;gap:8px;align-items:center}
+.gesture-dock[data-cake-locked='true'] .gesture-launch{width:92px;border-radius:24px;font-size:0}
+.gesture-dock[data-cake-locked='true'] .gesture-launch::after{content:'镜头设置';font:400 12px/1.5 var(--sans)}
+.cake-guide{position:fixed;inset:0;width:min(460px,calc(100vw - 28px));max-width:none;max-height:calc(100dvh - 28px);margin:auto;padding:30px 30px 16px;overflow:auto;overscroll-behavior:contain;border:1px solid #ede4d4;border-radius:12px;background:#f5f0e5;color:#2d424d;box-shadow:0 20px 90px #07142370}
+.cake-guide::backdrop{background:#0819278c;backdrop-filter:blur(2px);-webkit-backdrop-filter:blur(2px)}
+.cake-guide[open]{animation:cake-guide-enter 260ms ease both}
+.cake-guide-close{position:absolute;right:8px;top:8px;display:grid;place-items:center;width:44px;height:44px;padding:0;border:0;background:transparent;color:#53636a;font:300 26px/1 var(--sans);cursor:pointer}
+.cake-guide-eyebrow{margin:0 0 8px;color:#7a796f;font:400 11px/1.5 var(--sans);letter-spacing:.15em}
+.cake-guide h2{margin:0 26px 8px 0;color:#263f4d;font:500 clamp(20px,4.7vw,25px)/1.6 var(--cn-serif)}
+.cake-guide h2:focus{outline:none}
+#cake-guide-intro{margin:0;font:400 12px/1.8 var(--sans);color:#68716f}
+.cake-guide-hand{display:block;width:190px;height:91px;max-width:100%;margin:9px auto 6px;color:#506974;overflow:visible}
+.cake-guide-index{animation:cake-pinch-index 3.4s ease-in-out infinite;transform-box:view-box}
+.cake-guide-thumb{animation:cake-pinch-thumb 3.4s ease-in-out infinite;transform-box:view-box}
+.cake-guide-contact{animation:cake-pinch-contact 3.4s ease-in-out infinite}
+.cake-guide-steps{display:grid;gap:14px;margin:8px 0 16px;padding:0;list-style:none}
+.cake-guide-steps li{display:grid;grid-template-columns:24px 1fr;gap:11px}
+.cake-guide-steps li>span{padding-top:3px;color:#a58b65;font:400 11px/1.8 var(--sans);letter-spacing:.04em}
+.cake-guide-steps strong{display:block;font:500 14px/1.6 var(--sans);color:#2a414b}
+.cake-guide-steps p{margin:3px 0 0;font:400 12px/1.8 var(--sans);color:#65716f}
+.cake-guide-finish{margin:0 0 17px;padding-top:13px;border-top:1px solid #d7d2c6;font:400 11px/1.8 var(--sans);color:#797c72}
+.cake-guide-start{display:block;width:100%;min-height:48px;padding:12px;border:1px solid #284653;border-radius:5px;background:#284653;color:#fff5df;font:500 13px/1.6 var(--sans);cursor:pointer;touch-action:manipulation}
+.cake-guide-later{display:block;width:100%;min-height:44px;margin-top:3px;border:0;background:transparent;color:#6d7976;font:400 12px/1.5 var(--sans);cursor:pointer;touch-action:manipulation}
+.cake-guide-start:active,.cake-help-open:active{transform:scale(.97)}
+.cake-guide button:focus-visible,.cake-help-open:focus-visible{outline:2px solid #b19265;outline-offset:3px}
+@keyframes cake-guide-enter{from{opacity:0;translate:0 10px}to{opacity:1;translate:0 0}}
+@keyframes cake-pinch-index{0%,18%,100%{transform:translateY(-3px)}45%,75%{transform:translateY(5px)}}
+@keyframes cake-pinch-thumb{0%,18%,100%{transform:translateY(3px)}45%,75%{transform:translateY(-3px)}}
+@keyframes cake-pinch-contact{0%,20%,95%,100%{opacity:.08}45%,75%{opacity:1}}
+@media(max-height:650px){.cake-guide{padding-top:20px}.cake-guide-hand{height:62px;margin:4px auto}.cake-guide-steps{gap:9px}.cake-guide-steps p{line-height:1.6}}
+@media(prefers-reduced-motion:reduce){.cake-guide[open],.cake-guide-hand *{animation:none!important}.cake-guide-index{transform:translateY(5px)}.cake-guide-thumb{transform:translateY(-3px)}.cake-guide-start:active,.cake-help-open:active{transform:none}}

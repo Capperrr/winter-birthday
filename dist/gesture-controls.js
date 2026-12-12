@@ -29,6 +29,7 @@ function relocate(){
  dock.classList.toggle('gesture-visible',visible);
  const cakeLocked=shell?.dataset.destination==='cake' && $('cake-page')?.dataset.cakeState==='unlit';
  dock.dataset.cakeLocked=String(cakeLocked);
+ toggle.setAttribute('aria-label',cakeLocked?'镜头设置':'切换触摸与隔空手势');
  touchButton.disabled=Boolean(cakeLocked);
  if(cakeLocked&&mode!=='camera')selectMode('camera');
 }
@@ -47,7 +48,9 @@ function selectMode(next){
  touchButton.setAttribute('aria-pressed',String(next==='touch'));
  airButton.setAttribute('aria-pressed',String(next==='camera'));
  cameraTools.hidden=next!=='camera';
- instructions.textContent='';
+ const cakeLocked=shell?.dataset.destination==='cake' && $('cake-page')?.dataset.cakeState==='unlit';
+ instructions.hidden=!cakeLocked;
+ instructions.textContent=cakeLocked?'把整只手放进镜头，捏合拇指和食指。保持捏合，移动火焰碰到每根烛芯，稍停一下。':'';
  if(next==='touch'){
   // Keep the optional preview until the candles are blown out.
   if(shell?.dataset.destination==='cake' && shell.dataset.cakeTouchUnlocked==='true' && stream){if(frame){cancelAnimationFrame(frame);frame=0;}cursor.hidden=true;}
@@ -211,6 +214,7 @@ function track(t){
  if(!stream || mode!=='camera'){frame=0;return}
  frame=requestAnimationFrame(track);
  if(document.getElementById('winter-our-world-dialog')?.open)return;
+ if(document.getElementById('winter-cake-guide')?.open)return;
  if(t-lastDetect<85 || video.readyState<2 || video.currentTime===lastVideoTime)return;
  lastDetect=t;lastVideoTime=video.currentTime;
  let result;
