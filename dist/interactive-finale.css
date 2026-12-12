@@ -248,5 +248,6 @@
   z-index: 10;
 }
 .finale-surprise>.gwen-final-birthday{animation:handwritten-note 1200ms 150ms cubic-bezier(.19,.75,.28,1) both}
+.app-shell[data-motion='off'] .finale-surprise>.gwen-final-birthday{animation:none!important}
 @keyframes handwritten-note { from{clip-path:inset(0 100% 0 0);opacity:.1}to{clip-path:inset(0 0 0 0);opacity:1} }
 @media(prefers-reduced-motion:reduce) { .finale-newspaper::after,.finale-surprise>.gwen-final-birthday,.finale-photo-whole { animation:none!important; } }
