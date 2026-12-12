@@ -150,8 +150,8 @@
 }
 .app-shell[data-film-scene="cake"] :is(.winter-candle-pinch-hint,.winter-candle-pinch-hint small,.winter-cake-camera-note) {
   color: #fff8e6;
-  font-size: .84rem;
 }
+.app-shell[data-film-scene="cake"] .winter-cake-camera-note { font-size: .84rem; }
 .app-shell[data-film-scene="letter"] :is(.country-name,.letter-lake figcaption,.letter-page-header .page-eyebrow) { font-size: .86rem; }
 .app-shell[data-film-scene="letter"] :is(.memory-place,.memory-note-counter) { color: #3b524a; font-size: .88rem; }
 .app-shell[data-film-scene="letter"] .memory-letter-text {

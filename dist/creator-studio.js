@@ -133,7 +133,7 @@
   }
   if(!api?.enableCamera){label.textContent='当前浏览器不支持摄像头手势识别';return}
   btn.disabled=true;label.textContent='正在申请摄像头权限…';
-  try{await api.enableCamera();if(source==='cake'&&!api.active)label.textContent='摄像头未能开启，请检查权限后重试'}catch(_){label.textContent='摄像头未能开启，请检查权限后重试'}
+  try{await api.enableCamera();if(source==='cake'&&!api.active)label.textContent=$('winter-gesture-status')?.textContent||'摄像头未能开启，请检查权限后重试'}catch(_){label.textContent='摄像头未能开启，请检查权限后重试'}
   finally{btn.disabled=source==='cake' && cakePage.dataset.sceneReady!=='true'}
  }
  cakeEnable?.addEventListener('click',()=>activateCamera('cake'));
@@ -245,7 +245,7 @@
    if(window.WINTER_GESTURES?.active)window.WINTER_GESTURES.stop('已离开创作页面，摄像头自动关闭');
  });
  document.addEventListener('winter:hand-model-unavailable',()=>{
-  if (activeCake()) cakeNote.textContent='识别未就绪，检查网络后重新开启摄像头';
+  if (activeCake()) cakeNote.textContent=$('winter-gesture-status')?.textContent||'识别未就绪，检查网络后重新开启摄像头';
   else creatorStatus.textContent='隔空识别未就绪，仍可触摸画画。';
  });
  document.addEventListener('visibilitychange',()=>{if(document.hidden)stopFinger()});

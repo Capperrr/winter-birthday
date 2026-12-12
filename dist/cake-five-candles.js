@@ -25,8 +25,12 @@ page.appendChild(progress);
 // This is an air-camera pinch cue; it never receives taps or blocks the tool.
 const pinchHint=document.createElement('div');
 pinchHint.className='winter-candle-pinch-hint';
-pinchHint.setAttribute('aria-hidden','true');
-pinchHint.innerHTML='<span class="winter-pinch-glyph" aria-hidden="true">✧</span><span>手指在此处捏合即可<small>开启镜头后，捏合手指移动打火机</small></span>';
+pinchHint.id='winter-candle-pinch-instructions';
+pinchHint.setAttribute('role','status');
+pinchHint.setAttribute('aria-live','polite');
+pinchHint.innerHTML='<span><b></b><small></small></span>';
+const hintTitle=pinchHint.querySelector('b'),hintDetail=pinchHint.querySelector('small');
+const cameraNote=$('winter-cake-camera-note');
 pinchHint.hidden=true;
 page.appendChild(pinchHint);
 let hintFrame=0;
@@ -42,24 +46,73 @@ function placeHint(){
   const bounds=page.getBoundingClientRect();
   const centerX=wicks.reduce((sum,p)=>sum+p.x,0)/wicks.length-bounds.left;
   const wickTop=Math.min(...wicks.map(p=>p.y))-bounds.top;
+  if(bounds.width<=760){
+   const width=Math.min(210,bounds.width*.46-8);
+   pinchHint.style.width=width+'px';
+   pinchHint.style.left=(bounds.width-16-width/2)+'px';
+   const button=$('winter-cake-camera-enable');
+   const header=document.querySelector('.site-header').getBoundingClientRect();
+   const control=button.getBoundingClientRect();
+   const start=control.height?control.bottom-bounds.top+4:header.bottom-bounds.top+12;
+   const top=Math.max(header.bottom-bounds.top+8,Math.min(start,wickTop-8-pinchHint.offsetHeight));
+   pinchHint.style.top=(top+pinchHint.offsetHeight)+'px';
+   return;
+  }
+  pinchHint.style.removeProperty('width');
   // The *bottom* of the hint stays at least 27px above the first wick.
   pinchHint.style.left=Math.min(bounds.width-95,Math.max(95,centerX)).toFixed(1)+'px';
   pinchHint.style.top=Math.max(72,wickTop-30).toFixed(1)+'px';
  });
 }
 function updateHint(){
- const visible=current()&&lit.size===0&&!held;
+ const visible=current()&&page.dataset.sceneReady==='true'&&lit.size<5;
  pinchHint.hidden=!visible;
- if(visible)placeHint();
+ if(cameraNote)cameraNote.hidden=visible;
+ if(visible){
+  let title,detail;
+  const compact=page.clientWidth<=760&&page.clientHeight<=760;
+  if(shell.dataset.cakeCamera!=='on'){
+   title='先开启摄像头';
+   detail=compact?'手机放稳，让手入镜':'放稳手机，让整只手进入镜头画面';
+  }else if(shell.dataset.cakeHandReady!=='true'){
+   title=compact?'识别准备中':'正在准备手势识别';
+   detail=compact?'让手保持入镜':'镜头已开启，稍等片刻；让整只手保持入镜';
+  }else if(!handVisible){
+   title='让整只手进入镜头';
+   detail='退远一点，让手完整入镜';
+  }else if(held){
+   title='捏住了，慢慢移动';
+   detail='让火焰碰到每根烛芯';
+  }else{
+   title='捏合拇指与食指';
+   detail='像轻轻捏住一粒盐';
+  }
+  // One readable cue, including permission/model errors, rather than two
+  // overlapping status messages beside the camera button on a small phone.
+  if(cameraNote?.textContent.trim()){
+   title=shell.dataset.cakeCamera==='on'?'正在准备手势':'镜头提示';
+   detail=cameraNote.textContent.trim();
+   if(/微信/.test(detail)){
+    title='微信相机未开启';
+    detail='「…」→ 浏览器打开';
+   }else if(/未能|失败|不可用|未就绪/.test(detail)){
+    title='镜头尚未就绪';
+    detail='检查权限后重试';
+   }
+  }
+  if(hintTitle.textContent!==title)hintTitle.textContent=title;
+  if(hintDetail.textContent!==detail)hintDetail.textContent=detail;
+  placeHint();
+ }
 }
 const text=progress.querySelector('.winter-candle-count');
 const lit=new Set();
-let held=false,handName=null,releaseFrames=0,missedFrames=0;
+let held=false,handVisible=false,handName=null,releaseFrames=0,missedFrames=0;
 let base={x:0,y:0},tip={x:0,y:0},candidate=-1,dwellStart=0;
 let ignitionTime=0,lastWick=null,exitRequired=false,finished=false;
 const clock=()=>performance.now();
 const current=()=>shell.dataset.destination==='cake'&&!page.hidden && page.dataset.cakeState==='unlit';
-const canIgnite=()=>current()&&page.dataset.sceneReady==='true'&&shell.dataset.cakeCamera==='on'&&shell.dataset.cakeHandReady==='true'&&window.WINTER_GESTURES?.active===true;
+const canIgnite=()=>current()&&!$('winter-cake-guide')?.open&&page.dataset.sceneReady==='true'&&shell.dataset.cakeCamera==='on'&&shell.dataset.cakeHandReady==='true'&&window.WINTER_GESTURES?.active===true;
 const clearCandidate=()=>{candidate=-1;dwellStart=0;};
 function updateProgress(){
  text.textContent=lit.size+' / 5';
@@ -68,7 +121,7 @@ function updateProgress(){
  updateHint();
 }
 function reset(){
- lit.clear();finished=false;release();exitRequired=false;lastWick=null;ignitionTime=0;clearCandidate();
+ lit.clear();finished=false;handVisible=false;release();exitRequired=false;lastWick=null;ignitionTime=0;clearCandidate();
  for(const flame of [...flamesWide,...flamesTall])flame.classList.remove('candle-is-lit');
  updateProgress();
 }
@@ -170,6 +223,7 @@ function checkIgnition(view) {
 document.addEventListener('winter:hand-frame',event=>{
  if(!canIgnite()||finished)return;
  const hands=(event.detail?.hands||[]).filter(h=>h.visible);
+ if(handVisible!==Boolean(hands.length)){handVisible=Boolean(hands.length);updateHint();}
  if(!hands.length){
   if(held&&++missedFrames>9)release();
   return;
@@ -185,12 +239,15 @@ document.addEventListener('winter:hand-frame',event=>{
   if(++releaseFrames>=3)release();
  }
 });
-document.addEventListener('winter:camera-stopped',()=>{if(held)release()});
+document.addEventListener('winter:camera-stopped',()=>{handVisible=false;if(held)release();else updateHint()});
+document.addEventListener('winter:cake-guide-shown',()=>{handVisible=false;if(held)release();else updateHint()});
 document.addEventListener('winter:celebration-route',()=>reset());
 document.addEventListener('visibilitychange',()=>{if(document.hidden)release()});
 window.addEventListener('resize',()=>{if(held)release()},{passive:true});
 new MutationObserver(()=>{if(page.dataset.cakeState==='unlit'&&lit.size===5)reset();else updateProgress();})
  .observe(page,{attributes:true,attributeFilter:['data-cake-state','data-scene-ready','hidden']});
+new MutationObserver(updateHint).observe(shell,{attributes:true,attributeFilter:['data-destination','data-cake-camera','data-cake-hand-ready']});
+if(cameraNote)new MutationObserver(updateHint).observe(cameraNote,{childList:true,subtree:true,characterData:true});
 window.addEventListener('resize',placeHint,{passive:true});
 window.addEventListener('orientationchange',placeHint,{passive:true});
 updateProgress();

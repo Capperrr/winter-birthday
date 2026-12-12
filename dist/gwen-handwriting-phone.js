@@ -12,6 +12,7 @@
   const lockImage = document.getElementById('winter-lock-wallpaper');
   const notification = document.getElementById('winter-lock-notification');
   const shutter = document.getElementById('winter-shutter');
+  const hint = document.getElementById('winter-camera-hint');
   const save = document.getElementById('winter-wallpaper-save');
   const reset = document.getElementById('winter-phone-reset');
   const close = document.getElementById('winter-phone-close');
@@ -20,14 +21,27 @@
   if (!finale || !start || !phone || !shutter) return;
   let revealTimer=0, notifyTimer=0, flashTimer=0, powerTimer=0, generation=0, lastShot='', lastFocused=null, shotBusy=false, powerReady=false;
   const reduced=window.matchMedia?.('(prefers-reduced-motion: reduce)');
+  let revealGeneration=0,lastPageScroll=0;
 
   function isCelebrated(){return joined?.dataset.joined==='true' && !surprise.hidden;}
-  function hideStart(){clearTimeout(revealTimer);start.hidden=true;}
+  function hideStart(){clearTimeout(revealTimer);revealGeneration++;start.hidden=true;start.disabled=true;start.removeAttribute('aria-busy');}
   function scheduleStart(){
     hideStart();
     if(!isCelebrated())return;
-    revealTimer=window.setTimeout(()=>{ if(isCelebrated())start.hidden=false; },reduced?.matches?0:160);
+    // Reserve the action row immediately. Do not activate its target while the
+    // celebration's automatic scroll is still moving the button under a finger.
+    start.hidden=false;start.setAttribute('aria-busy','true');
+    const ticket=revealGeneration,earliest=performance.now()+(reduced?.matches?0:520);
+    lastPageScroll=performance.now();
+    const ready=()=>{
+      if(ticket!==revealGeneration||!isCelebrated())return;
+      const wait=Math.max(earliest-performance.now(),reduced?.matches?0:120-(performance.now()-lastPageScroll));
+      if(wait>0){revealTimer=window.setTimeout(ready,wait+1);return;}
+      start.disabled=false;start.removeAttribute('aria-busy');
+    };
+    revealTimer=window.setTimeout(ready,reduced?.matches?0:520);
   }
+  finale.addEventListener('scroll',()=>{lastPageScroll=performance.now()},{passive:true});
   start.hidden=true;
   if (surprise){
     new MutationObserver(scheduleStart).observe(surprise,{attributes:true,attributeFilter:['hidden']});
@@ -109,7 +123,15 @@
     shell.dataset.mode='camera';shell.classList.remove('is-snapping','is-powered-off');
     readyPower(false);camera.hidden=false;lock.hidden=true;notification.hidden=true;save.hidden=true;reset.hidden=true;
     main.dataset.phone='open';phone.showModal();shutter.disabled=true;
-    try{const image=await createBirthdayPhoto();if(token!==generation||!phone.open)return;lastShot=image;preview.src=image;}catch(e){if(token!==generation||!phone.open)return;}
+    hint.textContent='正在准备生日合照…';
+    try{
+      const image=await createBirthdayPhoto();if(token!==generation||!phone.open)return;
+      lastShot=image;preview.src=image;
+      await preview.decode();
+      await Promise.all((shell.getAnimations?.()||[]).map(animation=>animation.finished.catch(()=>{})));
+      if(token!==generation||!phone.open)return;
+    }catch(e){if(token!==generation||!phone.open)return;}
+    hint.textContent='轻点“拍照”，把这一刻变成锁屏';
     shutter.disabled=false;shutter.focus({preventScroll:true});
   }
   async function snap(){
@@ -118,6 +140,10 @@
     shell.classList.remove('is-snapping');void shell.offsetWidth;shell.classList.add('is-snapping');
     if(!lastShot)try{lastShot=await createBirthdayPhoto()}catch(e){}
     if(token!==generation||!phone.open)return;
+    if(!lastShot){
+      shell.classList.remove('is-snapping');shotBusy=false;shutter.disabled=false;
+      hint.textContent='合照暂未生成，请再点“拍照”重试';return;
+    }
     flashTimer=window.setTimeout(()=>{
       if(token!==generation||!phone.open)return;
       shell.classList.remove('is-snapping');camera.hidden=true;lock.hidden=false;shell.dataset.mode='lock';
@@ -133,6 +159,7 @@
     clearPending();readyPower(false);shutter.disabled=false;
     shell.dataset.mode='camera';camera.hidden=false;lock.hidden=true;
     shell.classList.remove('is-powered-off','is-snapping');notification.hidden=true;save.hidden=true;reset.hidden=true;
+    hint.textContent='轻点“拍照”，把这一刻变成锁屏';
     shutter.focus({preventScroll:true});
   }
   function closed(){clearPending();readyPower(false);main.dataset.phone='closed';lastFocused?.focus?.({preventScroll:true});}
@@ -145,7 +172,9 @@
       closePhone();shell.classList.remove('is-powered-off');document.dispatchEvent(new CustomEvent('winter:cosmos-open'));
     },quiet()?110:560);
   });
-  start.addEventListener('click',openPhone);shutter.addEventListener('click',snap);
-  reset?.addEventListener('click',resetShot);close?.addEventListener('click',closePhone);
+  start.addEventListener('click',openPhone);
+  shutter.addEventListener('click',event=>{event.preventDefault();event.stopPropagation();snap();});
+  reset?.addEventListener('click',resetShot);
+  close?.addEventListener('click',event=>{event.preventDefault();event.stopPropagation();closePhone();});
   phone.addEventListener('close',closed);phone.addEventListener('click',e=>e.stopPropagation());
 })();

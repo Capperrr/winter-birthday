@@ -22,16 +22,17 @@ await home.locator('#sound').evaluate(()=>window.winterBloom.setActive(false));
 assert.ok(!(await context.cookies()).some(c=>c.name==='__Secure-winter-voice'));
 async function tap(locator){if(wpe){const b=await locator.boundingBox();await page.touchscreen.tap(b.x+b.width/2,b.y+b.height/2);}else await locator.click();}
 const voiceState=()=>page.evaluate(()=>{const a=audioProbe.find(a=>a.src.includes('/api/gwen-voice'));return{paused:a.paused,ended:a.ended,time:a.currentTime,duration:a.duration,muted:a.muted,error:a.error?.code||null,src:a.currentSrc||a.src,activations:voiceActivations,decodedBytes:a.webkitAudioDecodedByteCount};});
-await tap(home.locator('#sound'));
+const voiceControl=page.locator('#winter-voice-tap');await voiceControl.waitFor();
+await tap(voiceControl);
 await page.waitForFunction(()=>{const a=audioProbe.find(a=>a.src.includes('/api/gwen-voice'));return !a.paused&&a.currentTime>.5;});
 const first=await voiceState();assert.ok(Math.abs(first.duration-163.136)<.25);assert.equal(first.muted,false);assert.equal(first.error,null);assert.equal(first.activations.length,1,'The first tap starts playback');
 assert.equal(await home.locator('#sound').getAttribute('aria-pressed'),'true');
 await page.screenshot({path:path.join(out,(wpe?'webkit':'chromium')+'-first-tap.png'),animations:'disabled'});
 // Preserve the current position on pause; then start the actual existing pretty preview.
-await tap(home.locator('#sound'));assert.equal((await voiceState()).paused,true);
+await tap(voiceControl);assert.equal((await voiceState()).paused,true);
 await tap(page.locator('#winter-music-toggle'));await tap(page.locator('#winter-pretty-preview'));
-await page.waitForFunction(()=>audioProbe.some(a=>a.src.includes('itunes.apple.com')&&!a.paused&&a.currentTime>.3));
-await tap(page.locator('#winter-music-close'));await tap(home.locator('#sound'));
+await page.waitForFunction(()=>audioProbe.some(a=>/itunes\.apple\.com|\/api\/pretty-preview/.test(a.src)&&!a.paused&&a.currentTime>.3));
+await tap(page.locator('#winter-music-close'));await tap(voiceControl);
 await page.waitForFunction(()=>{const a=audioProbe.find(a=>a.src.includes('/api/gwen-voice'));return !a.paused&&gainProbe.some(g=>g.gain.value<.02);});
 const muted=await page.evaluate(()=>gainProbe.map(g=>g.gain.value));
 const before=(await voiceState()).time;await tap(page.locator('#tab-about'));await page.locator('#main[data-route="about"]').waitFor({state:'attached'});await page.waitForTimeout(1000);assert.ok((await voiceState()).time>before+.5);
@@ -43,7 +44,7 @@ await page.evaluate(()=>{const a=audioProbe.find(a=>a.src.includes('/api/gwen-vo
 await page.waitForFunction(()=>audioProbe.find(a=>a.src.includes('/api/gwen-voice')).ended);
 await page.waitForFunction(()=>gainProbe.some(g=>Math.abs(g.gain.value-.36)<.02));
 const restored=await page.evaluate(()=>gainProbe.map(g=>g.gain.value));
-assert.ok(await page.evaluate(()=>audioProbe.some(a=>a.src.includes('itunes.apple.com')&&!a.paused)));
+assert.ok(await page.evaluate(()=>audioProbe.some(a=>/itunes\.apple\.com|\/api\/pretty-preview/.test(a.src)&&!a.paused)));
 assert.ok(requests.every(r=>r.method!=='POST'&&!r.authorization&&!r.privateCookie));assert.deepEqual(errors,[]);
 const report={engine:wpe?'WebKit':'Chromium',url:base,firstTap:first,musicDuringVoice:muted,musicAfterVoice:restored,continuedAcross:['About Me','Letter','Our World'],noPrivateLink:true,requests,errors,physicalDevice:false};fs.writeFileSync(path.join(out,(wpe?'webkit':'chromium')+'-report.json'),JSON.stringify(report,null,2));console.log('PASS',JSON.stringify(report));await context.close();
 }finally{await browser.close()}})().catch(e=>{console.error(e);process.exitCode=1;});

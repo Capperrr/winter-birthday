@@ -1932,7 +1932,8 @@ button:disabled {
   grid-column: 1/-1;
 }
 .pin {
-  touch-action: manipulation;
+  touch-action: none;
+  -webkit-touch-callout: none;
 }
 .top-actions {
   flex-wrap: wrap;

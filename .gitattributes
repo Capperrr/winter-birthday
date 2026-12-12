@@ -1,0 +1,3 @@
+# Keep vendored dependency/licence bytes identical to the recorded SHA-256.
+dist/assets/vendor/fonts/** -text -whitespace
+dist/assets/vendor/mediapipe/** -text -whitespace
