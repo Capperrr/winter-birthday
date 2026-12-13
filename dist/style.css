@@ -254,46 +254,94 @@ a:focus-visible, button:focus-visible, textarea:focus-visible, [role='tabpanel']
 .app-shell[data-destination='opening'] .envelope-flap { transform: rotateX(165deg); }
 .app-shell[data-destination='opening'] .wax-seal { opacity: 0; transform: translate(-50%, -90%) rotate(9deg) scale(.75); }
 /* A dedication in the same clearing as the envelope, before the knot is untied. */
+/* Airmail can be left at any time via the chapter tabs. */
+#main[data-destination="greeting"] .destination-stage {display:none}
+#main[data-route="destination"] .destination-panel {min-width:0}
 .birthday-dialog {
-  position:fixed; inset:0; margin:0; width:100%; height:100%; max-width:none; max-height:none;
-  padding:calc(26px + env(safe-area-inset-top)) 20px calc(26px + env(safe-area-inset-bottom));
-  border:0; border-radius:0; text-align:center; overflow:auto; color:#fff9e9;
-  background:linear-gradient(#06171753,#06232177 42%,#051b20c9),
-    #102525 url('assets/winter-v2/letter/still.webp') 52% 47%/cover no-repeat;
+ flex:none; overflow-x:clip;
+ position:relative; inset:auto; margin:0 auto; width:100%; height:100%; max-width:none; max-height:none;
+ padding:0 7vw 6svh; border:0; overflow:hidden auto; color:#263b38; background:none;
+ grid-template-columns:minmax(0,1fr) minmax(0,1fr); grid-template-rows:1fr auto auto auto 1fr;
+ justify-items:center; align-items:center;
 }
-.birthday-dialog[open] { display:flex; flex-direction:column; align-items:center; }
-.birthday-dialog::backdrop { background:transparent; }
-.birthday-dialog > .winter-floret { color:var(--honey); width:clamp(43px,5vw,73px); margin-top:auto; }
-.birthday-overline { margin:22px 0 clamp(22px,4svh,54px); color:#ffdfae; font:500 11px/1.7 var(--sans); letter-spacing:.24em; }
+.birthday-dialog[open] {display:grid}
+#main[data-route="destination"] {background:#f6d9ae}
+.birthday-dialog > :not(.sky-mail){grid-column:1}
+.birthday-dialog .birthday-overline {
+ grid-row:1; align-self:end; margin:0 0 clamp(10px,2.8svh,35px); color:#87361e;
+ font:600 clamp(9px,.88vw,13px)/1.6 var(--sans); letter-spacing:.26em;
+}
 .birthday-dialog h2 {
-  margin:0; font:500 clamp(31px,4.6vw,72px)/1.55 var(--cn-serif);
-  letter-spacing:.04em; text-shadow:0 2px 19px #0410199e;
+ grid-row:2; margin:0; text-align:center;
+ font:600 clamp(35px,4.6vw,84px)/1.46 var(--cn-serif); letter-spacing:.04em;
 }
-.wish-sender { margin:clamp(18px,3.4svh,38px) 0 0; color:#f1d29a; font:400 clamp(30px,3.3vw,56px)/1.3 Allura,var(--serif); }
-.birthday-actions { margin:clamp(48px,10svh,110px) 0 auto; }
+.birthday-dialog .wish-sender {
+ grid-row:3; margin:1.8svh 0 3.6svh; color:#692718;
+ font:400 clamp(34px,3.65vw,64px)/1.3 Allura,var(--serif);
+}
+.birthday-actions {grid-row:4; margin:0}
 .birthday-actions button {
-  min-height:48px; padding:0 5px; border:0; border-bottom:1px solid #f2dec794; border-radius:0;
-  background:none; color:#fff6df; font:400 16px/1.5 var(--cn-serif); letter-spacing:.14em;
+ min-height:52px; padding:0 24px; border:1px solid #fedf9d77; border-radius:0;
+ background:#163e3c; color:#fff6df; box-shadow:0 1px 0 #10302d,0 9px 22px #663c251c;
+ font:500 15px/1.5 var(--cn-serif); letter-spacing:.14em;
 }
-.birthday-actions button span { margin-left:18px; display:inline-block; transition:translate .45s var(--glide); }
-.birthday-actions button:hover span { translate:5px 0; }
-#birthday-okay-one:focus { outline:0; }
-#birthday-okay-one:focus-visible { border-bottom:2px solid var(--honey); }
-.birthday-actions button:active { color:var(--honey); }
-@media (max-height:540px) {
-  .birthday-overline { margin-block:8px; }
-  .wish-sender { margin:10px 0; }
-  .birthday-actions { margin-top:12px; }
+.birthday-actions button span {margin-left:18px;display:inline-block;transition:translate .45s var(--glide)}
+.birthday-actions button:hover span {translate:5px 0}
+#birthday-okay-one:focus-visible {outline:2px solid #803616; outline-offset:5px}
+.sky-mail {
+ grid-area:1/2/-1/3; align-self:center; position:relative; padding:0;
+ height:min(72svh,55vw,980px); aspect-ratio:520/720; border:0; background:none;
+ touch-action:manipulation; cursor:pointer; -webkit-tap-highlight-color:transparent;
 }
+.sky-mail::before,.sky-mail::after,.sky-mail span,.film-shot[data-shot="envelope"]::before {
+ display:block; content:""; position:absolute; inset:0;
+ background:url("assets/folio/sky-post.svg") center / contain no-repeat;
+}
+.sky-mail span {transition:scale .45s var(--glide);transform-origin:50% 40%}
+.sky-mail::before {inset:48% 101% 26% -27%; opacity:.75; filter:sepia(.5)}
+.sky-mail::after {inset:36% -11% 49% 96%; opacity:.62; filter:hue-rotate(170deg) saturate(.7)}
+.sky-mail:hover span {scale:1.035}
+.sky-mail:active span {scale:.945}
+.film-shot[data-shot="envelope"]::before {inset:31% auto auto 8%;width:10vw;aspect-ratio:520/720;z-index:1;opacity:.8}
+#main[data-destination="greeting"] .film-shot[data-shot="envelope"]::before {display:none}
+#main[data-destination="greeting"] .film-shot[data-shot="envelope"]::after {right:auto;left:2%;top:46%;width:11%}
 @media (prefers-reduced-motion:no-preference) {
-  #main:not([data-motion="off"]) ~ .birthday-dialog[open] > * { animation: dedication .85s var(--glide) var(--wait,0s) both; }
-  #birthday-title { --wait:.11s; }
-  .wish-sender { --wait:.27s; }
-  .birthday-actions { --wait:.36s; }
+ #main:not([data-motion="off"]) .birthday-dialog[open] > * {animation: dedication .92s var(--glide) var(--wait,0s) both}
+ #main:not([data-motion="off"]) .birthday-dialog[open] .sky-mail {animation: mail-arrives 1.55s var(--glide) both}
+ #main:not([data-motion="off"]) .sky-mail span {animation: rising-air 6.9s ease-in-out infinite alternate}
+ #main:not([data-motion="off"]) .sky-mail::before {animation:rising-air 11s -4s ease-in-out infinite alternate-reverse}
+ #main:not([data-motion="off"]) .sky-mail::after {animation:rising-air 9s -2s ease-in-out infinite alternate}
+ #main[data-destination="envelope"]:not([data-motion="off"]) .envelope-scene {
+    animation: catch-mail 1s var(--glide) both;
+ }
+ #birthday-title {--wait:.13s}
+ .wish-sender {--wait:.28s}
+ .birthday-actions {--wait:.45s}
 }
-@keyframes dedication { from { opacity:0; translate:0 12px; } to { opacity:1; translate:0 0; } }
-
-
+@keyframes mail-arrives {from { opacity:0;transform:translate(16%,23%) rotate(9deg) scale(.5) }}
+@keyframes rising-air {from{transform:translate(-1%,1.5%) rotate(-3deg)} to{transform:translate(2%,-1.7%) rotate(3deg)}}
+@keyframes catch-mail {from{transform:translate(28%,12%) rotate(14deg) scale(.28);opacity:0}}
+@keyframes dedication {from{opacity:0;translate:0 12px}}
+@media(orientation:portrait),(max-width:690px) and (min-height:550px) {
+ .birthday-dialog {
+   grid-template-columns:1fr; grid-template-rows:auto auto auto minmax(170px,1fr) auto;
+   padding:clamp(10px,4svh,70px) 0 max(5svh,env(safe-area-inset-bottom));
+ }
+ .birthday-dialog .birthday-overline {margin:0 0 1.3svh}
+ .birthday-dialog h2 {font-size:clamp(24px,min(7.8vw,4.65svh),66px); line-height:1.32}
+ .birthday-dialog .wish-sender {margin:.8svh 0 0; font-size:clamp(25px,4.1svh,52px)}
+ .birthday-actions {grid-row:5}
+ .sky-mail {grid-area:4 / 1; width:auto; height:min(95%,79vw,50svh)}
+ .sky-mail::before {inset:22% 100% 54% -24%}
+ .sky-mail::after {inset:52% -14% 34% 100%}
+}
+@media(max-height:550px) {
+ .birthday-dialog {padding:0 6vw 2svh}
+ .birthday-dialog h2 {font-size:7svh}
+ .birthday-dialog .wish-sender {font-size:7svh; margin:1svh 0 3svh}
+ .birthday-dialog .birthday-overline {margin-bottom:7px; font-size:8px}
+ .birthday-actions button {min-height:44px;font-size:14px}
+}
 .app-shell[data-destination='letter'] { background-color: #ede6ce; background-image: radial-gradient(#8c805112 .6px, transparent .7px); background-size: 5px 5px; color: #485641; }
 .app-shell[data-destination='letter'] .dream-landscape, .app-shell[data-destination='letter'] .dream-shade { opacity: 0; }
 .app-shell[data-destination='letter'] .brand { color: #4f6346; }

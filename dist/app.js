@@ -121,7 +121,7 @@
       shell.dataset.destination = birthdayAccepted ? 'envelope' : 'greeting';
       envelopeStage.inert = !birthdayAccepted;
       envelopeButton.disabled = !birthdayAccepted;
-      if (!birthdayAccepted && !birthdayDialog.open) birthdayDialog.showModal();
+      if (!birthdayAccepted && !birthdayDialog.open) birthdayDialog.show();
     } else {
       birthdayAccepted = false;
       shell.dataset.destination = 'idle';
@@ -159,7 +159,10 @@
     });
   }
   document.getElementById('birthday-okay-one').addEventListener('click', acceptBirthday);
-  birthdayDialog.addEventListener('cancel', event => { event.preventDefault(); acceptBirthday(); });
+  document.getElementById('sky-mail').addEventListener('click',acceptBirthday);
+  birthdayDialog.addEventListener('keydown',event=>{
+    if(event.key==='Escape'){event.preventDefault();acceptBirthday()}
+  });
 
   function finishUnfolding() {
     showPage('unlock', true);

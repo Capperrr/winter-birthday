@@ -327,7 +327,19 @@ window.addEventListener('pagehide',()=>{active=false;if(raf)cancelAnimationFrame
 window.WINTER_STAR_LIBRARY={diagnostics:()=>({active,render:root.dataset.render,quality,canvasIdle:!raf,state:root.dataset.state,entries:records.length,texts:records.filter(r=>r.body).length,visible:[...buttons].filter(([,b])=>!b.hidden).map(([id])=>id),read:[...read],selected:selected?.id||null,pan,canvas:[canvas.width,canvas.height],dpr,fps,frames:frameCount,paintMs,traceSamples:trace.length,returningDust:particles.length,pointer:trace.length?{x:pointer.x,y:pointer.y}:null,reduced:!moving()}),explore:delta=>{pan+=delta;requestFrame();}};
 sync();
 // A review link opens this existing Cosmos chapter without changing the birthday unlock state.
-if(new URLSearchParams(location.search).get('preview')==='starlight'){
- const enter=()=>{document.dispatchEvent(new CustomEvent('winter:cosmos-open'));document.getElementById('cosmos-to-stars').click();};
+const previewStage = new URLSearchParams(location.search).get('preview');
+if(previewStage==='starlight'||previewStage==='memories'){
+ const enter=()=>{
+   // Once the visitor leaves the review, ordinary chapter links must reload normally.
+   dialog.addEventListener('close',()=>{
+     const url=new URL(location.href);
+     if(url.searchParams.get('preview')===previewStage){
+       url.searchParams.delete('preview');
+       history.replaceState(history.state,'',url);
+     }
+   },{once:true});
+   document.dispatchEvent(new CustomEvent('winter:cosmos-open'));
+   document.getElementById(previewStage==='memories'?'cosmos-to-gallery':'cosmos-to-stars').click();
+ };
  if(document.readyState==='complete')enter();else document.addEventListener('DOMContentLoaded',enter,{once:true});
 }

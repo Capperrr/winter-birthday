@@ -73,33 +73,6 @@
 #cosmos-intro.is-complete :is(.cosmos-overline,.cosmos-intro-foot,.cosmos-particle-pair){opacity:1}
 #cosmos-intro #cosmos-to-stars{opacity:0;visibility:hidden;pointer-events:none;transform:translateY(10px);transition:opacity 1s ease,transform 1s ease}
 #cosmos-intro.is-complete #cosmos-to-stars{opacity:1;visibility:visible;pointer-events:auto;transform:none}
-/* Use each high-resolution single photograph instead of the 19-image atlas sheet. */
-#cosmos-photo-wall{grid-template-columns:repeat(12,minmax(0,1fr));gap:clamp(14px,2vw,24px);padding:29px clamp(9px,2vw,20px);overflow:visible}
-#cosmos-photo-wall .photo-memory{grid-column:span 3;filter:none;image-rendering:auto}
-#cosmos-photo-wall .photo-memory:nth-last-child(3){grid-column:3 / span 3}
-#cosmos-photo-wall .photo-memory-frame{
- background-size:cover!important;background-position:50% 50%!important;
- background-repeat:no-repeat!important;filter:none!important;
- image-rendering:auto!important;
-}
-#cosmos-photo-wall .photo-memory:nth-child(4n+1){transform:rotate(-1deg)}
-#cosmos-photo-wall .photo-memory:nth-child(4n+2){transform:rotate(.8deg)}
-#cosmos-photo-wall .photo-memory:nth-child(4n+3){transform:rotate(-.5deg)}
-#cosmos-photo-wall .photo-memory:nth-child(4n){transform:rotate(.7deg)}
-#cosmos-photo-wall .photo-memory:hover{transform:translateY(-7px) rotate(0deg) scale(1.025)}
-@media(max-width:900px){
- #cosmos-photo-wall .photo-memory{grid-column:span 4}
- #cosmos-photo-wall .photo-memory:nth-last-child(3){grid-column:span 4}
- #cosmos-photo-wall .photo-memory:last-child{grid-column:5/span 4}
-}
-@media(max-width:600px){
- #cosmos-photo-wall{gap:16px 10px;padding:19px 8px}
- #cosmos-photo-wall .photo-memory{grid-column:span 6}
- #cosmos-photo-wall .photo-memory:nth-last-child(3){grid-column:span 6}
- #cosmos-photo-wall .photo-memory:last-child{grid-column:4/span 6}
- #cosmos-photo-wall .photo-memory-title{font-size:14px}
- #cosmos-photo-wall .photo-memory-caption{font-size:10px}
-}
 @media(prefers-reduced-motion:reduce){
  #cosmos-intro h2{display:flex;flex-direction:column;min-height:auto;gap:11px}
  #cosmos-intro h2 span{animation:none!important;opacity:1!important;filter:none!important;transform:none!important}

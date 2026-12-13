@@ -1,0 +1,70 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 520 720">
+ <defs>
+  <radialGradient id="fabric" cx=".29" cy=".25" r=".82">
+   <stop stop-color="#fffdd8"/><stop offset=".4" stop-color="#ffdda7"/>
+   <stop offset=".71" stop-color="#cb9d6c"/><stop offset=".93" stop-color="#935738"/><stop offset="1" stop-color="#e89d5c"/>
+  </radialGradient>
+  <radialGradient id="silk" cx="164" cy="130" r="392" gradientUnits="userSpaceOnUse">
+   <stop stop-color="#ff9461"/><stop offset=".24" stop-color="#ec5931"/><stop offset=".65" stop-color="#b32d1f"/>
+   <stop offset=".9" stop-color="#6e251c"/><stop offset="1" stop-color="#a23e21"/>
+  </radialGradient>
+  <linearGradient id="bronze"><stop stop-color="#6f371d"/><stop offset=".28" stop-color="#ffb467"/><stop offset=".55" stop-color="#f3dd93"/><stop offset=".84" stop-color="#c1975c"/><stop offset="1" stop-color="#663f2b"/></linearGradient>
+  <linearGradient id="hem" x2=".1" y2="1"><stop stop-color="#553526"/><stop offset=".22" stop-color="#c17d38"/><stop offset=".32" stop-color="#f8db91"/><stop offset=".58" stop-color="#87572f"/><stop offset="1" stop-color="#3c1f16"/></linearGradient>
+  <pattern id="stitch" width="5" height="5" patternUnits="userSpaceOnUse"><path d="M2 0v5M0 1.5H5" stroke="#5d2618" opacity=".3" stroke-width=".6"/></pattern>
+  <pattern id="basket" width="10" height="5" patternUnits="userSpaceOnUse"><path fill="#431e11" d="M0 0h10v5H0z"/><path stroke="#986138" d="M0 1h10m0 2H0"/><path stroke="#f2be77" d="M1 .8h6M0 3h3m3 0h4"/></pattern>
+  <path id="hull" d="M260 35C110 35 27 130 27 248c0 120 109 185 177 288l9 20h94l10-20C385 433 493 368 493 248 493 130 410 35 260 35Z"/>
+  <path id="strand" d="M258 34C224 50 191 114 191 232c0 127 36 204 54 317M254 34C147 56 111 146 111 236c0 121 82 206 117 314M250 34C108 49 51 161 51 243c0 117 101 193 165 306"/>
+  <g id="stripes">
+   <path d="M258 35C224 50 191 114 191 232c0 127 36 204 54 317l-19 1C193 442 111 357 111 236c0-90 36-180 143-202ZM250 34C108 49 51 161 51 243c0 117 101 193 165 306l-23-6L0 300V130Z" fill="url(#silk)"/>
+   <use xlink:href="#strand" fill="none" stroke="#5d2417" stroke-width="5" opacity=".26"/>
+   <use xlink:href="#strand" fill="none" stroke="#ffeec7" stroke-width="1.7" opacity=".78"/>
+  </g>
+  <clipPath id="clip"><use xlink:href="#hull"/></clipPath>
+  <g id="knot" fill="url(#bronze)" stroke="#75431f" stroke-width=".7">
+   <circle r="6"/><path d="M0 4q-7 11-5 24l5-2 5 2Q6 13 0 4Z"/><path d="M-3 12h6M-5 25H5" fill="none"/>
+  </g>
+  <g id="star"><path d="M0-15 3-3 10 0 3 3 0 15-3 3-10 0-3-3Z" fill="#fbd38c"/><circle r="2" fill="#ffefcb"/></g>
+  <g id="loop">
+    <path d="M25 230Q48 306 77 253Q110 342 165 269Q198 333 260 293" fill="none" stroke="#493118" stroke-width="4"/>
+    <path d="M25 227Q48 303 77 250Q110 339 165 266Q198 330 260 290" fill="none" stroke="url(#bronze)" stroke-width="3"/>
+    <path d="M25 230Q48 306 77 253Q110 342 165 269Q198 333 260 293" fill="none" stroke="#ffebad" stroke-dasharray="1.5 3"/>
+    <use xlink:href="#knot" x="77" y="251"/><use xlink:href="#knot" x="165" y="264"/>
+    <use xlink:href="#star" x="120" y="228"/><use xlink:href="#star" x="50" y="213"/>
+  </g>
+ </defs>
+ <g stroke="#45301e" fill="none" stroke-width="2">
+  <path d="M204 533 220 643M219 532l20 111m64-111-18 111m32-110-17 108M222 645l75-101m-70 0 72 102"/>
+ </g>
+ <path d="M248 616q-9-31 11-54 19 24 11 54Z" fill="#ffb537"/>
+ <path d="M254 616q-5-14 6-36 10 19 6 36Z" fill="#ffed9c"/>
+ <path d="M243 604h34v12h-34z" fill="url(#hem)"/>
+ <use xlink:href="#hull" fill="url(#fabric)"/>
+ <g clip-path="url(#clip)">
+  <use xlink:href="#stripes"/><use xlink:href="#stripes" transform="translate(520 0) scale(-1 1)"/>
+  <path d="M25 177q235 91 470 0v53q-235 94-470 0Z" fill="#164b48"/>
+  <path d="M25 177q235 91 470 0M25 183q235 91 470 0M25 224q235 94 470 0M25 230q235 94 470 0" fill="none" stroke="url(#bronze)" stroke-width="2.8"/>
+  <use xlink:href="#loop"/><use xlink:href="#loop" transform="translate(520 0) scale(-1 1)"/>
+  <path d="M112 421Q260 483 408 421L312 580H214Z" fill="#174040"/>
+  <path d="M112 421Q260 483 408 421M112 427Q260 490 408 427M112 440Q260 503 408 440M112 443Q260 506 408 443" fill="none" stroke="url(#bronze)" stroke-width="3"/>
+  <path d="m157 461 25 35 8-24 28 32 7-27 22 32 14-28 14 28 22-32 7 27 28-32 7 24 25-35" fill="none" stroke="#c69f58" stroke-width="2"/>
+  <path d="M260 79 271 118 262 157 249 118Z" fill="url(#bronze)"/>
+  <ellipse cx="260" cy="241" rx="75" ry="79" fill="#52291a" opacity=".27"/>
+  <circle cx="260" cy="237" r="77" fill="#214948" stroke="url(#bronze)" stroke-width="6"/>
+  <circle cx="260" cy="237" r="69" fill="none" stroke="#ffe7ae" stroke-dasharray="1 3"/>
+  <circle cx="260" cy="237" r="64" fill="none" stroke="#d6ae61"/>
+  <text x="258" y="260" fill="#ffeab8" font-family="Georgia,serif" text-anchor="middle" font-size="82" font-style="italic" letter-spacing="-5">25</text>
+  <use xlink:href="#star" transform="translate(260 191) scale(.63)"/>
+  <path d="M222 273q38 17 76 0" fill="none" stroke="#e9c57e" stroke-width="2"/>
+  <path d="M222 349l38 77 38-77-38 24Z" fill="#a24a2d" opacity=".37"/>
+  <use xlink:href="#hull" fill="url(#stitch)"/>
+ </g>
+ <path d="M227 38q32-11 67 0" fill="#163e39" stroke="url(#bronze)" stroke-width="5"/>
+ <path d="M203 532q57 18 114 0l-9 24q-48 10-96 0Z" fill="url(#bronze)" stroke="#80512b"/>
+ <path d="M206 539q54 15 108 0l-4 9q-50 13-100 0Z" fill="#482925"/>
+ <path d="M217 622h86l-9 55q-34 8-68 0Z" fill="url(#basket)" stroke="#442816" stroke-width="3"/>
+ <path d="M213 619h94l-2 9h-90Z" fill="url(#hem)"/>
+ <path d="M224 632q8 42 36 2 27 39 37-2M231 627l5 51m53-51-5 51" fill="none" stroke="#62391d" stroke-width="4"/>
+ <g transform="translate(239 636) rotate(-11 20 14)" fill="#ffe8ba" stroke="#b38154">
+  <rect width="42" height="28"/><path d="M0 0l21 17L42 0" fill="none"/><circle cx="21" cy="15" r="4" fill="#a53226"/>
+ </g>
+</svg>

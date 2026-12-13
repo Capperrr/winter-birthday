@@ -15,18 +15,20 @@
   intro.setAttribute('aria-label','About Me 第一章 · 七个瞬间');
   intro.innerHTML=
     '<div class="winter-about-context">'+
-      '<p class="winter-about-entry-kicker" lang="en">Seven moments</p>'+
-      '<h2 tabindex="-1">关于你，<br>先从这些瞬间开始。</h2>'+
-      '<p class="winter-about-current-name" aria-hidden="true"></p>'+
+      '<p class="winter-about-entry-kicker" lang="en">Seven <em>moments</em></p>'+
+      '<h2 tabindex="-1">关于你，先从这些瞬间开始。</h2>'+
       '<p class="winter-about-stage-status" aria-live="polite"></p>'+
-      '<p class="winter-about-gesture-hint">左右轻扫换一张，轻点中间看大图。</p>'+
+      '<p class="winter-about-gesture-hint">横滑换照片，轻点中间放大</p>'+
       '<div class="winter-about-entry-nav" aria-label="切换照片">'+
         '<button type="button" class="winter-about-previous" aria-label="上一张照片">←</button>'+
         '<button type="button" class="winter-about-next" aria-label="下一张照片">→</button>'+
       '</div>'+
       '<button type="button" class="winter-about-to-notes">写给 25 岁的自己 <span aria-hidden="true">↓</span></button>'+
     '</div>'+
-    '<div class="winter-about-stage" role="region" aria-label="七张生活照片，左右滑动或点击旁边照片切换"></div>';
+    '<div class="winter-about-stage" role="region" aria-label="七张生活照片，左右滑动或点击旁边照片切换">'+
+      '<svg aria-hidden="true" class="print-line" viewBox="0 0 1000 100" preserveAspectRatio="none">'+
+      '<path d="M-10 5.8 Q500 32.2 1010 5.8" fill="none" stroke="#503721" stroke-width="3" vector-effect="non-scaling-stroke"/>'+
+      '<path d="M-10 5.8 Q500 32.2 1010 5.8" fill="none" stroke="#f5d09b" stroke-width="1.5" stroke-dasharray="3 1" vector-effect="non-scaling-stroke"/></svg></div>';
   const chapterNav=document.createElement('nav');
   chapterNav.className='about-chapter-nav';
   chapterNav.setAttribute('aria-label','About Me 的三个部分，可直接前往');
@@ -65,7 +67,6 @@
   about.addEventListener('scroll',scheduleReading,{passive:true});
   const stage=intro.querySelector('.winter-about-stage');
   const status=intro.querySelector('.winter-about-stage-status');
-  const currentName=intro.querySelector('.winter-about-current-name');
   const previous=intro.querySelector('.winter-about-previous');
   const next=intro.querySelector('.winter-about-next');
   const toNotes=intro.querySelector('.winter-about-to-notes');
@@ -104,39 +105,36 @@
   let announced=-1;
   let clickSuppression=0;
   function distance(){
-    return Math.min(282,Math.max(95,stage.clientWidth*.29));
+    return Math.max(85,cards[0].offsetWidth*(stage.clientWidth<620?1:1.13));
   }
   function setCardPositions(){
     frame=0;
-    const space=distance();
+    // Attach each print by the clip at its top center. The same parabola
+    // describes the cord in SVG and the travel of the clip during a swipe.
+    const space=distance(),half=stage.clientWidth*.5,height=stage.clientHeight;
     cards.forEach((card,i)=>{
-      const d=i-position;
-      const magnitude=Math.abs(d),sign=Math.sign(d);
-      const factor=(1-Math.exp(-magnitude*.83))/(1-Math.exp(-.83));
-      const x=sign*space*factor,y=d*4+magnitude*10;
-      const depth=-Math.min(298,magnitude*78);
-      const angle=-sign*Math.min(26,magnitude*15);
-      const scale=Math.max(.69,1-Math.min(magnitude,3)*.105);
-      const opacity=Math.max(0,Math.min(1,(2.98-magnitude)*1.5));
-      card.style.setProperty('--entry-shade',Math.min(.74,magnitude*.285).toFixed(3));
-
+      const d=i-position, m=Math.abs(d), x=d*space;
+      const u=x/Math.max(1,half*1.02);
+      const y=height*(.19-.132*u*u);
+      const angle=-Math.atan(.264*u*height/Math.max(1,half))*180/Math.PI;
+      const lean=[-5,2.5,-3,-2.3,4,-4,3][i];
+      const twist=angle*.43+lean*.75+Math.max(-4,Math.min(4,(position-selected)*6));
+      const scale=1-.16*Math.min(1.6,m);
+      const visible=Math.abs(x)<half+space*.55;
+      card.style.setProperty('--entry-shade',Math.min(.31,m*.17).toFixed(3));
       card.style.setProperty('--entry-transform',
-        'translate3d(calc(-50% + '+x.toFixed(2)+'px),calc(-50% + '+y.toFixed(2)+'px),'+depth.toFixed(2)+'px) rotateY('+angle.toFixed(1)+'deg) scale('+scale.toFixed(3)+')');
-      card.style.setProperty('--entry-opacity',opacity.toFixed(3));
-      card.style.setProperty('--entry-z',String(Math.round(50-magnitude*9)));
-      card.dataset.near=String(magnitude>.75 && magnitude<1.25);
+        'translate3d(calc(-50% + '+x.toFixed(2)+'px),'+y.toFixed(2)+'px,0) rotate('+twist.toFixed(2)+'deg) scale('+scale.toFixed(3)+')');
+      card.style.setProperty('--entry-opacity',visible?'1':'0');
+      card.style.setProperty('--entry-z',String(Math.round(50-m*8)));
+      card.dataset.near=String(m>.75 && m<1.25);
       card.dataset.current=String(i===selected);
-      card.tabIndex=magnitude<=2.3?0:-1;
-      card.style.pointerEvents=magnitude<=2.4?'auto':'none';
+      card.tabIndex=i===selected?0:-1;
+      card.style.pointerEvents=visible?'auto':'none';
     });
     if (announced !== selected) {
-      if (announced>=0 && !reduce.matches && shell.dataset.motion!=='off') {
-        currentName.animate([{opacity:0,translate:(selected>announced?10:-10)+'px 0'},{opacity:1,translate:'0 0'}],{duration:420,easing:'ease-out'});
-      }
       announced=selected;
       previous.disabled=selected===0;
       next.disabled=selected===cards.length-1;
-      currentName.textContent=cards[selected].querySelector('.winter-about-card-english').textContent;
       status.textContent=String(selected+1).padStart(2,'0')+' / 07　·　'+cards[selected].querySelector('.winter-about-card-chinese').textContent;
     }
   }
@@ -312,8 +310,8 @@
     stopSettle();
     if(reset){selected=3;position=3}
     about.dataset.aboutMode='intro';
-    shell.dataset.aboutTheme='night';
-    document.querySelector('meta[name="theme-color"]').content='#0c2226';
+    shell.dataset.aboutTheme='daylight';
+    document.querySelector('meta[name="theme-color"]').content='#c2d9cb';
     about.scrollTop=0;
     setCardPositions();
     scheduleReading();
@@ -378,6 +376,10 @@
   }
   new MutationObserver(syncRoute).observe(shell,{attributes:true,attributeFilter:['data-page']});
   window.addEventListener('resize',()=>{if(!about.hidden){setCardPositions();scheduleReading();}},{passive:true});
+  // Late fonts and iPad split view both resize the print line without a window resize.
+  const lineSize=new ResizeObserver(()=>{if(stage.clientWidth)schedule()});
+  lineSize.observe(stage);
+  lineSize.observe(cards[0]);
   if(reduce.addEventListener)reduce.addEventListener('change',()=>{if(!about.hidden)choose(selected)});
   syncRoute();
 

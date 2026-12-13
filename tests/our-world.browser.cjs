@@ -96,11 +96,9 @@ async function exercise(browser, name) {
       0,
     );
     await page.waitForTimeout(800);
-    assert.equal(
-      photos.length,
-      0,
-      "No photograph downloaded merely to show the globe",
-    );
+    await q("place-field-photo").evaluate((image) => image.decode());
+    assert.equal(photos.length, 1, "Only the selected print is downloaded on the globe");
+    assert.match(photos[0].url, /-thumb\.webp$/);
     await shot("globe");
     assert.ok(
       await page.evaluate(() => {

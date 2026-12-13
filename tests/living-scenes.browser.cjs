@@ -205,7 +205,7 @@ const evidence=[];
  await scene('about');
  await page.waitForTimeout(1100);
  assert.equal(await page.locator('.film-ground .film-shot').count(),1,'Retired scenes are released');
- await context.route('**/assets/winter-v2/about/far.webp',route=>route.abort());
+ await context.route('**/assets/folio/peaks.webp',route=>route.abort());
  await page.reload({waitUntil:'domcontentloaded'});
  await scene('about');
  assert.equal(await page.locator('#main').getAttribute('data-film-quality'),'fallback');

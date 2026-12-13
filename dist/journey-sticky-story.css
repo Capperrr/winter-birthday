@@ -1,4 +1,4 @@
-/* B's travelling book. One native scroll surface, with an independent sticky photograph rail. */
+/* The travelling book. One native scroll surface, with an independent sticky photograph rail. */
 
 .about-panel .journey-page {
   scroll-margin-top:var(--index-height);
@@ -18,12 +18,12 @@
   align-items: end;
   flex: none;
   padding: 0 0 clamp(14px,2.3vw,29px);
-  border-bottom: 1px solid #344b623a;
+  border-bottom: 1px solid #8e684d60;
   color: #1e3d34;
 }
 .journey-page[data-sticky-story="on"] .journey-eyebrow { color: #855a37; font: 600 .7rem/1.4 var(--sans); letter-spacing: .12em; }
 .about-panel .journey-heading h2 {
-  color: #1e3d34;
+  color: #133c36;
   font: 500 clamp(1.65rem,3.55vw,3.55rem)/1.42 var(--cn-serif);
   text-shadow: none;
   letter-spacing: -.04em;
@@ -67,8 +67,8 @@
   top: 50%;
   width: clamp(140px,72%,490px);
   height: 87%;
-  border-radius: 2px;
-  filter: none;
+  border-radius:0;
+  filter:drop-shadow(1px 6px 6px #37221130);
   transition: transform .76s cubic-bezier(.18,.81,.21,1),opacity .56s cubic-bezier(.23,.65,.37,1);
 }
 .about-panel .journey-page[data-sticky-story="on"] .journey-photo img {
@@ -108,40 +108,56 @@
 .journey-page[data-sticky-story="on"] .journey-letter > :not(.journey-sticky-story) { display: none !important; }
 .journey-sticky-story { display: grid; gap: clamp(22px,4vh,49px); }
 .journey-story-card {
-  --story-border: #536b7d3c;
+  --postmark:#963d23;
+  isolation:isolate;
   position: relative;
   min-width: 0;
   min-height: clamp(390px,57svh,610px);
-  padding: clamp(19px,2.7vw,41px) 0 clamp(24px,4vw,50px) clamp(17px,2.6vw,35px);
+  padding:clamp(24px,3.1vw,48px) clamp(19px,3vw,48px);
   align-content: center;
-  border-left: 1px solid var(--story-border);
-  color: #27394b;
-  background: none;
+  color:#183830;
+  background:url("assets/letters/paper-grain.svg"),#fff8e7;
+  box-shadow:1px 2px 1px #71442129,0 9px 19px -8px #52351942;
 }
-.journey-story-card[data-active="true"] { --story-border: #475f83a8; }
-.journey-story-card .journey-chapter { display: none; }
-.journey-story-card .journey-period { margin: 0 0 9px; color: #355484; font: 600 .73rem/1.5 var(--sans); letter-spacing: .06em; }
-.journey-story-card h3 { margin: 0 0 13px; font: 500 clamp(1.38rem,2.25vw,2.5rem)/1.46 var(--cn-serif); color: #23374c; letter-spacing: -.035em; }
+/* Five letters share the edge of the travelling stationery. The cancellation
+   on a stamp only darkens once this stop has a saved reply. */
+.journey-story-card:nth-child(even){--postmark:#206556}
+.journey-story-card::before {
+  content:""; position:absolute; inset:0 0 auto; height:6px;
+  background:repeating-linear-gradient(120deg,#9a432c 0 15px,transparent 15px 31px,#175653 31px 46px,transparent 46px 62px);
+}
+.journey-story-card::after {
+  content:""; position:absolute; top:14px; right:4%; width:clamp(71px,8vw,119px);
+  aspect-ratio:245/180; background:url("assets/folio/postage.svg") center/contain no-repeat;
+  opacity:.36; transform:rotate(6deg); transition:opacity .5s,transform .5s;
+}
+.journey-story-card:has(.journey-story-saved:not([hidden]))::after {opacity:1;transform:rotate(-5deg)}
+.journey-story-card .journey-chapter {
+  display:block; color:var(--postmark); max-width:73%; letter-spacing:.13em;
+  font:600 10px/1.6 var(--sans); margin:0 0 12px;
+}
+.journey-story-card .journey-period { margin: 0 0 9px; color:var(--postmark); font: 600 .73rem/1.5 var(--sans); letter-spacing: .06em; }
+.journey-story-card h3 { margin: 0 0 13px; font: 500 clamp(1.38rem,2.25vw,2.5rem)/1.46 var(--cn-serif); color:#163e34; letter-spacing: -.035em; }
 .journey-story-card .journey-fact { color: #536175; font: .85rem/1.45 var(--sans); }
 .journey-story-card .journey-prose, .journey-story-card .journey-question p {
   margin: 0;
-  color: #25394d;
+  color:#263a34;
   font: 400 clamp(1.05rem,1.32vw,1.23rem)/1.94 var(--cn-serif);
   text-shadow: none;
   letter-spacing: 0;
 }
 .journey-story-card .journey-question { margin-top: 19px; padding: 0 0 0 12px; border-left: 1px solid #69809750; background: none; }
-.journey-story-card .journey-question > span { color: #3e597b; font: 600 .7rem/1.55 var(--sans); }
-.journey-story-card .journey-signature { margin: 18px 0 6px; color: #4d6071; font: italic 500 clamp(1.18rem,2vw,1.65rem)/1.24 var(--serif); }
+.journey-story-card .journey-question > span { color:var(--postmark); font: 600 .7rem/1.55 var(--sans); }
+.journey-story-card .journey-signature { margin: 18px 0 6px; color:#785038; font: italic 500 clamp(1.18rem,2vw,1.65rem)/1.24 var(--serif); }
 .journey-story-write {
   display: inline-flex;
   align-items: center;
   min-height: 44px;
   padding: 0;
   border: 0;
-  border-bottom: 1px solid #526b8751;
-  background: none;
-  color: #305276;
+  padding-inline:16px;
+  background:#193f39;
+  color:#fff5dc;
   font: .83rem/1.45 var(--cn-serif);
   text-align: left;
 }
@@ -248,14 +264,15 @@
   }
   .about-panel .journey-page[data-sticky-story="on"] .journey-frame { height: clamp(148px,24svh,310px); }
   .about-panel .journey-page[data-sticky-story="on"] .journey-photo { height: 82%; }
-  .journey-story-card { border-left-width: 0; border-top: 1px solid var(--story-border); min-height: min(41svh,400px); padding-left: 0; }
+  .journey-story-card .journey-chapter {font-size:9px;letter-spacing:.08em}
+  .journey-story-card { border:0; min-height: min(41svh,400px); padding-left: 0; }
   .about-panel .journey-heading h2 { font-size:clamp(22px,6.3vw,32px); }
   .about-panel .journey-heading { flex-wrap: wrap; gap: 3px 12px; }
   .journey-visual #journey-credits-open { min-height: 44px; }
 }
 @media (max-width: 600px) {
   .journey-stops button { padding-inline: 1px; font-size: clamp(.65rem,3vw,.8rem); }
-  .journey-story-card { min-height: 0; }
+  .journey-story-card { min-height:0; }
 }
 @media (max-height: 555px) {
   .journey-visual { position: relative; top: 0; }

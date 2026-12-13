@@ -181,6 +181,31 @@ export async function createOurWorld(
     frameTimes = frameTimes.filter((n) => t - n < 1000);
     if (!reduced || moving) frameId = requestAnimationFrame(tick);
   }
+  // The index can scrub past 100 places in a single gesture. Fetch just the
+  // selected print once the dial settles, and defer full photos until arrival.
+  let printTimer;
+  const fieldPrint = $("atlas-print"), fieldPhoto = $("place-field-photo");
+  function previewPrint(p) {
+    clearTimeout(printTimer);
+    const image = p.media[0];
+    fieldPrint.setAttribute("aria-label", "看" + p.name + "的风景");
+    if (image && fieldPhoto.src === image.thumbnail && fieldPhoto.naturalWidth) {
+      fieldPrint.dataset.state = "ready";
+      return;
+    }
+    fieldPrint.dataset.state = "loading";
+    $("field-credit").textContent = p.name;
+    if (!isActive || !image) return;
+    printTimer = setTimeout(() => {
+      fieldPhoto.onload = () => {
+        if (P[index] !== p || fieldPhoto.src !== image.thumbnail) return;
+        fieldPrint.dataset.state = "ready";
+        $("field-credit").textContent = [image.author, image.license].filter(Boolean).join("  ·  ");
+      };
+      fieldPhoto.onerror = () => { fieldPrint.dataset.state = "missing"; };
+      fieldPhoto.src = image.thumbnail;
+    }, 105);
+  }
   function select(i, animate = true) {
     index = (i + P.length) % P.length;
     const p = P[index];
@@ -196,6 +221,7 @@ export async function createOurWorld(
     lastInput = performance.now();
     dirty = true;
     wake();
+    previewPrint(p);
     $("num").textContent = pad(index);
     $("place-en").textContent = p.en;
     $("place-cn").textContent = p.name;
@@ -412,7 +438,7 @@ export async function createOurWorld(
     $("flight").classList.remove("exit");
     flying = false;
   }
-  $("enter").onclick = () => arrive(index);
+  fieldPrint.onclick = $("enter").onclick = () => arrive(index);
   function openDest() {
     const p = P[index];
     $("dest-index").textContent = `FIELD / ${pad(index)} OF 100`;
@@ -999,6 +1025,7 @@ export async function createOurWorld(
       isActive = value;
       root.host.dataset.active = String(value);
       if (!value) {
+        clearTimeout(printTimer);
         input.cancel();
         ++flightToken;
         flying = false;
@@ -1008,6 +1035,7 @@ export async function createOurWorld(
         drag = pinch = null;
         velocityLon = velocityLat = 0;
       } else {
+        if (!sheetsOpen()) previewPrint(P[index]);
         resize();
         dirty = true;
       }
@@ -1041,6 +1069,8 @@ export async function createOurWorld(
     }),
     dispose() {
       isActive = false;
+      clearTimeout(printTimer);
+      fieldPhoto.onload = fieldPhoto.onerror = null;
       input.dispose();
       cancelAnimationFrame(frameId);
       renderer.dispose();

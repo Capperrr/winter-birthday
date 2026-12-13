@@ -43,32 +43,37 @@
 .film-shot[data-exposure="out"] *,
 .film-shot[data-exposure="out"]::after { animation-play-state:paused!important; }
 
-/* Midnight gallery. Its architecture remains legible behind the photographic planes. */
-.film-shot[data-shot="about"] .film-reading-light { background:linear-gradient(#091a24a9,transparent 23%),linear-gradient(90deg,#051616e8 1%,#051c21ab 30%,#0d201e46 72%,#05121197),linear-gradient(0deg,#061919ea,transparent 56%); }
-.film-shot[data-shot="about"]::after {
-  content:""; position:absolute; inset:0; pointer-events:none;
-  background:url('assets/winter-v2/air/light_shafts_amber.webp') 78% 32% / cover no-repeat;
-  opacity:.12; mix-blend-mode:screen;
-  animation:gallery-aperture 21s -8s ease-in-out infinite alternate;
+/* The paper landscape is one continuous print. Swifts move independently
+   above the ridges, even with the photographs held still. */
+.film-shot:is([data-shot="about"],[data-shot="envelope"]) .film-window-light { display:none; }
+.film-shot:is([data-shot="about"],[data-shot="envelope"]) .film-reading-light {
+  background:linear-gradient(0deg,#081f2a99,transparent 28%);
 }
-@keyframes gallery-aperture { from { opacity:.06; transform:translateX(1%); } to { opacity:.21; transform:translateX(-2.1%); } }
-
+.film-shot:is([data-shot="about"],[data-shot="envelope"])::after {
+  content:""; position:absolute; top:18%; right:9%; width:19%; aspect-ratio:345/134;
+  background:url('assets/folio/swifts.svg') center/contain no-repeat;
+  animation: swift-flight 18s -5s ease-in-out infinite alternate;
+}
+@keyframes swift-flight { from{transform:translate(-10%,8%) rotate(2deg)} to{transform:translate(26%,-22%) rotate(-6deg)} }
 /* A travelling photographic horizon, left of the stable reading surface. */
-.film-shot[data-travel="true"] { background:#e8e9e4; }
-.film-shot[data-travel="true"] .film-plane { right:38%; opacity:.36; }
-.film-shot[data-travel="true"] .film-reading-light { background:linear-gradient(90deg,#e7e9e747,#eef0e8a3 34%,#f0efe9f0 57%,#f0efe9f5),linear-gradient(0deg,#efeee8f5,transparent 80%); }
+.film-shot[data-travel="true"] { background:#f4ebd4; }
+.film-shot[data-travel="true"] .film-plane { right:35%; opacity:.52; }
+.film-shot[data-travel="true"] .film-reading-light { background:url("assets/folio/contours.svg") center/cover,linear-gradient(90deg,#ffedc832,#f0e5cb80 33%,#f0e5cb 61%),linear-gradient(0deg,#f0e5cb 4%,transparent 43%,#f5ecd8 85%); }
 .film-shot[data-travel="true"] .film-window-light { opacity:.13; }
-.film-shot[data-shot="notes"] .film-reading-light { background:#f1ece18a; }
+.film-shot[data-shot="notes"] .film-reading-light { background:linear-gradient(#f3eddcb5,#f8eedf57 48%,#fff6e044); }
 
-/* The envelope belongs to a forest room, with a low sill and reflected evening light. */
-.film-shot[data-shot="envelope"] .film-reading-light { background:linear-gradient(90deg,#0b2029c4,#18313c55 50%,#07151e85),linear-gradient(0deg,#06131de0,transparent 68%); }
-.film-shot[data-shot="envelope"]::after {
-  content:""; position:absolute; inset:65% -4% -10%;
-  background:linear-gradient(172deg,#152831ad,#08161de0); border-top:1px solid #9aa7a31f;
-  transform:perspective(900px) rotateX(12deg); transform-origin:bottom;
+.app-shell[data-film-scene="envelope"] :is(.destination-love-note,.letter-postscript) { color:#eee9dc; text-shadow:0 1px 9px #0b1922; }
+.app-shell[data-film-scene="envelope"] .letter-kicker {color:#582f20; text-shadow:none; font-weight:600;}
+@media (orientation:portrait) {
+  .film-shot[data-shot="about"]::after {top:14.6%;right:9%;width:14%}
 }
-.app-shell[data-film-scene="envelope"] :is(.letter-kicker,.destination-love-note,.letter-postscript) { color:#eee9dc; text-shadow:0 1px 9px #0b1922; }
-.app-shell[data-film-scene="envelope"] .keepsake-envelope { box-shadow:0 2px 3px #030b1a50,0 30px 34px -15px #0308129c,inset 0 1px #fff9ec; }
+@media (orientation:portrait) and (min-width:620px) {
+  .film-shot[data-shot="about"]::after {top:24%;right:11%;width:16%}
+}
+.app-shell[data-film-scene="envelope"] .keepsake-envelope {
+  border:6px solid transparent;
+  border-image:repeating-linear-gradient(130deg,#903d2d 0 14px,#f8ebc9 14px 29px,#175751 29px 43px,#f8ebc9 43px 58px) 6;
+  box-shadow:0 2px 3px #030b1a50,0 30px 34px -15px #0308129c,inset 0 1px #fff9ec; }
 .film-shot[data-shot="unlock"] .film-reading-light { background:radial-gradient(ellipse at 50% 48%,#fff8eac4,transparent 57%),linear-gradient(#fff3e554,transparent 42%,#fef5db86); }
 .app-shell[data-film-ready="unlock"] .unlock-page { background:transparent; }
 .app-shell[data-film-ready="unlock"] .unlock-nature { opacity:0; }
@@ -107,7 +112,7 @@
 .cosmos-root[data-film-ready] { background:#07111d; }
 .cosmos-root[data-film-ready]::before { content:none; }
 .film-shot:is([data-shot="universe"],[data-shot="gallery"]) .film-reading-light { background:linear-gradient(0deg,#06111e99,transparent 60%),linear-gradient(90deg,#07121d81,#07121d40 55%,#07121d75); }
-.film-shot[data-shot="gallery"] .film-plane { opacity:.69; }
+.film-shot[data-shot="gallery"] .film-plane { opacity:.48; }
 .film-shot:is([data-shot="universe"],[data-shot="gallery"]) .film-air-light {
   background-image:url('assets/winter-v2/air/stars_sparse.webp');
   animation:constellation-light 17s -7s ease-in-out infinite alternate;
@@ -173,3 +178,5 @@
 @media (prefers-reduced-motion: reduce) {
   .film-shot,.film-plane,.film-plane img,.cosmos-root .cosmos-particle-pair i { animation: none !important;transition: none !important; }
 }
+.film-shot[data-shot="envelope"] .film-reading-light {background:linear-gradient(transparent 58%,#06252b9e 76%,#061c2488)}
+#main[data-destination="greeting"] .film-shot[data-shot="envelope"] .film-reading-light {background:none}

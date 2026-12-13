@@ -1,0 +1,12 @@
+<svg viewBox="0 0 36 112" xmlns="http://www.w3.org/2000/svg">
+<defs>
+ <linearGradient id="wood"><stop stop-color="#a36639"/><stop offset=".22" stop-color="#f4d095"/><stop offset=".66" stop-color="#dfb478"/><stop offset=".93" stop-color="#c6884a"/><stop offset=".96" stop-color="#754320"/></linearGradient>
+ <linearGradient id="metal" x2="0" y2="1"><stop stop-color="#696253"/><stop offset=".32" stop-color="#f8ecce"/><stop offset=".75" stop-color="#584637"/></linearGradient>
+</defs>
+<path d="M6 6L10 0H31L30 96L24 105L3 105Z" fill="#865732"/>
+<path d="M6 2L27 2L25 104L4 104Z" fill="url(#wood)"/>
+<path d="M10 8L8 100M19 58L17 86M16 4L13 42M20 12L20 35" stroke="#a76c43" stroke-width=".7" opacity=".46"/>
+<path d="M4 42L31 41L31 48L5 49Z" fill="#784228"/>
+<path d="M2 44L32 43 32 48 2 49Z" fill="url(#metal)"/>
+<path d="M2 46L1 54M32 44L33 56" stroke="#544638" stroke-width="2.5"/>
+</svg>

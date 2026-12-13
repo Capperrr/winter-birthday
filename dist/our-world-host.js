@@ -101,7 +101,7 @@ async function mount() {
   if (world) return world;
   if (!mounting) {
     surface.setAttribute("data-embedded", "true");
-    mounting = import("./our-world/index.js?v=meadow-1")
+    mounting = import("./our-world/index.js?v=field-1")
       .then(({ mountOurWorld }) =>
         mountOurWorld(surface, {
           onExit: () => closeWorld(),

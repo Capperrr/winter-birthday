@@ -18,7 +18,7 @@
   }
   function enter(to){
     const group={
-      about:['.winter-about-entry-kicker','.winter-about-context h2','.winter-about-context .winter-about-current-name'],
+      about:['.winter-about-entry-kicker','.winter-about-context h2'],
       notes:['.about-heading h2','.about-reading-hint'],
       destination:['.letter-kicker','.destination-love-note','.letter-postscript'],
       unlock:['.unlock-overline','.unlock-name','.unlock-help'],

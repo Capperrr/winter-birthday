@@ -6,6 +6,7 @@
   const cosmosRoot = document.getElementById('cosmos-root');
   const about = document.getElementById('panel-about');
   const journey = document.getElementById('journey-page');
+  const portrait = matchMedia('(orientation: portrait)');
   const reduced = matchMedia('(prefers-reduced-motion: reduce)');
   if (!shell || !cosmos || !cosmosRoot) return;
 
@@ -18,10 +19,14 @@
       ['foreground',asset(`${folder}/near`),.8]
     ]
   });
+  const illustrated = (name,focus) => ({
+    tone:'paper', focus, fallback:'assets/folio/'+name+'-small.webp',
+    planes:[['distance','assets/folio/'+name+'.webp',.48]]
+  });
   const scenes = {
-    about: layered('about','midnight','52% 45%'),
+    about: illustrated('peaks','37% 50%'),
     notes: { tone:'paper', focus:'50% 35%', fallback:'assets/about-botanical.webp', planes:[['distance','assets/about-botanical.webp',.1]] },
-    envelope: layered('letter','dusk','52% 47%'),
+    envelope: illustrated('airmail','65% 50%'),
     unlock: layered('unlock','paper'),
     cake: { tone:'midnight', local:true, fallback:'assets/cinematic-cake-empty.webp', planes:[] },
     letter: layered('lake','dusk','23% 48%'),
@@ -29,7 +34,7 @@
     finale: layered('childhood','dusk','50% 46%'),
     universe: layered('cosmos','midnight','56% 45%'),
     starlight: { tone:'midnight', local:true, planes:[] },
-    'private-letter': layered('closing','dusk','32% 56%'),
+    'private-letter': {...illustrated('writing','50% 50%'), tone:'dusk', portrait:'writing-tall'},
     gallery: layered('cosmos','midnight','56% 45%'),
     creator: layered('studio','midnight','50% 48%'),
     closing: layered('closing','dusk','50% 47%')
@@ -117,9 +122,10 @@
     const still=quiet();
     Object.assign(node.dataset,{shot:key,exposure:'loading',travel:String(!!config.travel),quality:still?'still':'layered'});
     node.style.setProperty('--photo-focus',config.focus);
-    const planes=still?[['distance',config.fallback,0]]:config.planes;
+    const print = config.portrait && portrait.matches ? illustrated(config.portrait,config.focus) : config;
+    const planes=still?[['distance',print.fallback,0]]:print.planes;
     const ready=Promise.all(planes.map(p=>texture(node,...p)));
-    return {node,ready,still,key};
+    return {node,ready,still,key,fallback:print.fallback};
   }
   function prepare(route) {
     const key=routeKey(route),config=scenes[key];
@@ -175,7 +181,7 @@
       let error = loaded.some(ok => !ok) ? 'Optional scene layer unavailable' : '';
       if (!loaded[0]) {
         node.replaceChildren();
-        const recovered = await texture(node,'distance',config.fallback,0);
+        const recovered = await texture(node,'distance',shot.fallback,0);
         if (request !== sequence) {node.remove();return false;}
         if (!recovered) {
           node.remove();
@@ -276,6 +282,10 @@
   new MutationObserver(freeze).observe(document.body,{attributes:true,attributeFilter:['data-our-world-open']});
   new MutationObserver(freeze).observe(shell,{attributes:true,attributeFilter:['data-motion','data-motion-paused']});
   new MutationObserver(freeze).observe(document.getElementById('cosmos-photo-lightbox'),{attributes:true,attributeFilter:['hidden']});
+  portrait.addEventListener('change',() => {
+    if (prepared?.key==='private-letter') prepared=null;
+    if (currentKey()==='private-letter') {requested='';sync();}
+  });
   reduced.addEventListener('change',() => {requested='';sync();});
   document.addEventListener('visibilitychange',freeze);
   window.addEventListener('pagehide',() => {cancelAnimationFrame(frame);frame=0;});

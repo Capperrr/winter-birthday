@@ -128,7 +128,8 @@
   });
 
   function sync() {
-    const gallery = cosmos.open && document.getElementById('cosmos-gallery').classList.contains('is-active');
+    const gallery = cosmos.open && memories.dataset.expanded === 'true' &&
+      document.getElementById('cosmos-gallery').classList.contains('is-active');
     const selected = gallery ? 'memories' : cosmos.open ? '' : shell.dataset.page === 'destination' ? shell.dataset.destination : shell.dataset.page;
     const active = enabled() && !document.hidden ? selected : '';
 
@@ -145,6 +146,7 @@
   new MutationObserver(sync).observe(shell,{
     attributes:true,attributeFilter:['data-page','data-destination','data-motion','data-motion-paused']
   });
+  new MutationObserver(sync).observe(memories,{attributes:true,attributeFilter:['data-expanded']});
   new MutationObserver(sync).observe(cosmos,{attributes:true,attributeFilter:['open']});
   if (lightbox) new MutationObserver(sync).observe(lightbox,{attributes:true,attributeFilter:['hidden']});
   sync();

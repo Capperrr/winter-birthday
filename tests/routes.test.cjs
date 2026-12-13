@@ -18,7 +18,7 @@ function start({ hash = '', storage = {}, session = {}, rejectSave = false, redu
     focus() { focused = this; }
     contains(node) { return node === this; }
     click() { if(!this.disabled)this.fire('click'); }
-    showModal() { this.open = true; }
+    show() { this.open=true; } showModal() { this.open = true; }
     close() { this.open = false; this.fire('close'); }
     setSelectionRange() {}
     scrollIntoView() { this.scrolledIntoView = true; }
@@ -26,7 +26,7 @@ function start({ hash = '', storage = {}, session = {}, rejectSave = false, redu
     animate(keyframes, options) { const animation = { cancelled: false, cancel() { this.cancelled = true; } }; animations.push({ target: this, keyframes, options, animation }); return animation; }
   }
   let focused;
-  for (const id of ['main', 'page-tabs', 'dream-photo', 'note-editor', 'note-status', 'note-input', 'editor-title', 'character-count', 'editor-close', 'editor-cancel', 'note-form', 'birthday-dialog', 'envelope-stage', 'open-envelope', 'open-birthday-letter', 'letter-page', 'letter-page-title', 'memory-wall', 'memory-china', 'memory-uk', 'birthday-okay-one', 'back-to-envelope', 'gift-envelope', 'envelope-letter', 'unfold-sheet', 'unlock-page', 'unlock-page-title', 'birthday-word', 'unlock-error', 'cake-dialog', 'birthday-cake', 'birthday-unlock-form', 'cake-dialog-close', 'cake-page', 'journey-page', 'journey-title', 'open-journey', 'journey-return', 'journey-end', 'letter-next', 'journey-afterword', 'afterword-back', 'afterword-home', 'afterword-continue', 'birthday-finale', 'finale-back', 'finale-home']) new Element(id);
+  for (const id of ['main', 'page-tabs', 'dream-photo', 'note-editor', 'note-status', 'note-input', 'editor-title', 'character-count', 'editor-close', 'editor-cancel', 'note-form', 'birthday-dialog', 'sky-mail', 'envelope-stage', 'open-envelope', 'open-birthday-letter', 'letter-page', 'letter-page-title', 'memory-wall', 'memory-china', 'memory-uk', 'birthday-okay-one', 'back-to-envelope', 'gift-envelope', 'envelope-letter', 'unfold-sheet', 'unlock-page', 'unlock-page-title', 'birthday-word', 'unlock-error', 'cake-dialog', 'birthday-cake', 'birthday-unlock-form', 'cake-dialog-close', 'cake-page', 'journey-page', 'journey-title', 'open-journey', 'journey-return', 'journey-end', 'letter-next', 'journey-afterword', 'afterword-back', 'afterword-home', 'afterword-continue', 'birthday-finale', 'finale-back', 'finale-home']) new Element(id);
   const tabs = ['about', 'home', 'destination'].map(page => { const e = new Element('tab-' + page); e.dataset.page = page; return e; });
   const panels = ['about', 'home', 'destination'].map(page => new Element('panel-' + page));
   const notes = Array.from({ length: 22 }, (_, i) => { const e = new Element(); e.dataset.noteId = String(i + 1); e.classes = ['sticky-note', i % 2 ? 'sage' : 'butter']; e.noteText = new Element(); e.querySelector = () => e.noteText; return e; });
