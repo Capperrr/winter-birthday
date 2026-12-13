@@ -32,7 +32,7 @@
   <body>
     <div id="world"><p id="loading" role="status">正在展开我们的地图…</p></div>
     <script type="module">
-      import { mountOurWorld } from "./index.js";
+      import { mountOurWorld } from "./index.js?v=field-1";
       const host = document.getElementById("world");
       try {
         const world = await mountOurWorld(host, {

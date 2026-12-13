@@ -1,4 +1,4 @@
-import { createOurWorld } from "./world.js";
+import { createOurWorld } from "./world.js?v=field-1";
 
 const base = new URL("./", import.meta.url);
 export async function mountOurWorld(host, options = {}) {
@@ -6,12 +6,14 @@ export async function mountOurWorld(host, options = {}) {
   const asset = (path) => new URL(path, base).href;
   const requests = await Promise.all(
     ["view.html", "world.css", "places.json"].map(async (path) => {
-      const response = await fetch(asset(path));
+      const response = await fetch(asset(path) + (path === "places.json" ? "" : "?v=field-1"));
       if (!response.ok)
         throw new Error(`Atlas ${path}: HTTP ${response.status}`);
       return response.text();
     }),
   );
+  host.style.setProperty("--atlas-face", 'url("' + asset("../assets/folio/meridian.svg") + '")');
+  host.style.setProperty("--atlas-chart", 'url("' + asset("../assets/folio/contours.svg") + '")');
   root.replaceChildren();
   const style = document.createElement("style");
   style.textContent = requests[1];

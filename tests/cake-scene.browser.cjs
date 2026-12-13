@@ -64,6 +64,8 @@ async function exercise(browser, [name, width, height]) {
     await context.grantPermissions(['camera']);
     await context.addInitScript(() => {
       sessionStorage.setItem('winter-birthday-word-solved', 'true');
+      // Onboarding has its own first-visit browser test; this suite tests the five wicks.
+      sessionStorage.setItem('winter-cake-guide-seen-v1', 'true');
       window.cameraFrameCount = 0;
       document.addEventListener('winter:hand-frame', () => { ++window.cameraFrameCount; });
     });

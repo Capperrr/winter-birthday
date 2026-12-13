@@ -27,7 +27,7 @@
   const reduced = window.matchMedia('(prefers-reduced-motion: reduce)');
   let portraitIndex = 0, lastPin = null;
   // Interaction feedback remains visual only; background music is controlled separately.
-  let celebrated = false, animationId = 0, particles = [], lastFrame = 0, effectEnd = 0, activeDrag = null;
+  let celebrated = false, animationId = 0, particles = [], lastFrame = 0, effectEnd = 0, activeDrag = null, surpriseScrollTimer = 0;
   const pieces = {left:false,right:false};
   const pieceClickUntil = {left:0,right:0};
   const palette = ['#ef889c','#eeb868','#8db8a5','#b5a0d1','#95bed4','#f1d5a1','#e5aabb'];
@@ -86,6 +86,7 @@
   if(!finalPage||!newspaper||!left||!right)return;
 
   function resetFinale(){
+    clearTimeout(surpriseScrollTimer);surpriseScrollTimer=0;
     cancelAnimationFrame(animationId);animationId=0;particles=[];celebrated=false;
     pieces.left=false;pieces.right=false;activeDrag=null;
     pieceClickUntil.left=pieceClickUntil.right=0;
@@ -142,6 +143,11 @@
     resetFinale();
     left.focus({preventScroll:true});
   });
+  finalPage.addEventListener('pointerdown',event=>{
+    if(!event.target.closest('.finale-actions'))return;
+    clearTimeout(surpriseScrollTimer);surpriseScrollTimer=0;
+    finalPage.scrollTo({top:finalPage.scrollTop,left:finalPage.scrollLeft,behavior:'instant'});
+  },{capture:true,passive:true});
   document.addEventListener('winter:finale-enter',()=>{resetFinale()});
   if(shell?.dataset.destination==='finale')resetFinale();
   let lastRoute=shell?.dataset.destination;
@@ -291,7 +297,7 @@
     left.disabled=right.disabled=true;
     surprise.hidden=false;
     const ms=quietMotion()?0:190;
-    window.setTimeout(()=>{
+    surpriseScrollTimer=window.setTimeout(()=>{
       if(shell.dataset.destination!=='finale'||!celebrated)return;
       spawnBalloons();startConfetti();
       surprise.scrollIntoView({behavior:quietMotion()?'instant':'smooth',block:'nearest'});

@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 1150" fill="none" stroke="#805d35">
+ <defs>
+  <pattern id="grid" width="85" height="85" patternUnits="userSpaceOnUse">
+   <path d="M0 85V0H85" stroke-opacity=".29" stroke-width="1"/>
+   <path d="M40 42h4m-2 -2v4" stroke-width=".8" opacity=".47"/>
+  </pattern>
+  <path id="shore" d="M-70 607Q128 588 125 452C124 388 168 421 190 370S230 340 271 313S295 284 308 216S443 224 469 170S499 116 572 114S721 32 761-67"/>
+  <g id="fan" opacity=".56" stroke-width=".8">
+   <use href="#shore"/><use href="#shore" transform="scale(.973)"/><use href="#shore" transform="scale(.949)"/><use href="#shore" transform="scale(.921)"/>
+   <use href="#shore" transform="scale(.89)"/><use href="#shore" transform="scale(.86)"/><use href="#shore" transform="scale(.814)"/>
+   <use href="#shore" transform="scale(.77)" stroke-width="2"/>
+  </g>
+  <g id="coast">
+   <use href="#fan"/><use href="#fan" transform="scale(.71) rotate(-6)"/><use href="#fan" transform="scale(.46) rotate(-3)"/>
+   <use href="#fan" transform="scale(1.31) rotate(1)"/>
+   <path d="M10 5l22 330S114 509 161 356Q171 330 260 290Q292 273 293 214C372 188 508 158 529 101Q580 61 655 0" fill="#c27f3a" stroke="none" opacity=".12"/>
+  </g>
+ </defs>
+ <path fill="url(#grid)" stroke="none" d="M0 0h1600v1150H0Z"/>
+ <g opacity=".59">
+  <use href="#coast" transform="translate(-40 -120) rotate(9)"/>
+  <use href="#coast" transform="translate(1700 1150) rotate(163)"/>
+  <use href="#coast" transform="translate(1445 -10) rotate(80) scale(.6)"/>
+  <path d="M-100 1200L1732 82M90 -70L1616 1200M-50 555Q555 734 1600 420M360 1250Q800 471 882 -10" stroke-dasharray="4 3" stroke-width=".6"/>
+  <circle cx="536" cy="538" r="504" stroke-width=".8"/><circle cx="536" cy="538" r="513" stroke-width=".8"/>
+ </g>
+</svg>

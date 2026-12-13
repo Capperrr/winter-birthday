@@ -6,6 +6,7 @@
   const cosmosRoot = document.getElementById('cosmos-root');
   const about = document.getElementById('panel-about');
   const journey = document.getElementById('journey-page');
+  const portrait = matchMedia('(orientation: portrait)');
   const reduced = matchMedia('(prefers-reduced-motion: reduce)');
   if (!shell || !cosmos || !cosmosRoot) return;
 
@@ -18,18 +19,22 @@
       ['foreground',asset(`${folder}/near`),.8]
     ]
   });
+  const illustrated = (name,focus) => ({
+    tone:'paper', focus, fallback:'assets/folio/'+name+'-small.webp',
+    planes:[['distance','assets/folio/'+name+'.webp',.48]]
+  });
   const scenes = {
-    about: layered('about','midnight','52% 45%'),
+    about: illustrated('peaks','37% 50%'),
     notes: { tone:'paper', focus:'50% 35%', fallback:'assets/about-botanical.webp', planes:[['distance','assets/about-botanical.webp',.1]] },
-    envelope: layered('letter','dusk','52% 47%'),
+    envelope: illustrated('airmail','65% 50%'),
     unlock: layered('unlock','paper'),
     cake: { tone:'midnight', local:true, fallback:'assets/cinematic-cake-empty.webp', planes:[] },
-    letter: layered('lake','paper','48% 48%'),
+    letter: layered('lake','dusk','23% 48%'),
     afterword: { tone:'paper', focus:'18% 50%', fallback:'assets/home/bay-original.jpeg', planes:[['distance','assets/home/bay-original.jpeg',.13]] },
-    finale: layered('childhood','paper','50% 46%'),
+    finale: layered('childhood','dusk','50% 46%'),
     universe: layered('cosmos','midnight','56% 45%'),
     starlight: { tone:'midnight', local:true, planes:[] },
-    'private-letter': { tone:'paper', local:true, planes:[] },
+    'private-letter': {...illustrated('writing','50% 50%'), tone:'dusk', portrait:'writing-tall'},
     gallery: layered('cosmos','midnight','56% 45%'),
     creator: layered('studio','midnight','50% 48%'),
     closing: layered('closing','dusk','50% 47%')
@@ -88,7 +93,7 @@
     document.dispatchEvent(new CustomEvent('winter:scene-ready',{detail:{key,quality}}));
   }
   function retire(node) {
-    if (!node || retirees.has(node)) return;
+    if (!node?.isConnected || retirees.has(node)) return;
     node.dataset.exposure = 'out';
     const timer = setTimeout(() => {node.remove();retirees.delete(node);},1050);
     retirees.set(node,timer);
@@ -108,11 +113,44 @@
     frame.append(plane);
     return image.decode().then(() => true).catch(() => {plane.remove();return false;});
   }
+  // Keep at most one decoded, detached shot. Warming a destination must
+  // never publish its palette or cover the page that still owns the controls.
+  let prepared=null;
+  function compose(key,config) {
+    const node=document.createElement('div');
+    node.className='film-shot';
+    const still=quiet();
+    Object.assign(node.dataset,{shot:key,exposure:'loading',travel:String(!!config.travel),quality:still?'still':'layered'});
+    node.style.setProperty('--photo-focus',config.focus);
+    const print = config.portrait && portrait.matches ? illustrated(config.portrait,config.focus) : config;
+    const planes=still?[['distance',print.fallback,0]]:print.planes;
+    const ready=Promise.all(planes.map(p=>texture(node,...p)));
+    return {node,ready,still,key,fallback:print.fallback};
+  }
+  function prepare(route) {
+    const key=routeKey(route),config=scenes[key];
+    prepared=config&&!config.local&&key!==requested ? compose(key,config) : null;
+    return prepared?.ready || Promise.resolve();
+  }
+  function flushPrevious(surface) {
+    for(const node of surface.querySelectorAll('.film-shot')) {
+      clearTimeout(retirees.get(node));
+      retirees.delete(node);
+      node.remove();
+    }
+  }
   async function setScene(key) {
     if (key === requested) return incoming;
+    incoming=null;
     requested = key;
     const request = ++sequence;
     const config = scenes[key];
+    const surface = cosmos.open ? sky : ground;
+    const owner = cosmos.open ? cosmosRoot : shell;
+    const light = config?.tone==='paper';
+    const changedTone = (owner.dataset.filmTone === 'paper')!==light;
+    if (changedTone || quiet()) flushPrevious(surface);
+    if (config) owner.dataset.filmTone=config.tone;
     if (key === 'home') {
       retire(active?.node);
       active = null;
@@ -131,25 +169,19 @@
       freeze();
       return true;
     }
-    const node = document.createElement('div');
-    node.className = 'film-shot';
-    node.dataset.shot = key;
-    node.dataset.exposure = 'loading';
-    node.dataset.travel = String(Boolean(config.travel));
-    node.dataset.quality = quiet() ? 'still' : 'layered';
-    node.style.setProperty('--photo-focus',config.focus);
-    const surface = cosmos.open ? sky : ground;
+    const shot = prepared?.key===key && prepared.still===quiet() ? prepared : compose(key,config);
+    prepared=null;
+    const {node,ready,still}=shot;
     surface.querySelectorAll('[data-exposure="loading"]').forEach(n => n.remove());
     surface.append(node);
-    const planes = quiet() ? [['distance',config.fallback,0]] : config.planes;
     incoming = (async () => {
-      const loaded = await Promise.all(planes.map(p => texture(node,...p)));
+      const loaded = await ready;
       if (request !== sequence) {node.remove();return false;}
-      let quality = quiet() ? 'still' : 'layered';
+      let quality = still ? 'still' : 'layered';
       let error = loaded.some(ok => !ok) ? 'Optional scene layer unavailable' : '';
       if (!loaded[0]) {
         node.replaceChildren();
-        const recovered = await texture(node,'distance',config.fallback,0);
+        const recovered = await texture(node,'distance',shot.fallback,0);
         if (request !== sequence) {node.remove();return false;}
         if (!recovered) {
           node.remove();
@@ -176,8 +208,8 @@
       target = [0,0];position = [0,0];
       active = {node,key,planes:[...node.querySelectorAll('.film-plane')]};
       publish(key,quality,error);
-      // A rendered loading frame establishes the start of the optical dissolve.
-      requestAnimationFrame(() => {
+      // A tone change must have the right light on the very first frame.
+      const expose = () => {
         if (request !== sequence) return;
         node.dataset.exposure = 'in';
         retire(previous);
@@ -185,7 +217,12 @@
           if (stale !== node) retire(stale);
         }
         freeze();
-      });
+      };
+      if(changedTone || quiet() || !previous) {
+        node.style.transition='none';
+        expose();
+        requestAnimationFrame(()=>node.style.removeProperty('transition'));
+      } else requestAnimationFrame(expose);
       return true;
     })();
     return incoming;
@@ -212,7 +249,7 @@
   }
   function wake() {if (!frame && active && !frozen) {lastFrame = 0;frame=requestAnimationFrame(project);}}
   function freeze() {
-    frozen = document.hidden || quiet() || (cosmos.open
+    frozen = document.hidden || !!document.body.dataset.ourWorldOpen || quiet() || (cosmos.open
       ? !document.getElementById('cosmos-photo-lightbox')?.hidden || Boolean(document.getElementById('winter-art-export')?.open)
       : shell.dataset.motionPaused === 'true');
     ground.dataset.paused = String(frozen || cosmos.open || shell.dataset.page === 'home');
@@ -222,7 +259,7 @@
     if (frozen) {cancelAnimationFrame(frame);frame=0;}
     else wake();
   }
-  function sync() {setScene(currentKey());freeze();}
+  function sync() {const ready=setScene(currentKey());freeze();return ready;}
   const scroll = () => {
     if (about.hidden || about.dataset.aboutMode !== 'notes') return;
     const top = about.getBoundingClientRect().top;
@@ -242,12 +279,17 @@
   new MutationObserver(sync).observe(cosmos,{attributes:true,attributeFilter:['open']});
   new MutationObserver(() => {scroll();sync();}).observe(about,{attributes:true,attributeFilter:['data-about-mode']});
   new MutationObserver(sync).observe(shell,{attributes:true,attributeFilter:['data-page','data-destination','data-about-theme']});
+  new MutationObserver(freeze).observe(document.body,{attributes:true,attributeFilter:['data-our-world-open']});
   new MutationObserver(freeze).observe(shell,{attributes:true,attributeFilter:['data-motion','data-motion-paused']});
   new MutationObserver(freeze).observe(document.getElementById('cosmos-photo-lightbox'),{attributes:true,attributeFilter:['hidden']});
+  portrait.addEventListener('change',() => {
+    if (prepared?.key==='private-letter') prepared=null;
+    if (currentKey()==='private-letter') {requested='';sync();}
+  });
   reduced.addEventListener('change',() => {requested='';sync();});
   document.addEventListener('visibilitychange',freeze);
   window.addEventListener('pagehide',() => {cancelAnimationFrame(frame);frame=0;});
   window.addEventListener('pageshow',sync);
-  window.WINTER_SCENES = {prepare:route => setScene(routeKey(route)), sync, current:() => ({key:sceneKey,requested,paused:frozen})};
+  window.WINTER_SCENES = {prepare, sync, current:() => ({key:sceneKey,requested,paused:frozen})};
   sync();
 })();

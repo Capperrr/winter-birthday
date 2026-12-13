@@ -26,8 +26,8 @@
     lalune: { title:'La Lune', artist:'Billie Marten', id:'1133221351', duration:'3 min+' },
     wheresmylove: { title:"Where's My Love (Acoustic)", artist:'SYML', id:'1606587580', duration:'3:59' }
   };
-  // Apple's published preview for song 1796262634, streamed from its own CDN.
-  const prettyURL = 'https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/82/2f/71/822f7108-b867-9ac7-ed6c-b376f692a3e8/mzaf_5371073073296748110.plus.aac.p.m4a';
+  // The same authorised Apple preview, streamed through our same-origin endpoint.
+  const prettyURL = new URL('api/pretty-preview', document.baseURI).href;
   const normalVolume = 0.36;
   let currentSong = 'pretty';
   let playing = false;

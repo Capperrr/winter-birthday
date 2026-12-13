@@ -84,7 +84,21 @@
 @keyframes puppy-step-b { 0%,100% { transform: rotate(30deg); } 50% { transform: rotate(-29deg); } }
 @keyframes puppy-tail { 0%,100% { transform: rotate(-8deg); } 50% { transform: rotate(12deg); } }
 
-/* Paper tears surround a quiet snowy window; the birthday word is the only input. */
+/* Let the snow reach the horizon instead of cutting the scene into bands. */
+#gift-envelope { cursor:pointer; }
+#envelope-stage .letter-kicker { font-size:11px; letter-spacing:.24em; }
+#envelope-stage .letter-postscript {
+  display:inline-flex; align-items:center; justify-content:center; gap:14px; margin-top:8px;
+  min-height:45px; background:none; padding:0 2px; font:400 14px/1.6 var(--cn-serif);
+  border:none; border-bottom:1px solid #f2dfb78f; color:#ffdfa7; border-radius:0; letter-spacing:.025em;
+}
+#envelope-stage .destination-love-note { font:400 clamp(15px,1.42vw,21px)/1.65 var(--cn-serif); }
+#envelope-stage .pressed-flower { display:none; }
+#gift-envelope .birthday-engraving {
+  content:""; position:absolute; width:20%; height:52%; bottom:2%; left:2%; z-index:3;
+  background:var(--press) center / contain no-repeat; opacity:.68; pointer-events:none;
+}
+
 .app-shell[data-destination='unlock'] { background: #eee7d4; color: #48634f; }
 .app-shell[data-destination='unlock'] .dream-landscape, .app-shell[data-destination='unlock'] .dream-shade { opacity: 0; }
 .app-shell[data-destination='unlock'] .destination-panel { display: block; }
@@ -94,9 +108,9 @@
 .unlock-nature { z-index: -3; }
 .unlock-nature img { display: block; width: 100%; height: 100%; object-fit: cover; object-position: center; filter: saturate(.7) brightness(1.07); }
 .unlock-mist { z-index: -2; background: radial-gradient(ellipse at center,#f1f2e52e,#e9e6dd00 60%); }
-.torn-paper { position: absolute; left: 0; right: 0; z-index: -1; background: url('assets/torn-paper-edge.svg') center / 100% 100% no-repeat; pointer-events: none; }
-.torn-paper-top { top: -1px; height: 22%; }
-.torn-paper-bottom { bottom: -1px; height: 25%; rotate: 180deg; }
+
+
+
 .unlock-center { position: absolute; top: 46%; left: 50%; width: min(690px, 93%); transform: translate(-50%, -50%); color: #3c5d50; text-align: center; z-index: 2; }
 .unlock-overline { margin: 0 0 25px; font-size: 7px; font-weight: 500; letter-spacing: 3px; color: #7a8d7d; }
 .happy-line { display: flex; align-items: baseline; justify-content: center; gap: 13px; }
@@ -173,8 +187,8 @@
   .unlock-name { font-size: 43px; margin: 17px 0 12px; letter-spacing: 2px; }
   .unlock-help { font-size: 8px; letter-spacing: .1px; }
   .unlock-error { font-size: 8px; max-width: 260px; margin-inline: auto; }
-  .torn-paper-top { height: 20%; }
-  .torn-paper-bottom { height: 29%; }
+
+
   .birthday-cake { width: clamp(108px, 29vw, 160px); left: 4%; bottom: 17px; }
   .holding-hands { width: clamp(113px, 31vw, 165px); right: 4%; bottom: 23px; }
   .cake-click-hint { font-size: 7px; max-width: 130px; }
@@ -213,7 +227,7 @@
   .unlock-center { top: 43%; }
   .birthday-cake { bottom: 8px; width: 105px; }
   .holding-hands { bottom: 12px; width: 112px; }
-  .torn-paper-bottom { height: 30%; }
+
 }
 @media (prefers-reduced-motion: reduce) {
   .cloud-bank, .puppy-runner, .puppy-body, .puppy-leg, .puppy-tail, .candle-flame { animation: none !important; }
@@ -222,4 +236,36 @@
   .puppy-runner { left: 24% !important; transform: none; }
   .puppy-two { left: 56% !important; }
   .unfold-sheet, .unlock-page, .cake-dialog, .string-knot *, .envelope-twine * { animation: none !important; transition: none !important; }
+}
+
+
+#unlock-page .unlock-overline { color:#345043; font-size:11px; letter-spacing:.17em; }
+#unlock-page .unlock-center { color:var(--evergreen); text-shadow:0 1px 10px #fff9e9; }
+#unlock-page .happy-line { align-items:center; }
+#unlock-page .happy-line input { color:var(--evergreen); padding-bottom:0; }
+#unlock-page .happy-line input::placeholder { opacity:.63; color:#394f41; font-size:.77em; }
+#unlock-page .unlock-name { color:#395647; }
+#unlock-page .unlock-submit {
+  width:46px; height:46px; border:0; color:var(--vellum); background:var(--evergreen);
+  font-size:20px; text-shadow:none;
+}
+#unlock-page .unlock-help { font:400 clamp(13px,1.18vw,17px)/1.8 var(--cn-serif); }
+#birthday-cake .cake-click-hint {
+  background:none; box-shadow:none; border:none; border-radius:0; padding:0;
+  gap:5px; min-height:43px; max-width:none; animation:none;
+}
+#birthday-cake .hint-copy, #birthday-cake .hint-copy small {
+  white-space:nowrap; font:400 clamp(12px,1.05vw,16px)/1.55 var(--cn-serif);
+  letter-spacing:0; color:#303e32;
+}
+#birthday-cake .hint-copy small { font-size:.9em; }
+@media(max-width: 600px){
+  #unlock-page .happy-line { gap:9px; }
+  #unlock-page .happy-line label { font-size:clamp(32px,10vw,43px); }
+  #unlock-page .happy-line input { font-size:clamp(33px,9.5vw,42px); }
+}
+@media(max-height:680px) and (max-width:740px){
+  #birthday-cake { width:90px; bottom:4px; }
+  #birthday-cake .hint-hand { display:none; }
+  #unlock-page .unlock-center { top:38%; }
 }

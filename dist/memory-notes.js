@@ -23,7 +23,10 @@
     item.counter.textContent = (index + 1) + ' / 3 · ' + (index === 2 ? '轻点从头重读' : '轻点纸条继续');
     item.paper.setAttribute('aria-label', item.label + '的纸条，第' + (index + 1) + '张，共3张，点击翻页');
     if (animations[country]) animations[country].cancel();
-    if (animate && !reduced.matches && typeof item.paper.animate === 'function') animations[country] = item.paper.animate([{ opacity: .1, translate: '0 8px' }, { opacity: 1, translate: '0 0' }], { duration: 360, easing: 'cubic-bezier(.22,.72,.22,1)' });
+    if (animate && !reduced.matches && shell.dataset.motion!=='off' && typeof item.paper.animate === 'function') animations[country] = item.paper.animate([
+      { opacity: .64, transform: 'perspective(1100px) rotateY(-8deg) translateY(9px)' },
+      { opacity: 1, transform: 'perspective(1100px) rotateY(0) translateY(0)' }
+    ],{duration:580,easing:'cubic-bezier(.18,.76,.22,1)'});
   }
   function next(country) {
     if (shell.dataset.destination !== 'letter' || papers[country].paper.hidden) return;
@@ -38,7 +41,10 @@
       event.preventDefault(); next(country);
     });
   });
-  document.querySelectorAll('[data-country]').forEach(button => listen(button, 'click', cancelAnimations));
+  document.querySelectorAll('[data-country]').forEach(button => listen(button, 'click', () => {
+    cancelAnimations();
+    render(button.dataset.country,true);
+  }));
   const observer = new MutationObserver(() => { if (shell.dataset.destination !== 'letter') cancelAnimations(); });
   observer.observe(shell, { attributes: true, attributeFilter: ['data-destination'] });
   listen(window, 'pagehide', event => {

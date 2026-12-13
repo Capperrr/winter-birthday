@@ -29,6 +29,7 @@ function relocate(){
  dock.classList.toggle('gesture-visible',visible);
  const cakeLocked=shell?.dataset.destination==='cake' && $('cake-page')?.dataset.cakeState==='unlit';
  dock.dataset.cakeLocked=String(cakeLocked);
+ toggle.setAttribute('aria-label',cakeLocked?'镜头设置':'切换触摸与隔空手势');
  touchButton.disabled=Boolean(cakeLocked);
  if(cakeLocked&&mode!=='camera')selectMode('camera');
 }
@@ -47,7 +48,9 @@ function selectMode(next){
  touchButton.setAttribute('aria-pressed',String(next==='touch'));
  airButton.setAttribute('aria-pressed',String(next==='camera'));
  cameraTools.hidden=next!=='camera';
- instructions.textContent='';
+ const cakeLocked=shell?.dataset.destination==='cake' && $('cake-page')?.dataset.cakeState==='unlit';
+ instructions.hidden=!cakeLocked;
+ instructions.textContent=cakeLocked?'把整只手放进镜头，捏合拇指和食指。保持捏合，移动火焰碰到每根烛芯，稍停一下。':'';
  if(next==='touch'){
   // Keep the optional preview until the candles are blown out.
   if(shell?.dataset.destination==='cake' && shell.dataset.cakeTouchUnlocked==='true' && stream){if(frame){cancelAnimationFrame(frame);frame=0;}cursor.hidden=true;}
@@ -60,11 +63,11 @@ async function getDetector(){
  if(detector)return detector;
  if(!loaded){
   loaded=(async()=>{
-   const base='https://cdn.jsdelivr.net/npm/@mediapipe/tasks-vision@1.2.3';
+   const base=new URL('assets/vendor/mediapipe/1.2.3',document.baseURI).href;
    const mp=await import(base+'/vision_bundle.mjs');
    const files=await mp.FilesetResolver.forVisionTasks(base+'/wasm');
    const options={baseOptions:{
-      modelAssetPath:'https://storage.googleapis.com/mediapipe-models/hand_landmarker/hand_landmarker/float16/1/hand_landmarker.task',
+      modelAssetPath:new URL('assets/vendor/mediapipe/models/hand_landmarker.float16-v1.task',document.baseURI).href,
       delegate:'GPU'
      },runningMode:'VIDEO',numHands:2,
      minHandDetectionConfidence:.5,minHandPresenceConfidence:.5,minTrackingConfidence:.5};
@@ -85,7 +88,7 @@ function stopCamera(message){
  lastVideoTime=-1;pinchWas=false;stablePose='';poseFrames=0;poseFired=false;swipeStart=null;
  if(shell) shell.dataset.cakeHandReady='false';
  if(message)tell(message);
- else if(mode==='camera')tell('摄像头已关闭。随时可以重新开启，触摸仍可使用。');
+ else if(mode==='camera')tell(shell?.dataset.destination==='cake'&&$('cake-page')?.dataset.cakeState==='unlit'?'摄像头已关闭，已点亮的蜡烛会保留。可重新开启镜头继续。':'摄像头已关闭。随时可以重新开启，触摸仍可使用。');
 }
 async function startCamera(){
  if(gestureBusy||mode!=='camera')return;
@@ -122,14 +125,14 @@ async function startCamera(){
     frame=requestAnimationFrame(track);
   }catch(_){
     if(request!==cameraRequest)return;
-    stopCamera('手势识别暂不可用。请检查网络后重新开启镜头。');
+    stopCamera(/MicroMessenger/i.test(navigator.userAgent)?'微信未能载入手势识别。请点右上角「…」在系统浏览器打开，再开启镜头。':'手势识别暂不可用。请检查网络后重新开启镜头。');
     document.dispatchEvent(new CustomEvent('winter:hand-model-unavailable'));
   }
  }catch(err){
   if(request!==cameraRequest)return;
-  const msg=err?.name==='NotAllowedError'?'没有获得摄像头权限，请在浏览器设置里允许访问。':
+  const msg=err?.name==='NotAllowedError'?(/MicroMessenger/i.test(navigator.userAgent)?'微信尚未允许网页使用摄像头。请检查相机权限，或点右上角「…」在系统浏览器打开。':'没有获得摄像头权限，请在浏览器设置里允许访问。'):
    err?.name==='NotFoundError'?'设备上没有找到可用摄像头。':
-   '摄像头/识别模型加载失败，请检查网络，或继续使用触摸模式。';
+   /MicroMessenger/i.test(navigator.userAgent)?'微信当前未能开启摄像头或手势识别。请点右上角「…」在系统浏览器打开，再允许相机。':'摄像头或识别模型未载入，请检查相机权限与网络后重试。';
   stopCamera(msg);
  }finally{if(request===cameraRequest){gestureBusy=false;startButton.disabled=false}}
 }
@@ -211,6 +214,7 @@ function track(t){
  if(!stream || mode!=='camera'){frame=0;return}
  frame=requestAnimationFrame(track);
  if(document.getElementById('winter-our-world-dialog')?.open)return;
+ if(document.getElementById('winter-cake-guide')?.open)return;
  if(t-lastDetect<85 || video.readyState<2 || video.currentTime===lastVideoTime)return;
  lastDetect=t;lastVideoTime=video.currentTime;
  let result;

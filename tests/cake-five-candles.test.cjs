@@ -22,6 +22,10 @@ function harness(camera=true, aspect='wide'){
   const tall=portrait.map(([x,y])=>({style:{transformOrigin:x+'px '+y+'px'},classList:cls()}));
   const canvasWidth = aspect === 'wide' ? 1536 : 1024;
   const page=box(),shell=box(),lighter=box(),anchor=box(),plane=box();
+  const spill=()=>({setAttribute(name,value){this[name]=Number(value)}});
+  const wideLight=spill(), portraitLight=spill();
+  plane.querySelector = selector => selector.includes('candles-wide') ? wideLight : portraitLight;
+  page.style.setProperty=(name,value)=>{page.style[name]=value};
   plane.dataset.aspect = aspect;
   plane.viewBox = {baseVal: {width: canvasWidth}};
   plane.querySelectorAll = selector => (selector.includes('candles-wide') ? desktop : portrait)
@@ -32,7 +36,8 @@ function harness(camera=true, aspect='wide'){
   shell.dataset.destination='cake';shell.dataset.cakeCamera=camera?'on':'off';
   shell.dataset.cakeHandReady=camera?'true':'false';
   anchor.getBoundingClientRect=()=>({left:11,top:11,width:2,height:2});
-  const elements={'cake-page':page,'main':shell,'grand-lighter':lighter,'lighter-flame-anchor':anchor,'cake-art-slot':plane};
+  const guide=box();guide.open=false;
+  const elements={'cake-page':page,'main':shell,'grand-lighter':lighter,'lighter-flame-anchor':anchor,'cake-art-slot':plane,'winter-cake-guide':guide};
   const document={
     hidden:false,getElementById:id=>elements[id],
     createElement:()=>box(),
@@ -50,7 +55,7 @@ function harness(camera=true, aspect='wide'){
     const [x,y] = (aspect === 'wide' ? desktop : portrait)[wick];
     for(let i=0;i<frames;i++)send(x / canvasWidth * 1000, y / canvasWidth * 1000);
   };
-  return {send,hold,page,shell,wide,tall,window, stop: () => {
+  return {send,hold,page,shell,wide,tall,window,guide,wideLight,portraitLight, stop: () => {
     shell.dataset.cakeCamera = 'off';
     window.WINTER_GESTURES.active = false;
     document.dispatchEvent(new Event('winter:camera-stopped'));
@@ -68,6 +73,21 @@ test('the 5 independent wick collisions light one at a time and complete once',(
  assert.ok(a.wide.every(f=>f.classList.lit));assert.ok(a.tall.every(f=>f.classList.lit));
  a.hold(4,40);assert.equal(a.completed,1);
 });
+test('the growing pool of light follows only the lit wicks in both orientations',()=>{
+ const a=harness();
+ assert.equal(Number(a.page.style['--wick-warmth']),0);
+ a.hold(0);
+ assert.equal(a.wideLight.cx,desktop[0][0]);
+ assert.equal(a.portraitLight.cx,portrait[0][0]);
+ const previousWidth=a.wideLight.rx;
+ const first=Number(a.page.style['--wick-warmth']);
+ assert.ok(first>0);
+ a.hold(1);
+ assert.equal(a.wideLight.cx,(desktop[0][0]+desktop[1][0])/2);
+ assert.equal(a.portraitLight.cx,(portrait[0][0]+portrait[1][0])/2);
+ assert.ok(a.wideLight.rx>previousWidth);
+ assert.ok(Number(a.page.style['--wick-warmth'])>first);
+});
 test('releasing the pinch does not erase the already lit candles',()=>{
  const a=harness();
  a.hold(0);for(let i=0;i<5;i++)a.send(200,260,false);
@@ -79,6 +99,10 @@ test('artwork readiness gates ignition even when a camera is live', () => {
  a.page.dataset.sceneReady = 'false';
  a.hold(0);
  assert.equal(a.count, 0);
+});
+test('reading the gesture demonstration cannot accidentally ignite a candle',()=>{
+ const a=harness();a.guide.open=true;a.hold(0,30);assert.equal(a.count,0);
+ a.guide.open=false;a.hold(0,20);assert.equal(a.count,1);
 });
 test('portrait wick geometry and camera restart preserve partial progress', () => {
  const a = harness(true, 'portrait');

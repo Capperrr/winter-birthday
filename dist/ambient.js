@@ -49,10 +49,9 @@
       animate(document.querySelector('.finale-polaroid-mat'),[{opacity:.1,translate:'0 22px'},{opacity:1,translate:'0 0'}],{delay:160,duration:950,fill:'backwards'});
     } else if (key === 'gallery') {
       reveal(document.querySelector('.cosmos-gallery-head'),40);
-      document.querySelectorAll('.photo-memory').forEach((photo,i) => {
-        animate(photo,[{opacity:0,translate:`${i%2?8:-8}px ${14+i%4*3}px`},{opacity:1,translate:'0 0'}],
-          {delay:(i%7)*48,duration:850,fill:'backwards'});
-      });
+      // The roll owns the individual prints, even while the sky enters.
+      animate(document.querySelector('.memory-stage'),
+        [{opacity:0},{opacity:1}],{duration:720,fill:'backwards'});
     } else if (key === 'letter') {
       reveal(document.querySelector('.letter-page-header'),80);
       reveal(document.querySelector('.country-selector'),290);

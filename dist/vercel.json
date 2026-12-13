@@ -3,6 +3,10 @@
     {
       "source": "/api/gwen-voice",
       "destination": "https://winter-birthday-voice-gwen5007-7871.vercel.app/api/gwen-voice"
+    },
+    {
+      "source": "/api/pretty-preview",
+      "destination": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/82/2f/71/822f7108-b867-9ac7-ed6c-b376f692a3e8/mzaf_5371073073296748110.plus.aac.p.m4a"
     }
   ]
 }

@@ -85,9 +85,13 @@
   let storyScrollFrame=0;
   let storyEdges=[];
   let storyStart=0;
+  let pinnedHeight=0;
   function measureStory(){
     if(!active){storyEdges=[];return;}
+    pinnedHeight=0;
     if(compactStory.matches && visual?.offsetHeight) {
+      const rail=getComputedStyle(visual);
+      if(rail.position==='sticky')pinnedHeight=visual.offsetHeight+parseFloat(rail.top);
       page.style.setProperty('--journey-rail-height', `${visual.offsetHeight}px`);
     }
     const top=scroller.getBoundingClientRect().top;
@@ -106,7 +110,7 @@
     const viewport=scroller.getBoundingClientRect();
     const rect=storyPanels[i].section.getBoundingClientRect();
     if(!viewport.height||!rect.height)return;
-    const offset=compactStory.matches && visual ? visual.offsetHeight+24 : Math.min(96,viewport.height*.16);
+    const offset=pinnedHeight ? pinnedHeight+15 : Math.min(96,viewport.height*.16);
     const target=scroller.scrollTop+rect.top-viewport.top-offset;
     const animated=smooth&&!calm();
     storyNavigationUntil=performance.now()+(animated?750:100);
@@ -116,7 +120,7 @@
     storyScrollFrame=0;
     if(!canStory()||noteDialog.open||credits.open||performance.now()<storyNavigationUntil)return;
     if(!storyEdges.length)measureStory();
-    const readingLine=scroller.scrollTop+scroller.clientHeight*(compactStory.matches?.68:.52);
+    const readingLine=scroller.scrollTop+pinnedHeight+(scroller.clientHeight-pinnedHeight)*(pinnedHeight ? .31 : .52);
     if(readingLine<storyStart)return;
     const firstBelow=storyEdges.findIndex(edge=>edge>readingLine);
     const nearest=firstBelow<0?stops.length-1:firstBelow;
