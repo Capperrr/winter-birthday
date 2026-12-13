@@ -6,7 +6,7 @@ export async function mountOurWorld(host, options = {}) {
   const asset = (path) => new URL(path, base).href;
   const requests = await Promise.all(
     ["view.html", "world.css", "places.json"].map(async (path) => {
-      const response = await fetch(asset(path));
+      const response = await fetch(asset(path) + (path === "places.json" ? "" : "?v=meadow-1"));
       if (!response.ok)
         throw new Error(`Atlas ${path}: HTTP ${response.status}`);
       return response.text();

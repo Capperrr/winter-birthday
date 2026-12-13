@@ -5,7 +5,7 @@
     ><span class="top-center mono">A PERSONAL ATLAS · EARTH / EDITION 01</span>
     <div class="top-actions">
       <button class="exit-world" data-exit-world type="button">
-        返回刚才的章节</button
+        离开地图</button
       ><button id="wish-index">想去的地方 <span id="wish-count">0</span></button
       ><button id="index-open">全部地点 ↗</button>
     </div>
@@ -13,7 +13,7 @@
   <section class="main">
     <div class="left">
       <div class="edition mono">
-        <span class="dot"></span> OUR WORLD · 一起看世界 / 100 个自然目的地
+        <span class="dot"></span> OUR WORLD 　/　 100 处自然风景
       </div>
       <h1 class="mast">Earth.<i> &amp; us.</i></h1>
       <p class="intro">
@@ -21,14 +21,14 @@
       </p>
       <div class="chapter" id="chapter">
         <div class="mono">
-          <span>NOW IN FOCUS</span><span id="type">COAST / OCEAN</span>
+          <span id="type">COAST / OCEAN</span>
         </div>
         <div class="num" id="num">001</div>
         <div class="place-en" id="place-en"></div>
         <div class="place-cn" id="place-cn"></div>
         <div class="location" id="location"></div>
         <button class="enter" id="enter">
-          <span>抵达这一站<span class="mono">ENTER DESTINATION</span></span
+          <span>看这里的风景<span class="mono">ENTER DESTINATION</span></span
           ><span>↗</span>
         </button>
         <div class="navrow">
@@ -41,10 +41,9 @@
     <section class="field" id="field" aria-label="可旋转的地球档案">
       <div class="field-head">
         <div>
-          <strong>EARTH / 01</strong>
-          <div class="mono field-gesture-hint">轻拖旋转 · 双指缩放 · 点亮点看照片</div>
+          <div class="mono field-gesture-hint">轻拖地球 · 双指缩放 · 点亮点看照片</div>
         </div>
-        <div class="mono">N ↑<br />LIVE POSITION</div>
+        <div class="mono">N ↑</div>
       </div>
       <div class="instrument" id="instrument">
         <div class="ring r4"></div>
@@ -63,7 +62,7 @@
       </div>
       <div class="field-foot">
         <div>
-          <div class="mono">CURRENT COORDINATES</div>
+
           <div class="coords" id="coords"></div>
         </div>
         <div class="field-tools">
@@ -75,7 +74,7 @@
     </section>
   </section>
   <footer class="foot">
-    <span class="mono">拖动地球，点选一处想去的风景</span>
+    <span class="mono">沿刻度，寻找下一个地方</span>
     <div class="dial">
       <b id="dial-num">001/100</b
       ><input
@@ -93,9 +92,9 @@
 <section class="overlay" id="index" hidden>
   <header class="overlay-top">
     <button class="exit-world" data-exit-world type="button">
-      返回刚才的章节</button
+      离开地图</button
     ><span class="mono">INDEX / ALL 100 PLACES</span
-    ><button class="close" id="index-close">返回地球 ×</button>
+    ><button class="close" id="index-close">← 返回地球</button>
   </header>
   <div class="index-wrap">
     <h2>Somewhere<i> on Earth.</i></h2>
@@ -113,7 +112,7 @@
 <section class="overlay destination" id="destination" hidden>
   <header class="overlay-top">
     <button class="exit-world" data-exit-world type="button">
-      返回刚才的章节</button
+      离开地图</button
     ><button class="close" id="dest-close">← 返回地球</button
     ><span class="mono" id="dest-index"></span
     ><button class="close" id="save-wish">♡ 想去</button>
@@ -175,9 +174,9 @@
 <section class="overlay" id="paint" hidden>
   <header class="overlay-top">
     <button class="exit-world" data-exit-world type="button">
-      返回刚才的章节</button
+      离开地图</button
     ><span class="mono">WINTER / POSTAL STUDIO</span
-    ><button class="close" id="paint-close">返回景点 ×</button>
+    ><button class="close" id="paint-close">← 返回景点</button>
   </header>
   <div class="paint-wrap postal">
     <div class="postal-title">
@@ -207,7 +206,7 @@
         </div>
         <div id="photo-options" class="photo-options"></div>
         <p class="post-hint">
-          系统已自动设计好正反面。不需要画画，只需选择你最喜欢的真实风景。
+          挑一张喜欢的风景，翻到背面写几句话。
         </p>
         <p class="post-credit" id="post-credit"></p>
       </div>
@@ -245,7 +244,7 @@
 <section class="overlay" id="export-panel" hidden>
   <header class="overlay-top">
     <button class="exit-world" data-exit-world type="button">
-      返回刚才的章节</button
+      离开地图</button
     ><span class="mono">A PRINT TO KEEP</span
     ><button class="close" id="export-close">返回明信片</button>
   </header>

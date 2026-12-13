@@ -351,7 +351,20 @@ function renderBubbles(t,dt){
  for(let i=bubbleSparks.length-1;i>=0;i--){const p=bubbleSparks[i];p.age+=dt;if(p.age>=p.life){bubbleSparks.splice(i,1);continue;}if(!reduced){p.x+=p.vx*dt;p.y+=p.vy*dt;p.vx*=Math.exp(-dt*2);p.vy*=Math.exp(-dt*2);p.vy+=14*dt;}const a=1-p.age/p.life;bubbleCtx.fillStyle=`hsla(${p.hue},95%,78%,${a})`;bubbleCtx.beginPath();bubbleCtx.arc(p.x,p.y,p.r*(.4+.6*a),0,6.283);bubbleCtx.fill();}
 }
 
-function frame(now){const dt=Math.min(.20,(now-prev)/1000);prev=now;hover+=(hoverTarget-hover)*(1-Math.exp(-dt*3.5));if(!reduced)target+=dt*.23*(1-hover);travel+=(target-travel)*(1-Math.exp(-dt*(now<touchBoostUntil?5.2:2.6)))*(1-hover*.95);if(Math.abs(travel-lastSort)>.65)sort(travel);smooth[0]+=(pointer[0]-smooth[0])*.10;smooth[1]+=(pointer[1]-smooth[1])*.10;yaw+=((Math.abs(pointer[0])<1.1?pointer[0]:0)-yaw)*.045;pitch+=((Math.abs(pointer[1])<1.1?pointer[1]:0)-pitch)*.045;scrollSpeed*=.95;day+=(dayTarget-day)*(1-Math.exp(-dt*2.4));gl.uniform1f(U.uDay,day);gl.clearColor(.004+day*.17,.006+day*.22,.003+day*.12,1);gl.clear(gl.COLOR_BUFFER_BIT);gl.enable(gl.BLEND);gl.disable(gl.DEPTH_TEST);gl.uniform2f(U.uMouse,...smooth);for(let j=0;j<4;j++){let age=Math.max(0,(now-lightStarts[j])/1000);touchLights[j*4+2]=Math.min(age,10);touchLights[j*4+3]=age<3.4?1:0;}gl.uniform4fv(U['uTouchLights[0]'],touchLights);gl.uniform1f(U.uTime,now*.001);gl.uniform1f(U.uTravel,((travel%100)+100)%100);gl.uniform1f(U.uHover,hover);gl.uniform1f(U.uYaw,yaw);gl.uniform1f(U.uPitch,pitch);gl.uniform1f(U.uPass,0);gl.blendFunc(gl.SRC_ALPHA,gl.ONE_MINUS_SRC_ALPHA);draw();gl.blendFunc(gl.SRC_ALPHA,gl.ONE);if(hover<.97){gl.uniform1f(U.uPass,2);draw();}gl.uniform1f(U.uPass,1);draw();renderConstellation(now*.001);renderButterflies(now*.001);renderBubbles(now*.001,dt);updateTitle(now*.001,dt);heroEl.style.setProperty("--title-stroke",(.0055*(1-hover)+.0002*hover).toFixed(5)+"em");heroEl.style.setProperty("--vector-weight",(1.1*(1-hover)+.10*hover).toFixed(2));document.documentElement.style.setProperty('--speed',scrollSpeed.toFixed(3));frameRequest=requestAnimationFrame(frame);}
+// Start the lettering on the next paint after a real flower frame. A timer
+// could run while a hidden or newly created iframe had not yet drawn.
+let painted=false;
+function revealGarden(){
+  loader.classList.add('gone');
+  ui.classList.add('on');
+}
+function frame(now){const dt=Math.min(.20,(now-prev)/1000);prev=now;hover+=(hoverTarget-hover)*(1-Math.exp(-dt*3.5));if(!reduced)target+=dt*.23*(1-hover);travel+=(target-travel)*(1-Math.exp(-dt*(now<touchBoostUntil?5.2:2.6)))*(1-hover*.95);if(Math.abs(travel-lastSort)>.65)sort(travel);smooth[0]+=(pointer[0]-smooth[0])*.10;smooth[1]+=(pointer[1]-smooth[1])*.10;yaw+=((Math.abs(pointer[0])<1.1?pointer[0]:0)-yaw)*.045;pitch+=((Math.abs(pointer[1])<1.1?pointer[1]:0)-pitch)*.045;scrollSpeed*=.95;day+=(dayTarget-day)*(1-Math.exp(-dt*2.4));gl.uniform1f(U.uDay,day);gl.clearColor(.004+day*.17,.006+day*.22,.003+day*.12,1);gl.clear(gl.COLOR_BUFFER_BIT);gl.enable(gl.BLEND);gl.disable(gl.DEPTH_TEST);gl.uniform2f(U.uMouse,...smooth);for(let j=0;j<4;j++){let age=Math.max(0,(now-lightStarts[j])/1000);touchLights[j*4+2]=Math.min(age,10);touchLights[j*4+3]=age<3.4?1:0;}gl.uniform4fv(U['uTouchLights[0]'],touchLights);gl.uniform1f(U.uTime,now*.001);gl.uniform1f(U.uTravel,((travel%100)+100)%100);gl.uniform1f(U.uHover,hover);gl.uniform1f(U.uYaw,yaw);gl.uniform1f(U.uPitch,pitch);gl.uniform1f(U.uPass,0);gl.blendFunc(gl.SRC_ALPHA,gl.ONE_MINUS_SRC_ALPHA);draw();gl.blendFunc(gl.SRC_ALPHA,gl.ONE);if(hover<.97){gl.uniform1f(U.uPass,2);draw();}gl.uniform1f(U.uPass,1);draw();renderConstellation(now*.001);renderButterflies(now*.001);renderBubbles(now*.001,dt);updateTitle(now*.001,dt);heroEl.style.setProperty("--title-stroke",(.0055*(1-hover)+.0002*hover).toFixed(5)+"em");heroEl.style.setProperty("--vector-weight",(1.1*(1-hover)+.10*hover).toFixed(2));document.documentElement.style.setProperty('--speed',scrollSpeed.toFixed(3));
+ if(!painted && !gl.isContextLost()){
+   painted=true;
+   requestAnimationFrame(revealGarden);
+ }
+ frameRequest=requestAnimationFrame(frame);
+}
 
 let frameRequest=0, inHome=parent===window, frameHidden=false;
 function syncRendering() {
@@ -378,7 +391,7 @@ canvas.addEventListener('webglcontextlost',()=>{
   syncRendering();
   voiceNotice('The flower sea lost its WebGL connection. Reload this page to return.');
 });
-sort(0);syncRendering();setTimeout(()=>{loader.classList.add('gone');ui.classList.add('on');},200);
+sort(0);syncRendering();
 })();
 
 </script></body></html>

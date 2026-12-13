@@ -101,7 +101,7 @@ async function mount() {
   if (world) return world;
   if (!mounting) {
     surface.setAttribute("data-embedded", "true");
-    mounting = import("./our-world/index.js")
+    mounting = import("./our-world/index.js?v=meadow-1")
       .then(({ mountOurWorld }) =>
         mountOurWorld(surface, {
           onExit: () => closeWorld(),
@@ -140,6 +140,7 @@ async function openWorld({ push = true, place = "" } = {}) {
   const ticket = ++serial;
   cancel();
   if (!dialog.open) {
+    window.WINTER_TRANSITIONS?.cancel();
     restore = snapshot();
     // A cold deep link rests over Home. An in-document deep link retains its current chapter.
     if (isWorld())
@@ -161,9 +162,9 @@ async function openWorld({ push = true, place = "" } = {}) {
   }
   phase = world ? "entering" : "loading";
   document.title = "Our World · 一起看世界 — WINTER & GWEN";
-  document.querySelector('meta[name="theme-color"]').content = "#f5f5f7";
+  document.querySelector('meta[name="theme-color"]').content = "#0a1b22";
   selectPrimaryChapter(true);
-  const previousName = cosmos.open ? "星空" : shell.dataset.page === "about" ? "About me" : shell.dataset.page === "destination" ? "生日故事" : "Home";
+  const previousName = cosmos.open ? "星空" : shell.dataset.page === "private-letter" ? "Letter" : shell.dataset.page === "about" ? "About Me" : shell.dataset.page === "destination" ? "生日故事" : "Home";
   sectionReturn.querySelector("span:last-child").textContent = "返回 " + previousName;
   entries.forEach((button) => button.setAttribute("aria-expanded", "true"));
   suspendBackground();

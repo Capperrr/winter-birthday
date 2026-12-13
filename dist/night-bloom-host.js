@@ -179,7 +179,9 @@ window.addEventListener('pagehide', event => {
 });
 
 function syncScene() {
-  const isHome = shell.dataset.page === 'home';
+  // A direct atlas link starts with a Home return route. Defer its WebGL
+  // context until the atlas actually returns; both renderers need GPU memory.
+  const isHome = shell.dataset.page === 'home' && !/^#our-world(?:\/|$)/.test(location.hash);
   const covered = document.body.dataset.ourWorldOpen === 'true' || cosmos.open;
   // Do not create a new Home WebGL/iframe surface behind a closing atlas top layer.
   // The body observer starts it after the chapter transition actually releases it.
@@ -188,6 +190,8 @@ function syncScene() {
   placeVoiceTap();
 
 }
+window.addEventListener('hashchange', syncScene);
+window.addEventListener('popstate', syncScene);
 new MutationObserver(syncScene).observe(shell, { attributes: true, attributeFilter: ['data-page'] });
 new MutationObserver(syncScene).observe(document.body, { attributes: true, attributeFilter: ['data-our-world-open'] });
 new MutationObserver(syncScene).observe(cosmos, { attributes: true, attributeFilter: ['open'] });

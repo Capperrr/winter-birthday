@@ -1,83 +1,18 @@
 /* The exhibition frame shared by the original routes. Navigation stays in one place. */
 :root {
   --gallery-edge: clamp(20px,4.4vw,90px);
-  --gallery-header: 84px;
+  --gallery-header: calc(86px + env(safe-area-inset-top,0px));
   --gallery-ink: #25364a;
   --gallery-rule: #283c4e30;
 }
 body { padding: 0; }
-.app-shell { height: 100svh; min-height: 0; border-radius: 0; }
+.app-shell { height: 100svh; height: 100dvh; min-height: 0; border-radius: 0; }
 .app-shell[data-page="about"][data-about-theme="night"],
 .app-shell[data-destination="cake"],
 .app-shell[data-destination="finale"] {
   --gallery-ink: #f6f0e7;
   --gallery-rule: #dce7f133;
 }
-.app-shell[data-destination="finale"] {
-  --gallery-ink: #273b54;
-  --gallery-rule: #273b5433;
-}
-.app-shell .site-header {
-  grid-template-columns: minmax(0,1fr) auto minmax(0,1fr);
-  height: var(--gallery-header);
-  min-height: var(--gallery-header);
-  padding: 0 var(--gallery-edge);
-  gap: clamp(12px,2vw,28px);
-  align-content: center;
-  border-bottom: 1px solid var(--gallery-rule);
-  color: var(--gallery-ink);
-  z-index: 7;
-}
-.app-shell .site-header .brand {
-  display: inline-flex;
-  gap: 8px;
-  align-items: center;
-  min-height: 44px;
-  color: var(--gallery-ink);
-}
-.app-shell .brand-symbol { width: 22px; height: 20px; }
-.app-shell .brand > span { color: inherit; font: 600 .83rem/1 var(--sans); letter-spacing: .15em; }
-.app-shell .glass-nav {
-  display: flex;
-  justify-content: center;
-  gap: clamp(12px,2vw,30px);
-  min-width: 0;
-  width: auto;
-  padding: 0;
-  border: 0;
-  border-radius: 0;
-  background: none;
-  box-shadow: none;
-  -webkit-backdrop-filter: none;
-  backdrop-filter: none;
-}
-.app-shell .glass-lens, .app-shell .glass-nav button svg { display: none; }
-.app-shell .glass-nav button {
-  position: relative;
-  padding: 0 5px;
-  min-width: 80px;
-  min-height: 64px;
-  border-radius: 0;
-  background: none;
-  color: inherit;
-  font: 500 .9rem/1.3 var(--sans);
-  letter-spacing: 0;
-}
-.app-shell .glass-nav button::after {
-  content: "";
-  position: absolute;
-  inset: auto 5px 2px;
-  height: 1px;
-  background: currentColor;
-  opacity: 0;
-  transform: scaleX(.35);
-  transition: opacity 260ms ease,transform 360ms cubic-bezier(.2,.7,.2,1);
-}
-.app-shell .glass-nav button[aria-selected="true"]::after { opacity: 1; transform: scaleX(1); }
-.app-shell .glass-nav button[aria-selected="true"] { font-weight: 600; }
-.app-shell .glass-nav button:active { transform: none; }
-.chapter-nav-label { display: grid; justify-items: center; gap: 6px; white-space: nowrap; }
-.chapter-nav-label small { font: 400 11px/1.3 var(--sans); letter-spacing: .025em; opacity: .72; }
 .app-shell .header-actions { gap: 6px; color: inherit; }
 .app-shell .header-actions :is(.winter-music-toggle,.motion-toggle) {
   display: inline-flex;
@@ -102,93 +37,95 @@ body { padding: 0; }
 .app-shell .header-actions .motion-toggle { border-color: transparent; }
 .app-shell :is(button,a,[tabindex]):focus-visible { outline-color: currentColor; }
 
-.app-shell[data-destination="letter"] { background: #f5f0e5; color: #25334a; }
-.app-shell[data-destination="letter"] .letter-page {
-  position: relative;
-  isolation: isolate;
-  max-width: none;
-  padding: clamp(21px,4vh,46px) var(--gallery-edge) 36px;
+/* A single spread. Landscape and note share the horizon. */
+.app-shell:is([data-destination="letter"],[data-destination="finale"]) { background:#0f2427; color:#faf3e7; }
+#letter-page {
+  display:grid; grid-template-columns:minmax(0,.9fr) minmax(0,1.15fr);
+  grid-template-areas:"heading note" "places note" "dogs dogs" "next next";
+  gap:0 clamp(32px,6vw,108px); align-content:center; align-content:safe center;
+  position:relative; isolation:isolate; max-width:none;
+  padding:clamp(18px,4vh,46px) max(var(--gallery-edge),(100% - 1190px)/2) 36px;
+  color:#fff5e1;
 }
-.letter-page .letter-page-header { width: min(1120px,100%); margin-inline: auto; gap: 14px; }
-.letter-page-header .page-eyebrow { display: none; }
-.app-shell[data-destination="letter"] .letter-page-header h2 {
-  margin: 0;
-  color: #25334a;
-  text-shadow: none;
-  font: 500 clamp(1.55rem,3vw,3rem)/1.45 var(--cn-serif);
-  letter-spacing: -.045em;
+#letter-page .letter-paper-light { display:none; }
+#letter-page .memory-layout { display:contents; }
+#letter-page .letter-page-header {
+  grid-area:heading; display:flex; flex-direction:column; gap:15px; align-items:start; align-self:end;
+  width:100%; padding:0; margin:0 0 30px; text-align:left;
 }
-.app-shell[data-destination="letter"] .memory-layout {
-  display: grid;
-  grid-template-columns: minmax(210px,.65fr) minmax(0,1.35fr);
-  grid-template-areas: "countries notes";
-  width: min(1120px,100%);
-  min-height: 0;
-  gap: clamp(28px,6vw,92px);
-  align-items: start;
-  align-content: start;
-  margin: clamp(20px,4vh,38px) auto 20px;
+#letter-page .back-to-envelope {
+  order:-1; position:static; color:#f5eddc; font:400 13px/1.6 var(--cn-serif); padding:0;
+  border:0; background:none; min-height:44px; backdrop-filter:none; -webkit-backdrop-filter:none;
 }
-.app-shell[data-destination="letter"] .country-selector {
-  grid-area: countries;
-  display: flex;
-  flex-direction: column;
-  flex-wrap: wrap;
-  align-items: flex-start;
-  justify-content: flex-start;
-  width: auto;
-  margin: 0;
-  padding: 0;
-  border: 0;
-  border-radius: 0;
-  background: none;
-  box-shadow: none;
-  gap: 24px;
+#letter-page .page-eyebrow {
+  display:block; margin:0 0 18px; text-shadow:none; color:var(--honey);
+  font:500 11px/1.5 var(--sans); letter-spacing:.18em;
 }
-.app-shell[data-destination="letter"] .country-button {
-  display: flex;
-  flex-direction: row;
-  align-items: center;
-  gap: 18px;
-  width: auto;
-  min-height: 44px;
-  padding: 12px 0;
-  border: 0;
-  border-radius: 0;
-  background: none;
-  box-shadow: none;
-  color: #344e65;
+#letter-page h2 {
+  max-width:9.25em; margin:0; color:inherit; text-shadow:0 2px 18px #14221d69;
+  font:500 clamp(27px,3.4vw,51px)/1.5 var(--cn-serif); letter-spacing:-.044em; text-wrap:balance;
 }
-.app-shell[data-destination="letter"] .country-button[aria-pressed="true"] { box-shadow: inset 0 -1px currentColor; }
-.app-shell[data-destination="letter"] .flag-frame { width: 50px; height: 32px; box-shadow: none; border: 0; margin: 0; }
-.app-shell[data-destination="letter"] .country-name { color: inherit; letter-spacing: .015em; font:500 15px/1.5 var(--sans); white-space:normal; }
-.app-shell[data-destination="letter"] .country-hint { display:block; color:#526459; font:400 13px/1.9 var(--cn-serif); text-align:left; margin:6px 0; }
-.app-shell[data-destination="letter"] .memory-wall {
-  grid-area: notes;
-  width: 100%;
-  min-height: 0;
-  padding: 0;
-  display: block;
-  border: 0;
-  box-shadow: none;
-  background: transparent;
+#letter-page .country-selector {
+  grid-area:places; align-self:start; display:flex; flex-direction:row; flex-wrap:wrap;
+  align-items:center; justify-content:start; width:100%; margin:0; padding:0;
+  border:0; border-radius:0; background:none; box-shadow:none; gap:10px 32px;
 }
-.app-shell[data-destination="letter"] .memory-note {
-  position: relative;
-  inset: auto;
-  width: 100%;
-  min-height: 180px;
-  max-width: none;
-  padding: clamp(21px,3vw,45px);
-  margin: 0;
-  transform: none;
-  color: #263646;
-  background-color: #ece3d3;
-  box-shadow: 0 7px 24px #342c1b14;
+#letter-page .country-button {
+  display:flex; flex-direction:row; align-items:center; gap:12px; width:auto; min-height:46px;
+  padding:6px 0; border:0; border-radius:0; background:none; box-shadow:none; color:#fffef4;
 }
-.app-shell[data-destination="letter"] .memory-letter-text { color: #263646; text-shadow: none; font-size: clamp(.96rem,1.35vw,1.19rem); }
-.app-shell[data-destination="letter"] .memory-signature { color: #516375; }
-.app-shell[data-destination="letter"] :is(.back-to-envelope,.letter-journey-invitation) { color: #344e65; }
+#letter-page .country-button[aria-pressed="true"] { color:var(--honey); box-shadow:inset 0 -1px currentColor; }
+#letter-page .flag-frame { flex:none; width:25px; height:17px; box-shadow:none; border:0; margin:0; }
+#letter-page .country-name { color:inherit; letter-spacing:.005em; font:500 clamp(19px,1.8vw,27px)/1.25 var(--serif); white-space:nowrap; }
+#letter-page .country-hint { width:100%; display:block; color:#ede4cd; font:400 14px/1.9 var(--cn-serif); text-align:left; margin:6px 0; }
+#letter-page .country-hint br { display:none; }
+#letter-page .memory-wall {
+  grid-area:note; width:100%; min-height:0; align-self:center; padding:0; margin:0;
+  display:block; border:0; box-shadow:none; background:transparent;
+}
+#letter-page .memory-note {
+  position:relative; inset:auto; isolation:isolate; width:100%; min-height:235px; max-width:none;
+  padding:clamp(26px,3.4vw,55px); margin:0; transform:none; transform-origin:15% 65%;
+  color:#233f39; background:#f7f2e3 url('assets/letters/paper-grain.svg');
+  box-shadow:0 22px 52px #04121752,0 3px 6px #0001; border-radius:1px;
+}
+#letter-page .memory-note::after {
+  content:""; position:absolute; bottom:0; left:3%; width:24%; aspect-ratio: .69;
+  z-index:-1; opacity:.23; background:var(--press) left bottom/contain no-repeat;
+}
+#letter-page .masking-tape { display:none; }
+#letter-page .memory-place { font:italic 600 22px/1.2 var(--serif); letter-spacing:.015em; color:var(--copper); }
+#letter-page .memory-note-counter { color:#43584c; text-align:right; }
+#letter-page .memory-signature { color:#725637; font:400 31px/1.34 Allura,var(--serif); }
+#letter-page .puppy-parade { grid-area:dogs; width:100%; margin:clamp(16px,4svh,42px) auto 0; opacity:.92; border-radius:0; }
+#letter-page .journey-invitation {
+  grid-area:next; width:100%; margin:12px auto 0; padding:17px 0 0;
+  flex-direction:row; align-items:center; justify-content:space-between; gap:10px;
+  border:0; border-top:1px solid #e3d5b649; background:none; box-shadow:none;
+}
+#letter-page .journey-invitation p { color:var(--honey); font-size:10px; }
+#letter-page .journey-invitation h3 { color:inherit; font-size:clamp(16px,1.5vw,23px); }
+#letter-page #letter-next {
+  width:auto; background:none; color:var(--honey); font:400 15px/1.6 var(--cn-serif);
+  border:0; border-radius:0; border-bottom:1px solid #e3d5b64d; padding:4px 0;
+}
+@media(max-width:820px) {
+  #letter-page { grid-template-columns:minmax(0,1fr); grid-template-areas:"heading" "places" "note" "dogs" "next"; justify-items:center; }
+  #letter-page .letter-page-header { align-items:center; max-width:620px; margin-bottom:12px; text-align:center; gap:8px; }
+  #letter-page .back-to-envelope { align-self:start; }
+  #letter-page h2 { max-width:none; font-size:clamp(21px,5.7vw,34px); }
+  #letter-page .page-eyebrow { margin-bottom:8px; }
+  #letter-page .country-selector { justify-content:space-around; gap:12px; margin-bottom:22px; max-width:520px; }
+  #letter-page .country-button { gap:8px; }
+  #letter-page .country-hint { display:none; }
+  #letter-page .memory-wall,#letter-page .journey-invitation { max-width:620px; }
+  #letter-page .puppy-parade { margin-top:18px; }
+}
+@media(max-width:380px) {
+  #letter-page .flag-frame { width:20px; height:14px; }
+  #letter-page .country-name { font-size:17px; }
+  #letter-page .memory-note { padding:22px; }
+}
 
 .app-shell[data-destination="afterword"] { background: #f5f0e5; color: #25334a; }
 .app-shell[data-destination="afterword"] .journey-afterword {
@@ -268,28 +205,22 @@ body { padding: 0; }
   .afterword-body { border-left: 0; border-top: 1px solid var(--gallery-rule); padding: 18px 0 0; }
   .app-shell[data-destination="afterword"] .afterword-copy h2 { font-size: clamp(1.9rem,5.3vw,3.3rem); }
 }
-@media (max-width: 720px) {
-  .app-shell[data-destination="letter"] .memory-layout { grid-template-columns: minmax(0,1fr); grid-template-areas: "countries" "notes"; gap: 26px; }
-  .app-shell[data-destination="letter"] .country-selector { flex-direction:row; flex-wrap:nowrap; justify-content:space-between; gap:16px; }
-  .app-shell[data-destination="letter"] .country-button { max-width:calc(50% - 8px); gap:10px; }
-  .app-shell[data-destination="letter"] .country-name { font-size:12px; }
-  .app-shell[data-destination="letter"] .flag-frame { width:34px; height:25px; flex:none; }
-  .app-shell[data-destination="letter"] .country-hint { display:none; }
+@media(min-width:901px){
+  #journey-afterword .afterword-heading { position:sticky; top:25px; padding-top:clamp(8px,1.5vh,20px); }
+  #journey-afterword .afterword-body { border:0; padding:16px 0 0 6%; }
+  #journey-afterword .afterword-overline { color:#2b463f; }
 }
-@media (max-width: 900px) {
-  :root { --gallery-header: calc(118px + env(safe-area-inset-top)); }
-  .app-shell .site-header { grid-template-columns: 1fr auto; grid-template-rows: 44px 64px; gap: 0 8px; padding: max(10px,env(safe-area-inset-top)) var(--gallery-edge) 0; }
-  .app-shell .glass-nav { grid-area: 2 / 1 / auto / -1; justify-self: stretch; justify-content: space-between; width: 100%; gap: 0; }
-  .app-shell .glass-nav button { flex: 1; min-width: 0; padding-inline: 5px; }
-  .app-shell .header-actions { grid-area: 1 / 2; }
-}
-@media (max-width: 600px) {
-  :root { --gallery-edge: 16px; }
-  .app-shell .brand-symbol { display: none; }
-  .app-shell .brand > span { font-size: .8rem; letter-spacing: .08em; }
-  .app-shell .glass-nav button { font-size: clamp(10px,2.9vw,13px); padding-inline:1px; }
-  .chapter-nav-label small { font-size: clamp(8.5px,2.25vw,10px); }
-  .app-shell .header-actions { gap: 0; }
+@media(max-width:900px){
+  #journey-afterword { padding-top:6px; }
+  #journey-afterword .afterword-heading {
+    padding:clamp(20px,4vh,42px) 6%; min-height:clamp(195px,30svh,365px);
+    display:flex; flex-direction:column; justify-content:end;
+    background:linear-gradient(0deg,#112833ce,transparent 85%),#21404a url('assets/home/bay-original.jpeg') center 55%/cover;
+  }
+  #journey-afterword .afterword-heading h2 { color:#fff9e9; }
+  #journey-afterword .afterword-overline { color:var(--honey); }
+  #journey-afterword .afterword-copy { padding-top:18px; }
+  #journey-afterword .afterword-body { border:none; padding:6px 1vw; }
 }
 @media (prefers-reduced-motion: reduce) {
   .home-retouch, .app-shell[data-page="home"] .home-art .landscape img { transition: none; }

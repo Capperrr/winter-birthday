@@ -116,6 +116,16 @@ const canIgnite=()=>current()&&!$('winter-cake-guide')?.open&&page.dataset.scene
 const clearCandidate=()=>{candidate=-1;dwellStart=0;};
 function updateProgress(){
  text.textContent=lit.size+' / 5';
+ // The spill is centred on the wicks that actually have a flame. The artwork
+ // uses different physical coordinates for portrait and landscape.
+ for(const [aspect,group] of [['wide','.candles-wide'],['portrait','.candles-tall']]){
+  const spill=plane.querySelector(group+' .grand-candle-warmth');
+  if(!spill)continue;
+  const burning=wickMaps[aspect].filter(wick=>lit.has(wick.index));
+  if(burning.length)spill.setAttribute('cx',String(burning.reduce((x,w)=>x+w.x,0)/burning.length));
+  spill.setAttribute('rx',String(65+17*burning.length));
+ }
+ page.style.setProperty('--wick-warmth',(lit.size*.116).toFixed(3));
  progress.dataset.complete=String(lit.size===5);
  progress.hidden=!current()&&lit.size===0;
  updateHint();

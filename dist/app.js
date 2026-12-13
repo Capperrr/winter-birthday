@@ -127,7 +127,8 @@
       shell.dataset.destination = 'idle';
       envelopeStage.inert = true;
     }
-    document.querySelector('meta[name="theme-color"]').content = route === 'private-letter' ? '#e9e3d8' : route === 'finale' ? '#f3eee4' : route === 'afterword' ? '#1c2b3a' : route === 'journey' ? '#f0efe9' : route === 'cake' ? '#16282a' : ['unlock', 'letter'].includes(route) ? '#eee7d4' : page === 'about' ? '#eae7d9' : page === 'destination' ? '#a0acb9' : '#000000';
+    document.querySelector('meta[name="theme-color"]').content =
+      route==='home' ? '#000000' : ['afterword','journey','unlock'].includes(route) ? '#f3efe6' : '#0c2226';
     document.title = route === 'private-letter' ? 'Loving the Tangible You in Finite Time — WINTER' : route === 'finale' ? '很荣幸参与你的25岁 — WINTER' : route === 'afterword' ? '而我偏偏在那里遇见了你 — WINTER' : route === 'journey' ? '你走过的路，我陪你再走一遍 — WINTER & GWEN' : route === 'cake' ? '为你点亮生日 — WINTER' : route === 'letter' ? '两个国家，都有和你一起的时光 — WINTER' : route === 'unlock' ? 'Happy ____ WINTERRRR' : page === 'about' ? '写给25岁的自己 — WINTER' : page === 'destination' ? '一封生日来信 — WINTER' : 'For WINTER — 生日快乐';
     if ((previousRoute === 'cake') !== (route === 'cake')) document.dispatchEvent(new CustomEvent('winter:celebration-route', { detail: { active: route === 'cake' } }));
     if (wasAbout !== (page === 'about')) document.dispatchEvent(new CustomEvent('winter:journey-route', { detail: { active: page === 'about' } }));
@@ -164,6 +165,12 @@
     showPage('unlock', true);
     unlockTitle.focus({ preventScroll: true });
   }
+  // The knot remains the primary control. Tapping the paper on a small
+  // screen delegates to the same guarded unfolding sequence.
+  envelopeCard.addEventListener('click',event=>{
+    if(!envelopeButton.contains(event.target))envelopeButton.click();
+  });
+  document.getElementById('open-birthday-letter').addEventListener('click',()=>envelopeButton.click());
   envelopeButton.addEventListener('click', () => {
     if (currentRoute !== 'destination' || !birthdayAccepted || shell.dataset.destination !== 'envelope' || openingTimer !== null) return;
     envelopeButton.disabled = true;
@@ -346,6 +353,7 @@
       const id = button.dataset.noteId;
       const text = notes[id] || '';
       button.querySelector('.note-text').textContent = text;
+      button.dataset.written = String(Boolean(text));
       button.setAttribute('aria-label', '第 ' + id + ' 张便利贴，' + (text ? text.slice(0, 30) + '，点击编辑' : '尚未写字，点击编辑'));
     });
   }

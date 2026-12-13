@@ -15,14 +15,14 @@
   intro.setAttribute('aria-label','About Me 第一章 · 七个瞬间');
   intro.innerHTML=
     '<div class="winter-about-context">'+
-      '<p class="winter-about-entry-kicker">About Me</p>'+
-      '<h2 tabindex="-1">关于你，先从这些瞬间开始。</h2>'+
+      '<p class="winter-about-entry-kicker" lang="en">Seven moments</p>'+
+      '<h2 tabindex="-1">关于你，<br>先从这些瞬间开始。</h2>'+
       '<p class="winter-about-current-name" aria-hidden="true"></p>'+
       '<p class="winter-about-stage-status" aria-live="polite"></p>'+
       '<p class="winter-about-gesture-hint">左右轻扫换一张，轻点中间看大图。</p>'+
       '<div class="winter-about-entry-nav" aria-label="切换照片">'+
-        '<button type="button" class="winter-about-previous" aria-label="上一张照片">‹</button>'+
-        '<button type="button" class="winter-about-next" aria-label="下一张照片">›</button>'+
+        '<button type="button" class="winter-about-previous" aria-label="上一张照片">←</button>'+
+        '<button type="button" class="winter-about-next" aria-label="下一张照片">→</button>'+
       '</div>'+
       '<button type="button" class="winter-about-to-notes">写给 25 岁的自己 <span aria-hidden="true">↓</span></button>'+
     '</div>'+
@@ -40,7 +40,10 @@
   readingHint.hidden=true;
   readingHint.innerHTML='<span class="about-reading-hint-copy"></span><span class="about-reading-arrow" aria-hidden="true">↓</span>';
   // Put the invitation in the heading's normal flow, never over a photo or private text.
-  notesHeading.append(readingHint);
+  const noteHint=document.createElement('p');
+  noteHint.className='margin-invitation';
+  noteHint.textContent='轻点一张便笺，写给未来的自己。';
+  notesHeading.append(noteHint,readingHint);
   let readingFrame=0;
   function updateReading(){
     readingFrame=0;
@@ -101,7 +104,7 @@
   let announced=-1;
   let clickSuppression=0;
   function distance(){
-    return Math.min(196,Math.max(90,stage.clientWidth*.24));
+    return Math.min(282,Math.max(95,stage.clientWidth*.29));
   }
   function setCardPositions(){
     frame=0;
@@ -110,11 +113,12 @@
       const d=i-position;
       const magnitude=Math.abs(d),sign=Math.sign(d);
       const factor=(1-Math.exp(-magnitude*.83))/(1-Math.exp(-.83));
-      const x=sign*space*factor,y=d*7;
+      const x=sign*space*factor,y=d*4+magnitude*10;
       const depth=-Math.min(298,magnitude*78);
-      const angle=-sign*Math.min(41,magnitude*21);
-      const scale=Math.max(.69,1-Math.min(magnitude,3)*.115);
-      const opacity=magnitude>3.05?0:Math.max(.21,1-Math.max(0,magnitude-.2)*.24);
+      const angle=-sign*Math.min(26,magnitude*15);
+      const scale=Math.max(.69,1-Math.min(magnitude,3)*.105);
+      const opacity=Math.max(0,Math.min(1,(2.98-magnitude)*1.5));
+      card.style.setProperty('--entry-shade',Math.min(.74,magnitude*.285).toFixed(3));
 
       card.style.setProperty('--entry-transform',
         'translate3d(calc(-50% + '+x.toFixed(2)+'px),calc(-50% + '+y.toFixed(2)+'px),'+depth.toFixed(2)+'px) rotateY('+angle.toFixed(1)+'deg) scale('+scale.toFixed(3)+')');
@@ -126,6 +130,9 @@
       card.style.pointerEvents=magnitude<=2.4?'auto':'none';
     });
     if (announced !== selected) {
+      if (announced>=0 && !reduce.matches && shell.dataset.motion!=='off') {
+        currentName.animate([{opacity:0,translate:(selected>announced?10:-10)+'px 0'},{opacity:1,translate:'0 0'}],{duration:420,easing:'ease-out'});
+      }
       announced=selected;
       previous.disabled=selected===0;
       next.disabled=selected===cards.length-1;
@@ -306,6 +313,7 @@
     if(reset){selected=3;position=3}
     about.dataset.aboutMode='intro';
     shell.dataset.aboutTheme='night';
+    document.querySelector('meta[name="theme-color"]').content='#0c2226';
     about.scrollTop=0;
     setCardPositions();
     scheduleReading();
@@ -314,6 +322,7 @@
     stopSettle();
     about.dataset.aboutMode='notes';
     shell.dataset.aboutTheme='paper';
+    document.querySelector('meta[name="theme-color"]').content='#f3efe6';
     scheduleReading();
     if (!focusHeading) return;
     about.scrollTop=0;

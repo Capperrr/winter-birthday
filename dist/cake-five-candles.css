@@ -16,7 +16,7 @@
  transition:opacity 230ms ease,scale 260ms ease;
 }
 .cake-page[data-cake-state='unlit'] .grand-candle-warmth{
- opacity:0!important;
+ opacity:var(--wick-warmth,0)!important;
 }
 .winter-candle-progress{
  position:absolute;
@@ -110,4 +110,22 @@
 }
 @media(prefers-reduced-motion:reduce){
  .winter-candle-pinch-hint{transition:none!important;animation:none!important}
+}
+
+/* Moving cloud light behind the pastry. Do not transform the scene plane:
+   its coordinates are also the camera and fingertip collision surface. */
+.grand-cake-tableau::after {
+  content:""; position:absolute; z-index:1; inset:-3% -7% 18%; pointer-events:none;
+  background:url("assets/winter-v2/air/fog_near_blue.webp") center/cover no-repeat;
+  opacity:.18;
+}
+@media(prefers-reduced-motion:no-preference) {
+  #main[data-motion="on"][data-destination="cake"] .grand-cake-tableau::after {
+    animation:moonlit-valley 28s -11s ease-in-out infinite alternate;
+  }
+}
+#main[data-motion-paused="true"] .grand-cake-tableau::after, body[data-our-world-open] .grand-cake-tableau::after {animation-play-state:paused!important;}
+@keyframes moonlit-valley {
+  from { transform:translateX(-4%); opacity:.11; }
+  to { transform:translateX(5%); opacity:.31; }
 }

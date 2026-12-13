@@ -5,7 +5,7 @@
 .gwen-afterword-ink{width:min(530px,92%);margin:20px auto 5px;transform:rotate(-2.5deg);opacity:.9}
 .gwen-afterword-ink img{display:block;width:100%;height:auto;filter:brightness(0) invert(92%) sepia(11%) saturate(500%) hue-rotate(340deg);opacity:.84}
 .gwen-final-birthday{display:block;width:min(660px,100%);height:auto;margin:8px auto 4px;padding:0 10px;object-fit:contain;filter:contrast(1.15) sepia(.28) saturate(.65)}
-.finale-phone-start{background:#7d586b!important;color:white!important;border-color:#7d586b!important;box-shadow:0 5px 15px #5d334338!important}
+.finale-phone-start{background:#f9e3b4!important;color:#102921!important;border-color:#f9e3b4!important;box-shadow:none!important}
 .finale-phone-start[hidden]{display:none!important}
 @media(max-width:800px){.gwen-note-signatures{width:min(300px,80%)}.gwen-final-birthday{width:min(560px,100%)}.gwen-afterword-ink{width:min(380px,94%)}}
 @media(max-width:550px){.gwen-note-signatures{margin:20px auto 4px;width:80%}.gwen-note-signatures img:first-child{max-width:150px}.gwen-note-signatures img:last-child{max-width:90px}}

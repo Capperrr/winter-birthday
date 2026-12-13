@@ -50,6 +50,21 @@ const cases=(process.env.WINTER_CASES||(web?'landscape,portrait,split,phone':'de
    assert.equal((await diag()).active,false);assert.equal((await diag()).phase,'sealed');assert.equal((await diag()).animating,0);assert.equal(await p.locator('.winter-about-card').count(),7);assert.equal(await p.locator('[data-note-id]').count(),22);
    await tap('#tab-private-letter');await p.waitForFunction(()=>WINTER_PRIVATE_LETTER.diagnostics().active);await phase('sealed');
    await p.emulateMedia({reducedMotion:'reduce'});await tap('#private-letter-seal');await phase('reading');await assertBody();assert.equal((await diag()).reduced,true);
+   // Reopening always begins with the seal. The bookmark targets a paragraph,
+   // so changing line breaks while the letter is folded cannot lose our place.
+   await p.locator('#private-letter-body p').nth(73).evaluate(el=>el.scrollIntoView({block:'start',behavior:'instant'}));
+   await p.waitForFunction(()=>sessionStorage.getItem('winter-finite-time-place-v1')==='73');
+   await tap('#tab-about');await p.waitForFunction(()=>!WINTER_PRIVATE_LETTER.diagnostics().active);
+   await p.setViewportSize({width:Math.max(320,width-64),height});
+   await tap('#tab-private-letter');await p.waitForFunction(()=>WINTER_PRIVATE_LETTER.diagnostics().active);await phase('sealed');
+   await tap('#private-letter-seal');await phase('reading');
+   await tap('#private-letter-resume');
+   await p.waitForFunction(()=>{
+    const el=document.getElementById('private-letter-body').children[73];
+    const offset=el.getBoundingClientRect().top-document.getElementById('panel-private-letter').getBoundingClientRect().top;
+    return document.activeElement===el&&offset>=-2&&offset<100;
+   });
+   await p.setViewportSize({width,height});
    await tap('#tab-destination');await p.waitForFunction(()=>document.querySelector('#birthday-dialog').open);assert.equal(await p.locator('#main').getAttribute('data-destination'),'greeting');await p.keyboard.press('Escape');
    assert.deepEqual(errors,[]);
    const report={engine:web?'WebKit':'Chromium',version:browser.version(),viewport:[width,height],dpr:2,physicalDevice:false,atlasChecked:!process.env.WINTER_SKIP_ATLAS,scrollMethod:web&&touch?'native keyboard PageDown':'native browser mouse wheel',paragraphs:data.paragraphs.length,font,nav,checks:['fifth independent primary chapter beside Our World','sealed before gesture; no birthday gate','love u seal loads as SVG','envelope stays centred when seal releases','flap, raised sheet and continuous unfold render','all 173 original paragraphs and signature retained','readable phone/tablet type and no horizontal overflow','actual browser vertical scroll','atlas return preserves reading state and scroll','reading can return to envelope','navigation safely interrupts opening','reduced motion retains complete letter','Destination birthday gate remains intact'].filter(check=>!process.env.WINTER_SKIP_ATLAS||!check.startsWith('atlas return')),errors};fs.writeFileSync(path.join(out,prefix+'-report.json'),JSON.stringify(report,null,2));console.log('PASS',prefix);

@@ -11,6 +11,12 @@ const paperSlot=document.getElementById('private-letter-paper-slot');
 const reading=document.getElementById('private-letter-reading');
 const copy=document.getElementById('private-letter-sheet-content');
 const status=document.getElementById('private-letter-status');
+const resume=document.getElementById('private-letter-resume');
+const body=document.getElementById('private-letter-body');
+const bookmarkKey='winter-finite-time-place-v1';
+let place=0, pendingScroll=0, meadow;
+const entrances=[...document.querySelectorAll('[data-enter-meadow]')];
+try { place=Number(sessionStorage.getItem(bookmarkKey)) || 0; } catch { /* Keep the marker in memory. */ }
 const reduced=matchMedia('(prefers-reduced-motion:reduce)');
 const animations=new Set();
 let data=null,loading=null,serial=0,active=false,phase='sealed',width=root.clientWidth;
@@ -34,12 +40,63 @@ async function load(){
   document.getElementById('private-letter-signature').textContent=value.signature;
   const fragment=document.createDocumentFragment();
   for(const text of value.paragraphs){const paragraph=document.createElement('p');paragraph.textContent=text;fragment.append(paragraph);}
-  document.getElementById('private-letter-body').replaceChildren(fragment);
+  body.replaceChildren(fragment);
   data=value;return value;
  }).catch(error=>{loading=null;throw error;});
  return loading;
 }
+// The paragraph survives changes in line wrapping and rotation. No letter
+// content or personal text is copied into storage.
+function bookmark(){
+ pendingScroll=0;
+ if(!active||phase!=='reading'||root.scrollTop<450||root.hidden||reading.hidden)return;
+ const paragraphs=body.children;
+ const line=root.getBoundingClientRect().top+65;
+ let lo=0,hi=paragraphs.length;
+ while(lo<hi){
+  const mid=(lo+hi)>>>1;
+  if(paragraphs[mid].getBoundingClientRect().bottom<line)lo=mid+1;
+  else hi=mid;
+ }
+ if(!lo||lo===place||lo===paragraphs.length)return;
+ place=lo;
+ try {sessionStorage.setItem(bookmarkKey,String(lo));} catch { /* Storage may be disabled. */ }
+}
+root.addEventListener('scroll',()=>{
+ if(!pendingScroll&&phase==='reading')pendingScroll=requestAnimationFrame(bookmark);
+},{passive:true});
+resume.addEventListener('click',()=>{
+ const paragraph=body.children[place];
+ if(phase!=='reading'||!paragraph)return;
+ paragraph.scrollIntoView({block:'start',behavior:quiet()?'instant':'smooth'});
+ paragraph.tabIndex=-1;
+ paragraph.focus({preventScroll:true});
+ if(!quiet())paragraph.animate([{color:'#97512f'},{color:'#443e35'}],{duration:1750,easing:'ease-in'});
+});
+// Keep the garden optional and completely out of the initial reading path.
+async function visitMeadow(event) {
+ const trigger=event.currentTarget, ticket=serial;
+ if(!active||phase!=='reading'||reading.hidden||!data)return;
+ for(const button of entrances)button.setAttribute('aria-busy','true');
+ try{
+  if(!meadow){
+   const {createMeadow}=await import('./letter-meadow.js?v=1');
+   if(ticket!==serial||!active||reading.hidden)return;
+   meadow=createMeadow({root,shell,reading,paragraphs:data.paragraphs,quiet});
+  }
+  meadow.enter(trigger);
+ }catch(error){
+  console.warn('Letter garden unavailable',error);
+  const label=trigger.lastChild;
+  const original=label.textContent;
+  label.textContent='花园未能打开，轻点重试';
+  setTimeout(()=>{label.textContent=original;},3500);
+ }finally{for(const button of entrances)button.removeAttribute('aria-busy');}
+}
+for(const button of entrances)button.addEventListener('click',visitMeadow);
 function reset({focus=false}={}){
+ meadow?.leave(false);
+ cancelAnimationFrame(pendingScroll);pendingScroll=0;
  ++serial;cancelAnimations();state('sealed');root.removeAttribute('aria-busy');
  cover.hidden=false;reading.hidden=true;reading.removeAttribute('style');
  copy.hidden=true;paper.inert=true;paper.setAttribute('aria-hidden','true');
@@ -48,6 +105,7 @@ function reset({focus=false}={}){
  if(focus)seal.focus({preventScroll:true});
 }
 function revealDocument(){
+ resume.hidden=!(place>0&&body.children[place]);
  cover.hidden=true;reading.removeAttribute('style');reading.hidden=false;paperSlot.append(paper);
  paper.removeAttribute('style');cancelAnimations();
  copy.hidden=false;paper.inert=false;paper.removeAttribute('aria-hidden');
