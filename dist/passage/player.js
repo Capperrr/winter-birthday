@@ -2,6 +2,12 @@
 const $=id=>document.getElementById(id);
 const scene=$('scene'),forest=$('forest'),movie=forest.querySelector('video'),deck=$('deck'),intro=$('intro'),mist=$('mist'),flare=$('flare'),preface=$('preface'),letter=$('letter'),info=$('info');
 const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches||new URLSearchParams(location.search).has('still');
+const wood='../wild/wood'+(matchMedia('(orientation:portrait)').matches?'-tall':'');
+const mark=Math.max(0,Math.min(8.15,Number(new URLSearchParams(location.search).get('at'))||0));
+movie.poster=wood+'.webp';
+movie.muted=true;
+movie.src=wood+'.mp4'+(mark?'#t='+mark:'');
+if(mark)movie.addEventListener('loadedmetadata',()=>{if(movie.currentTime<.1)movie.currentTime=mark},{once:true});
 const clamp=(v,min=0,max=1)=>Math.max(min,Math.min(max,v)),ease=(a,b,t)=>{const v=clamp((t-a)/(b-a));return v*v*(3-2*v)};
 const mod=n=>(n%5+5)%5,pi=Math.PI;
 const names=['DAZHOU','SCHOOL\nDAYS','NAN’AN','SOUTHAMPTON','SHENZHEN'],places=['四川达州','达州一中','重庆南岸','南安普顿','深圳相遇'];
@@ -135,12 +141,12 @@ function render(){
   const wide=innerWidth,high=innerHeight;
   const beam=ease(1.22,2.18,t)*(1-ease(2.18,2.95,t));
   if(t<7.4||dirty){
-    forest.style.transform='scale('+(1+.16*ease(.1,2.52,t))+')';
+    forest.style.transform='scale('+(1+.048*ease(.1,2.52,t))+')';
     forest.style.opacity=1-ease(1.95,3.25,t)*.88;
     forest.style.clipPath='inset(0 0 '+(ease(2.03,3.38,t)*100)+'% 0)';
     mist.style.opacity=ease(1.95,3.25,t);
     preface.style.opacity=ease(.16,.74,t)*(1-ease(1.48,2,t));
-    flare.style.opacity=beam;flare.style.transform='scale('+(beam*1.5+.22)+')';
+    flare.style.opacity=beam*.52;flare.style.transform='scale('+(beam*1.5+.22)+')';
     intro.style.transform='translateY('+((1-fade)*57-68*album)+'vh)';
     intro.style.opacity=fade*(1-ease(5.17,6.23,t));
   }

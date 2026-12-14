@@ -9,12 +9,17 @@
   box.append(frame);
   document.body.append(box);
   const style = document.createElement('style');
-  style.textContent = `#winter-passage{position:fixed;inset:0;background:#040909 url(./passage/grove.webp) center/cover;width:100%;height:100%;max-height:none;max-width:none;margin:0;border:none;border-radius:0;overflow:hidden;padding:0;color:#fff}
+  style.textContent = `#winter-passage{position:fixed;inset:0;background:#040909 url(./wild/wood.webp) center/cover;width:100%;height:100%;max-height:none;max-width:none;margin:0;border:none;border-radius:0;overflow:hidden;padding:0;color:#fff}
   #winter-passage::backdrop{background:#030608}#winter-passage iframe{display:block;width:100%;height:100%;border:none;background:#040909}
   #winter-passage:not([open]){display:none!important}
   #main #panel-about #journey-page{height:0!important;min-height:0!important;max-height:0!important;opacity:0!important;overflow:hidden!important;margin:0!important;padding:0!important;pointer-events:none!important}
-  #main #about-journey-bridge{min-height:min(72svh,620px);background:linear-gradient(180deg,#050c0ebf,#06151359 45%,#030b0dd9),url(./passage/grove.webp) 50% 54% /cover;color:#fff;isolation:isolate;position:relative;border:0;border-radius:0}
-  #main #about-journey-bridge .about-idea-emblem{display:none}#main #about-journey-bridge :is(p,h2){color:#fffef6;text-shadow:0 2px 14px #0008}#main #about-journey-bridge #open-journey{background:transparent;color:white;border:0;border-bottom:1px solid #f3ecda99;padding:10px 0;border-radius:0;box-shadow:none}`;
+  #winter-passage iframe{opacity:0;transition:opacity .4s ease}
+  #winter-passage[data-ready] iframe{opacity:1}
+  #winter-passage{background:#081c18 url(./wild/wood.webp) center / cover}
+  @media(orientation:portrait){#winter-passage{background-image:url(./wild/wood-tall.webp)}}
+  @media(prefers-reduced-motion:reduce){#winter-passage iframe{transition:none}}
+  `;
+  frame.addEventListener('load',()=>{if(box.open&&frame.hasAttribute('src'))box.dataset.ready='true'});
   document.head.append(style);
   old.inert = true;
   const leave = (to='about') => {
@@ -26,12 +31,27 @@
   function sync() {
     if (shell.dataset.route === 'journey') {
       if (!box.open) {
-        frame.src = new URL('./passage/scene.html'+(shell.dataset.motion==='off'?'?still=1':''),document.baseURI).href;
+        delete box.dataset.ready;
+        const url=new URL('./passage/scene.html?v=alpine25',document.baseURI);
+        if(shell.dataset.motion==='off')url.searchParams.set('still','1');
+        const stream=shell.querySelector('.wild .is-current[data-reel^="wood"] video');
+        if(stream?.readyState>=2){
+          const mark=stream.currentTime.toFixed(2);
+          url.searchParams.set('at',mark);
+          try{
+            const still=document.createElement('canvas');
+            still.width=960;still.height=Math.round(960*stream.videoHeight/stream.videoWidth);
+            still.getContext('2d').drawImage(stream,0,0,still.width,still.height);
+            box.style.backgroundImage='url('+still.toDataURL('image/jpeg',.88)+')';
+          }catch{}
+        }
+        frame.src=url.href;
         box.showModal();
         frame.focus();
       }
     } else {
       if(box.open) box.close();
+      box.style.backgroundImage='';
       if(frame.hasAttribute('src')) frame.removeAttribute('src');
     }
   }

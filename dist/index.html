@@ -46,10 +46,9 @@
   <script src="portrait-coverflow.js?v=ipad-touch-20261118" defer></script>
   <script src="about-entry.js?v=wild2" defer></script>
   <script src="gwen-handwriting-phone.js?v=phone-tap-1" defer></script>
-  <script src="cosmos-chapter.js?v=cosmos-return-2" defer></script>
+  <script src="cosmos-chapter.js?v=alpine25" defer></script>
   <script src="cosmos-glass-album.js?v=field-1" defer></script>
   <script src="gesture-controls.js?v=cake-guide-1" defer></script>
-  <script src="creator-studio.js?v=wechat-help-1" defer></script>
   <script src="cake-five-candles.js?v=meadow-1" defer></script>
   <script src="cake-guide.js?v=1" defer></script>
   <script src="ambient.js?v=field-1" defer></script>
@@ -57,7 +56,7 @@
   <script src="cinematic-scenes.js?v=field-1" defer></script>
   <link rel="stylesheet" href="winter-film.css?v=field-1">
   <link rel="stylesheet" href="night-bloom.css?v=meadow-1">
-  <script src="winter-film.js?v=dusk15" defer></script>
+  <script src="winter-film.js?v=alpine25" defer></script>
   <script src="scene-transitions.js?v=field-1" defer></script>
   <script type="module" src="night-bloom-host.js?v=meadow-1"></script>
   <link rel="stylesheet" href="our-world-integration.css?v=field-1">
@@ -68,9 +67,9 @@
   <link rel="stylesheet" href="private-letter.css?v=dusk15">
   <script type="module" src="private-letter.js?v=dusk15"></script>
   <link rel="stylesheet" href="meadow.css?v=1">
-  <script defer src="passage/hook.js?v=25"></script>
-  <link rel="stylesheet" href="wild/chapters.css">
-  <script src="wild/chapters.js" defer></script>
+  <script defer src="passage/hook.js?v=alpine25"></script>
+  <link rel="stylesheet" href="wild/chapters.css?v=alpine25">
+  <script src="wild/chapters.js?v=alpine25" defer></script>
 </head>
 <body>
   <a class="skip-link" href="#page-content">跳到主要内容</a>
@@ -610,45 +609,18 @@
         <p>如果可以，我想让未来的很多个平常日子，也慢慢成为我们的回忆。</p>
       </div>
       <p class="cosmos-gallery-bottom">A LITTLE UNIVERSE, HELD CLOSE · FOR WINTER</p>
-      <button class="cosmos-continue" id="cosmos-gallery-to-creator" type="button">下一页 · 为自己庆生吧 <span aria-hidden="true">↗</span></button>
-    </section>
-    <section id="cosmos-creator" class="cosmos-stage cosmos-stage-creator" aria-labelledby="cosmos-creator-title">
-      <div class="creator-stage-background" aria-hidden="true"><video id="winter-creator-video" autoplay muted playsinline></video></div>
-      <div class="creator-stage-head">
-        <span class="creator-overline">A LITTLE GIFT FOR THE ARTIST IN YOU</span>
-        <h2 id="cosmos-creator-title">为自己庆生吧！<span>我心中 TOP 1 的创作者</span></h2>
-        <p>这一页换你来留下作品。把镜头当作画纸，用手指或手势，为自己的 25 岁画一点什么。</p>
-      </div>
-      <canvas id="winter-creator-canvas" class="creator-draw-canvas" aria-label="可用手指或摄像头手势绘画的全屏画布"></canvas>
-      <div class="creator-hello" id="creator-hello" aria-live="polite" hidden>good morning! welcome to my life!</div>
-      <div id="winter-creator-toolbar" class="creator-toolbar">
-        <button type="button" id="creator-tools-toggle" class="creator-tools-toggle" aria-controls="creator-tools-panel" aria-expanded="false"><span>画具 · 颜色与笔触</span><span class="creator-tools-chevron" aria-hidden="true">⌃</span></button>
-        <div id="creator-tools-panel" class="creator-tools-panel">
-        <p class="creator-toolbar-title">YOUR LITTLE CANVAS <span aria-hidden="true">·</span> 自由创作</p>
-        <div class="creator-colours" id="winter-creator-colours" role="group" aria-label="画笔颜色">
-          <button type="button" data-colour="#ffffff" aria-pressed="false" aria-label="白色" style="--swatch:#ffffff"></button>
-          <button type="button" data-colour="#232323" aria-pressed="true" aria-label="黑色" style="--swatch:#232323"></button>
-          <button type="button" data-colour="#e98a73" aria-pressed="false" aria-label="珊瑚红" style="--swatch:#e98a73"></button>
-          <button type="button" data-colour="#ec8ba8" aria-pressed="false" aria-label="粉色" style="--swatch:#ec8ba8"></button>
-          <button type="button" data-colour="#83b9df" aria-pressed="false" aria-label="蓝色" style="--swatch:#83b9df"></button>
-          <button type="button" data-colour="#84ba94" aria-pressed="false" aria-label="绿色" style="--swatch:#84ba94"></button>
-          <button type="button" data-colour="#f4c45e" aria-pressed="false" aria-label="黄色" style="--swatch:#f4c45e"></button>
-        </div>
-        <div class="creator-brush-row"><label for="winter-creator-brush">笔触 <output id="winter-creator-brush-size">8 px</output></label><input type="range" id="winter-creator-brush" min="1" max="30" value="8" step="1"></div>
-        <div class="creator-buttons"><button type="button" id="winter-creator-erase" aria-pressed="false">橡皮擦</button><button type="button" id="winter-creator-clear">清空</button><button type="button" id="winter-creator-save">预览并保存</button></div>
-        <p class="creator-instruction" id="winter-creator-instruction">触摸：选择颜色、调整笔触后，在画布直接画。<br>隔空：伸出食指画画；左手食指擦除，张开左掌清空。</p>
-        <div class="creator-camera-row"><button type="button" id="winter-creator-camera-enable">开启摄像头 · 隔空画画</button><span id="winter-creator-camera-status" role="status" aria-live="polite">也可以直接用手指绘画</span></div>
-        </div>
-      </div>
-      <div class="creator-footer-nav"><button class="creator-previous" type="button" id="cosmos-creator-back">← 再看看那些普通日子</button><button class="creator-home" type="button" id="cosmos-gallery-home">带着这张画，再从 Home 走一遍 ↗</button><button class="creator-previous" type="button" id="cosmos-to-closing">在山野里收尾 →</button></div>
+      <button class="cosmos-continue" id="cosmos-gallery-end" type="button">一起去看雪山 <span aria-hidden="true">↗</span></button>
     </section>
     <section id="cosmos-closing" class="cosmos-stage cosmos-closing" aria-labelledby="cosmos-closing-title">
+      <div class="summit" aria-hidden="true"></div>
+      <div class="summit-copy">
       <p class="closing-intro">For you</p>
       <h2 id="cosmos-closing-title">WINTER</h2>
+      <p class="summit-dedication">我心中 TOP 1 的创作者</p>
       <img src="assets/handwriting/gwen-love.png" width="376" height="142" decoding="async" loading="lazy" alt="I love u. · Gwen 亲笔">
       <div class="film-closing-actions">
-        <button class="cosmos-continue" id="cosmos-closing-back" type="button">← 回到画室</button>
         <button class="cosmos-continue" id="cosmos-closing-home" type="button">回到 Home <span aria-hidden="true">↗</span></button>
+      </div>
       </div>
     </section>
     <div id="cosmos-photo-lightbox" role="dialog" aria-modal="true" aria-label="放大查看回忆照片" hidden>

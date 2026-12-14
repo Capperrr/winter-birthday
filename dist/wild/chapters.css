@@ -76,3 +76,160 @@
  #main #birthday-dialog h2,#main .winter-about-entry-kicker{text-shadow:0 2px 17px #100a105e}
  #main #panel-about .winter-about-entry{--print-size:min(47vw,30svh)}
 }
+
+/* A photographic horizon behind the existing chapters. Keep the sky unobscured. */
+.wild .reel,.summit,.summit .reel,.summit video {
+  position:absolute; inset:0; width:100%; height:100%; pointer-events:none; overflow:hidden;
+}
+.reel {opacity:0;transition:opacity 1.1s ease;background:center/cover no-repeat}
+.reel.is-current {opacity:1}
+.reel video,.wild .reel video {object-fit:cover;opacity:0;transition:opacity .55s ease}
+.reel video.moving:not(.edge),.wild .reel video.moving:not(.edge){opacity:1}
+#main[data-wild] .wild:after {transition:opacity .66s ease}
+#main[data-wild=morning] .wild:after {
+  background:linear-gradient(#081b20ae,transparent 34%,#07160f75 100%),linear-gradient(90deg,#0b251e87,transparent 66%);
+}
+#main[data-wild=morning] .wild video {filter:contrast(1.08) saturate(1.18)}
+#main[data-wild=dusk] .wild video {filter:none}
+#main[data-wild=dusk] .wild:before {
+  content:""; position:absolute;z-index:1;inset:0;background:#041815;
+  opacity:calc(.72 - var(--clear,0) * .68);
+}
+#main[data-wild=dusk] .wild:after {
+  z-index:2;background:linear-gradient(#011315c9,transparent 33%,transparent 73%,#010d128c),
+    linear-gradient(90deg,#0116109e,transparent 48%);
+}
+#main #panel-about[data-about-mode=notes] .about-chapter-nav {background:none;isolation:isolate}
+#main #panel-about[data-about-mode=notes] .about-chapter-nav:before {
+  content:"";position:absolute;z-index:-1;inset:-2px -10vw -18px;pointer-events:none;
+  background:linear-gradient(#02191477,transparent);
+}
+#main[data-wild] .about-chapter-nav button {text-shadow:0 1px 7px #031612}
+#main[data-wild=coast] .wild:after {
+  background:linear-gradient(#071523a8,#1112250a 27%,transparent 42%,#120f2080 100%),
+    linear-gradient(86deg,#0a102786,transparent 60%);
+}
+#main[data-wild=coast] .reel[data-reel=sundown],
+#main[data-wild=coast] .reel[data-reel=sundown] video {object-position:39% 51%;background-position:39% 51%}
+#main[data-wild=coast][data-destination=greeting] .wild:after {
+  background:linear-gradient(#09182abd,transparent 26%,transparent 41%,#09132a80 100%),linear-gradient(87deg,#0c173096,transparent 60%);
+}
+#main #panel-about #about-journey-bridge {
+  min-height:calc(100svh - var(--gallery-header) - var(--index-height) - 2.6rem);
+  width:100%;margin:5svh 0 0;padding:8vh 6vw 9vh;
+  color:#fffbf0;display:flex;align-items:center;justify-content:flex-start;
+  text-align:left;background:none;border:0;isolation:isolate;position:relative;
+}
+#about-journey-bridge .about-idea-emblem,#about-journey-bridge:before {display:none}
+#about-journey-bridge .about-idea-copy {text-shadow:0 1px 19px #03140d,0 1px 4px #03140d94}
+#about-journey-bridge .about-idea-copy h2 {
+  color:#fff8e6;font:400 clamp(40px,min(5.2vw,8svh),90px)/1.24 var(--cn-serif);letter-spacing:.035em;
+}
+#about-journey-bridge .about-idea-copy p {
+  color:#fffbf3;font:400 clamp(17px,1.5vw,24px)/1.9 var(--cn-serif);margin:1.05em 0 1.9em;letter-spacing:.075em;
+}
+#main #about-journey-bridge #open-journey,#main #birthday-dialog .birthday-actions button,#cosmos-closing .cosmos-continue,#cosmos-gallery #cosmos-gallery-end {
+  color:#fff4da;display:inline-flex;align-items:center;justify-content:center;gap:20px;
+  border:0;background:none;border-bottom:1px solid #f6e5c99c;box-shadow:none;border-radius:0;
+  min-height:46px;padding:6px 1px;letter-spacing:.1em;
+  font:400 clamp(15px,1.25vw,19px)/1.4 var(--cn-serif);text-shadow:0 2px 8px #050a18b0;
+}
+#main #birthday-dialog .birthday-actions button span,#open-journey span {display:inline-block;margin:0;transition:translate .4s}
+#open-journey:hover span {translate:4px 3px}
+#main #birthday-dialog .birthday-actions button:hover span {translate:6px 0}
+#main[data-wild=coast] #birthday-dialog[open] {justify-content:flex-end;padding:0 8vw clamp(50px,9svh,142px) 9vw;align-items:flex-start;text-align:left}
+#main #birthday-dialog h2 {text-align:left;text-shadow:0 2px 22px #24182a80}
+#main #birthday-dialog .birthday-overline {margin:0 0 clamp(13px,2.6svh,40px) .25em;letter-spacing:.24em;color:#fff3d6;text-shadow:0 1px 7px #171428}
+#birthday-title em {font-size:clamp(42px,min(5.2vw,7svh),98px);letter-spacing:-.03em}
+#birthday-title strong {font-size:min(17vw,18.5svh);letter-spacing:-.055em}
+#birthday-title span {margin-top:1.4em;font-size:clamp(17px,1.4vw,25px);text-shadow:0 1px 8px #12122a}
+#main #birthday-dialog .wish-sender {margin:1.35svh 0 3svh;color:#ffe1b8;font-size:clamp(30px,2.8vw,52px);text-shadow:0 1px 7px #1a0c21}
+#cosmos-gallery #cosmos-gallery-end {margin:20px 0 4px}
+#cosmos-closing {
+  isolation:isolate;justify-content:flex-end;padding:50px 7vw max(7svh,34px);
+  min-height:100dvh;text-align:center;overflow:hidden;
+}
+#cosmos-closing .summit {z-index:-1;background:#0b263a}
+.summit:after {content:"";position:absolute;inset:0;background:linear-gradient(#061d398c,transparent 22%,#07305509 36%,#081e35a8 69%,#031426ed)}
+.summit-copy {color:#fff9e8;display:flex;align-items:center;flex-direction:column;text-shadow:0 2px 20px #021a36a1}
+#cosmos-closing .closing-intro {font:400 clamp(42px,min(6vw,7svh),98px)/1 Allura,var(--serif);margin-bottom:1vh;color:#fff1d2}
+#cosmos-closing h2 {font:400 clamp(66px,min(13vw,15.5svh),220px)/.92 var(--serif);letter-spacing:.075em;padding-left:.075em;color:#fffbf2}
+#cosmos-closing .summit-dedication {margin:2vh auto .5vh;font:400 clamp(15px,1.35vw,22px)/1.7 var(--cn-serif);letter-spacing:.13em;color:#fff8ea}
+#cosmos-closing img {filter:brightness(0) invert(1);margin-top:1svh;width:min(185px,34vw,23svh);opacity:.96}
+#cosmos-closing .cosmos-continue {margin-top:2svh}
+#cosmos-closing.is-active .summit-copy {animation:alpine-ink 1.55s .28s var(--glide) backwards}
+@keyframes alpine-ink {from {opacity:0;transform:translateY(16px)}to{opacity:1;transform:none}}
+#main .lookout,#cosmos-closing .lookout {
+  position:absolute;z-index:3;bottom:max(14px,3.6svh,env(safe-area-inset-bottom));right:max(0px,var(--gallery-edge));
+  display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:44px;
+  background:none;box-shadow:none;border:none;padding:2px 6px;color:#fffaee;
+  font:400 14px/1.6 var(--cn-serif);text-shadow:0 1px 6px #08101b;letter-spacing:.07em;
+  cursor:pointer;animation:none
+}
+#main #about-journey-bridge .lookout {right:0;bottom:0}
+.lookout svg {filter:drop-shadow(0 1px 5px #08101b)}
+#main #birthday-dialog > :not(.lookout),.about-idea-copy,.summit-copy {transition:opacity .68s ease,visibility .68s}
+#main #birthday-dialog[data-landscape] > :not(.lookout),#about-journey-bridge[data-landscape] .about-idea-copy,#cosmos-closing[data-landscape] .summit-copy {animation:none!important;opacity:0!important;visibility:hidden;pointer-events:none}
+#main:has([data-landscape]) .wild:after {opacity:.47}
+#cosmos-closing[data-landscape] .summit:after {opacity:.36}
+.summit:after {transition:opacity .65s}
+@media(orientation:landscape) and (min-width:731px) {
+  #main .winter-about-context {position:static}
+  #main .winter-about-stage-status,#main .winter-about-gesture-hint {left:66%}
+  #main .winter-about-stage-status {bottom:calc(5svh + 30px)}
+  #main .winter-about-gesture-hint {bottom:calc(5svh + 4px)}
+}
+@media(orientation:portrait),(max-width:730px) {
+  #main[data-wild=morning] .wild:after {background:linear-gradient(#09191ed4,#0b222278 28%,transparent 51%,#0b1b17db 100%)}
+  #main[data-wild=dusk] .wild:after {background:linear-gradient(#031710ce,transparent 32%,transparent 46%,#01121080 74%,#01120f95)}
+  #main #panel-about #about-journey-bridge {align-items:flex-end;padding:4vh 4vw 11svh}
+  #about-journey-bridge .about-idea-copy h2 {font-size:clamp(35px,8.8vw,59px)}
+  #about-journey-bridge .about-idea-copy p {font-size:clamp(15px,4vw,20px);margin:.9em 0 1.25em;letter-spacing:.035em}
+  #main[data-wild=coast][data-destination=greeting] .wild:after {background:linear-gradient(#140f24cc,transparent 30%,transparent 41%,#10152c61 57%,#0c152adc)}
+  #main[data-wild=coast] #birthday-dialog[open] {padding:0 7vw max(7.6svh,50px)}
+  #birthday-title em{font-size:min(10vw,6svh)}
+  #birthday-title strong{font-size:min(28vw,14svh)}
+  #main #birthday-dialog .birthday-overline {font-size:11px;margin-bottom:1.8svh}
+  #main #birthday-dialog .wish-sender {margin:1.1svh 0 2.3svh}
+  #birthday-title span {font-size:clamp(16px,3.97vw,24px);margin-top:1.15em;letter-spacing:.065em}
+  #cosmos-closing {padding-bottom:12svh}
+  #cosmos-closing h2 {font-size:17vw}
+  #cosmos-closing .summit {background-position:48% center}
+  #cosmos-closing .summit .reel,#cosmos-closing .summit video {object-position:46% center;background-position:46% center}
+}
+@media(max-height:555px) and (orientation:landscape) {
+ #main[data-wild=coast] #birthday-dialog[open]{padding-bottom:3svh}
+ #birthday-title em {font-size:9svh}
+ #birthday-title strong{font-size:20svh}
+ #main #birthday-dialog .birthday-overline{display:none}
+ #birthday-title span{margin:.6em 0 0;font-size:16px}
+ #main #birthday-dialog .wish-sender {margin:1.5svh 0;font-size:25px}
+ #main #panel-about #about-journey-bridge {min-height:75svh;padding:5vh 3vw}
+ #about-journey-bridge .about-idea-copy h2 {font-size:28px}
+ #about-journey-bridge .about-idea-copy p {font-size:14px;margin:10px 0}
+ #cosmos-closing {padding-bottom:3svh}
+ #cosmos-closing .closing-intro {font-size:28px}
+ #cosmos-closing h2{font-size:15svh}
+ #cosmos-closing .summit-dedication {font-size:14px;margin:.8svh 0 0}
+ #cosmos-closing img {width:28svh}
+ #cosmos-closing .cosmos-continue {margin-top:0}
+}
+@media(prefers-reduced-motion:reduce){
+ .wild .reel,.summit .reel,#main .wild:after,.summit:after {transition:none!important}
+ #cosmos-closing.is-active .summit-copy {animation:none}
+}
+/* Keep the carousel controls in the photo column, independent of the text animation. */
+#main .winter-about-entry > :is(.winter-about-gesture-hint,.winter-about-stage-status,.winter-about-entry-nav) {grid-area:auto}
+@media (orientation:landscape) and (min-width:731px) {
+ #main #panel-about .winter-about-entry {grid-template-rows:minmax(0,1fr) 76px}
+ #main .winter-about-entry > :is(.winter-about-gesture-hint,.winter-about-stage-status,.winter-about-entry-nav) {left:68%}
+ #main .winter-about-context h2 {margin-top:12px}
+ #main .winter-about-stage-status {bottom:calc(5svh + 39px)}
+ #main .winter-about-entry-nav {bottom:calc(5svh + 23px)}
+ #main .winter-about-gesture-hint {bottom:calc(5svh + 11px)}
+}
+@media (orientation:landscape) and (max-height:540px) {
+ #main #panel-about .winter-about-entry {grid-template-rows:minmax(0,1fr) 44px}
+ #main .winter-about-entry-nav {bottom:0}
+ #main .winter-about-gesture-hint,#main .winter-about-stage-status {display:none}
+}

@@ -9,7 +9,7 @@
  const canvas=document.getElementById('cosmos-stars');
  const ctx=canvas.getContext('2d',{alpha:true});
  const reduced=window.matchMedia?.('(prefers-reduced-motion:reduce)');
- const stages=['cosmos-intro','cosmos-blessings','cosmos-apod','cosmos-gallery','cosmos-creator','cosmos-closing'].map(id=>document.getElementById(id));
+ const stages=['cosmos-intro','cosmos-blessings','cosmos-apod','cosmos-gallery','cosmos-closing'].map(id=>document.getElementById(id));
  const photos=[
    ['Breathe in the blue','海风与晴天'],
    ['Last light','日落之前'],
@@ -38,7 +38,7 @@
  const closeButton=document.getElementById('cosmos-close');
  const closeLabel=document.getElementById('cosmos-close-label');
  const starReader=document.getElementById('library-reader');
- const parents=[null,null,1,1,3,4];
+ const parents=[null,null,1,1,3];
  let current=0,selected=-1,returnFocus=null,photoFocus=null,introTimer=0;
  let raf=0,last=0,w=0,h=0,dpr=1,twinkles=[],shooting=[];
  const between=(a,b)=>a+Math.random()*(b-a);
@@ -71,7 +71,7 @@
  function closePhoto(){preview.hidden=true;selected=-1;photoFocus?.focus?.({preventScroll:true});photoFocus=null}
  function updateBackControl(){
    const reading=current===1&&!starReader.hidden;
-   const label=reading||current===2||current===3?'返回星空':current===4?'返回相册':current===5?'返回画室':'退出宇宙';
+   const label=reading||current===2||current===3?'返回星空':current===4?'返回相册':'退出宇宙';
    closeLabel.textContent=label;
    closeButton.dataset.action=reading||parents[current]!==null?'back':'exit';
    closeButton.setAttribute('aria-label',label==='退出宇宙'?'退出宇宙，返回刚才的页面':label);
@@ -81,7 +81,7 @@
  document.getElementById('cosmos-lightbox-next').addEventListener('click',()=>openPhoto(selected+1));
  preview.addEventListener('click',e=>{if(e.target===preview)closePhoto()});
  function showStage(n, commitTransition=false){
-   const names=['universe','starlight','universe','gallery','creator','closing'];
+   const names=['universe','starlight','universe','gallery','closing'];
    if (!commitTransition && window.WINTER_TRANSITIONS && stages[current].classList.contains('is-active')) {
      return window.WINTER_TRANSITIONS.navigate({
        from:names[current],to:names[n],element:stages[current],
@@ -91,7 +91,7 @@
    clearTimeout(introTimer);
     current=n;
     updateBackControl();
-    dialog.dataset.filmScene=n===3?'gallery':n===4?'creator':n===5?'closing':'universe';
+    dialog.dataset.filmScene=n===3?'gallery':n===4?'closing':'universe';
     const intro=document.getElementById('cosmos-intro');
     intro.classList.remove('is-complete');
     if(n===0){void intro.offsetWidth;introTimer=setTimeout(()=>{if(dialog.open&&current===0)intro.classList.add('is-complete')},reduced?.matches?0:10900);}
@@ -174,13 +174,7 @@
  document.getElementById('cosmos-to-stars').addEventListener('click',()=>showStage(1));
  document.getElementById('cosmos-to-apod').addEventListener('click',()=>showStage(2));
  document.getElementById('cosmos-to-gallery').addEventListener('click',()=>showStage(3));
- document.getElementById('cosmos-gallery-to-creator').addEventListener('click',()=>showStage(4));
-  document.getElementById('cosmos-creator-back').addEventListener('click',()=>showStage(3));
-  document.getElementById('cosmos-gallery-home').addEventListener('click',()=>{
-   dialog.close();location.hash='#home';
- });
- document.getElementById('cosmos-to-closing').addEventListener('click',()=>showStage(5));
- document.getElementById('cosmos-closing-back').addEventListener('click',()=>showStage(4));
+ document.getElementById('cosmos-gallery-end').addEventListener('click',()=>showStage(4));
  document.getElementById('cosmos-closing-home').addEventListener('click',()=>{dialog.close();location.hash='#home';});
  document.addEventListener('winter:cosmos-open',open);
 })();

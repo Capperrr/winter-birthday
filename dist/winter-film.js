@@ -36,8 +36,7 @@
     starlight: { tone:'midnight', local:true, planes:[] },
     'private-letter': {tone:'dusk', local:true, fallback:'assets/letters/twilight.webp', planes:[]},
     gallery: layered('cosmos','midnight','56% 45%'),
-    creator: layered('studio','midnight','50% 48%'),
-    closing: layered('closing','dusk','50% 47%')
+    closing: {tone:'dusk', local:true, planes:[]}
   };
   const stops = ['dazhou','school','chongqing','southampton','together'];
   for (const stop of stops) {
@@ -65,7 +64,7 @@
 
   const quiet = () => reduced.matches || shell.dataset.motion === 'off';
   function currentKey() {
-    if (cosmos.open) return ({'cosmos-blessings':'starlight','cosmos-gallery':'gallery','cosmos-creator':'creator','cosmos-closing':'closing'})[stage] || 'universe';
+    if (cosmos.open) return ({'cosmos-blessings':'starlight','cosmos-gallery':'gallery','cosmos-closing':'closing'})[stage] || 'universe';
     if (shell.dataset.page === 'home') return 'home';
     if (shell.dataset.page === 'private-letter') return 'private-letter';
     if (shell.dataset.page === 'about') {
