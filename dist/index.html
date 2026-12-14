@@ -57,7 +57,7 @@
   <script src="cinematic-scenes.js?v=field-1" defer></script>
   <link rel="stylesheet" href="winter-film.css?v=field-1">
   <link rel="stylesheet" href="night-bloom.css?v=meadow-1">
-  <script src="winter-film.js?v=field-1" defer></script>
+  <script src="winter-film.js?v=dusk15" defer></script>
   <script src="scene-transitions.js?v=field-1" defer></script>
   <script type="module" src="night-bloom-host.js?v=meadow-1"></script>
   <link rel="stylesheet" href="our-world-integration.css?v=field-1">
@@ -65,8 +65,8 @@
   <link rel="stylesheet" href="star-library.css?v=cosmos-return-2">
   <script type="module" src="star-library.js?v=field-1"></script>
   <script src="navigation-feedback.js?v=meadow-1" defer></script>
-  <link rel="stylesheet" href="private-letter.css?v=moon4">
-  <script type="module" src="private-letter.js?v=moon4"></script>
+  <link rel="stylesheet" href="private-letter.css?v=dusk15">
+  <script type="module" src="private-letter.js?v=dusk15"></script>
   <link rel="stylesheet" href="meadow.css?v=1">
   <script defer src="passage/hook.js?v=25"></script>
   <link rel="stylesheet" href="wild/chapters.css">
@@ -146,19 +146,14 @@
     </aside>
 
     <div class="page-content" id="page-content" tabindex="-1">
+      <div class="letter-dusk" aria-hidden="true"></div>
       <section class="page-panel home-panel" id="panel-home" role="tabpanel" aria-labelledby="tab-home" tabindex="0">
         <iframe id="night-bloom-frame" title="WINTER — 可触摸的夜间花海" data-src="night-bloom.html?v=wild3"></iframe>
       </section>
 
       <section class="page-panel private-letter-page" id="panel-private-letter" role="tabpanel" aria-labelledby="tab-private-letter" data-locked="true" data-letter-state="sealed" data-active="false" tabindex="0" hidden>
-        <form id="letter-lock" autocomplete="off">
-          <label for="letter-key">密码</label>
-          <input type="password" id="letter-key" inputmode="numeric" autocomplete="off" required aria-describedby="letter-error">
-          <button type="submit">打开</button>
-          <span role="status" id="letter-error"></span>
-        </form>
         <div class="private-letter-cover" id="private-letter-cover">
-          <header class="private-letter-cover-heading"><p class="private-letter-overline">A PRIVATE LETTER · FOR WINTER</p><h1>Loving the Tangible You <span>in Finite Time</span></h1></header>
+          <header class="private-letter-cover-heading"><h1>Dear Winter,</h1></header>
           <div class="private-letter-envelope" id="private-letter-envelope">
             <div class="private-letter-envelope-back" aria-hidden="true"></div>
             <div class="private-letter-envelope-paper" id="private-letter-paper-home">
@@ -177,12 +172,19 @@
                 </div>
               </article>
             </div>
-            <svg class="private-letter-envelope-front" viewBox="0 0 600 365" preserveAspectRatio="none" aria-hidden="true"><path d="M0 0 312 209 0 365Z" fill="#e9cfa6"/><path d="M600 0 288 209 600 365Z" fill="#e0bd8f"/><path d="M0 365 282 177Q300 166 318 177L600 365Z" fill="#f6e2be"/><path d="m0 0 282 194m318-194L318 194M0 365 282 177q18-11 36 0L600 365" fill="none" stroke="#c8b99c" stroke-opacity=".38" stroke-width=".9"/></svg>
-            <div class="private-letter-envelope-flap" id="private-letter-flap" aria-hidden="true"><div class="private-letter-flap-face"><svg viewBox="0 0 600 226" preserveAspectRatio="none"><path d="M0 0h600L318 206q-18 13-36 0Z" fill="#fef0d1"/><path d="m0 0 282 206q18 13 36 0L600 0" fill="none" stroke="#ad854d" stroke-width="2"/></svg><span class="pressed-ink"></span></div><div class="private-letter-flap-face"><svg viewBox="0 0 600 226" preserveAspectRatio="none"><path d="M0 0h600L318 206q-18 13-36 0Z" fill="#dcaa72"/></svg></div></div>
-            <span class="private-letter-envelope-address" aria-hidden="true">Winter</span><span class="private-letter-envelope-sender" aria-hidden="true">from Gwen</span>
-            <button type="button" class="private-letter-seal" id="private-letter-seal" aria-label="轻点 love u 火漆印章，拆开 Gwen 写给 Winter 的信" aria-controls="private-letter-sheet-content"><img src="assets/letters/love-u-seal.svg?v=field-1" width="160" height="160" alt="love u 专属火漆印章" draggable="false"></button>
+            <div class="private-letter-envelope-front" aria-hidden="true"></div>
+            <div class="private-letter-envelope-flap" id="private-letter-flap" aria-hidden="true"><div class="private-letter-flap-face"></div><div class="private-letter-flap-face"></div></div>
+            <button type="button" class="private-letter-seal" id="private-letter-seal" aria-label="轻点火漆，拆开信封" aria-controls="private-letter-sheet-content"></button>
           </div>
+          <div class="letter-touch">
+        <form id="letter-lock" autocomplete="off">
+          <label for="letter-key">密码</label>
+          <input type="password" id="letter-key" inputmode="numeric" autocomplete="off" required aria-describedby="letter-error">
+          <button type="submit" aria-label="打开"><svg viewBox="0 0 32 18" width="31" height="18" aria-hidden="true"><path d="M1 9h28m-8-7 8 7-8 7" stroke="currentColor" stroke-width="1.2" fill="none"/></svg></button>
+          <span role="status" id="letter-error"></span>
+        </form>
           <p class="private-letter-status" id="private-letter-status" role="status" aria-live="polite">轻点火漆，拆开这封信。</p>
+          </div>
         </div>
         <div class="private-letter-reading" id="private-letter-reading" hidden>
           <div class="private-letter-tools"><button type="button" data-fold-private-letter>← 回到信封</button><button type="button" class="meadow-link" data-enter-meadow><i class="winter-floret" aria-hidden="true"></i>信里的花园</button><button type="button" id="private-letter-resume" hidden>接着上次读 ↓</button></div>
@@ -201,7 +203,7 @@
           </div>
           <canvas id="meadow-paint" aria-hidden="true"></canvas>
           <div id="meadow-flowers" role="group" aria-label="信里的 25 朵花，轻点一朵读一句原文"></div>
-          <p class="meadow-guide" id="meadow-guide">划过花丛，轻点一朵读一行信</p>
+          <div class="meadow-guide"><button type="button" id="bloom-prev" aria-label="上一朵">‹</button><div><span id="meadow-guide">轻点花间的萤火，读一行信</span><small id="bloom-count"></small></div><button type="button" id="bloom-next" aria-label="下一朵">›</button></div>
         </section>
         <dialog id="meadow-print" aria-label="这朵花的壁纸">
           <button type="button" id="close-print">← 回到花园</button>

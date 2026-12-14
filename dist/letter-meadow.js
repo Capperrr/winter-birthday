@@ -1,9 +1,9 @@
-import { landscape, drawGarden, release } from './meadow-art.js?v=moon4';
+import { landscape, drawGarden, release, framing } from './meadow-art.js?v=dusk15';
 
 // Index into Gwen's original letter. No second copy of her text or attribution.
 const passages=[36,37,43,46,64,80,83,85,86,87,97,104,120,163,126,136,137,138,148,160,166,167,169,170,171];
 const $=id=>document.getElementById(id);
-const sky='assets/destination-dream.webp';
+const sky='assets/letters/twilight.webp';
 const initial=13;
 
 export function createMeadow({root,shell,reading,paragraphs,quiet}){
@@ -12,14 +12,15 @@ export function createMeadow({root,shell,reading,paragraphs,quiet}){
  const printer=$('meadow-print'),download=printer.querySelector('a'),photo=printer.querySelector('img');
  const printButton=$('make-print'),guide=$('meadow-guide');
  const ctx=canvas.getContext('2d');
- const lines=passages.map(i=>paragraphs[i]);
+ let lines=passages.map(i=>paragraphs[i]);
+ let turning=null;
  if(!ctx||lines.some(t=>!t))throw Error('Cannot prepare the flower studies');
  let selected=initial,meadow=null,returnTo=null,top=0;
  let frame=0,stamp=0,elapsed=0,gesture=null,brush=null,job=0,blob=null,visible=false;
  const paused=()=>!visible||document.hidden||printer.open||!!document.body.dataset.ourWorldOpen;
  const controls=lines.map((text,index)=>{
    const btn=document.createElement('button');
-   btn.type='button';btn.setAttribute('aria-label',text);btn.setAttribute('aria-pressed','false');
+   btn.type='button';btn.setAttribute('aria-pressed','false');
    btn.addEventListener('click',event=>{
      // Pointer activation uses the nearest *visible* flower. Keyboard and
      // screen-reader clicks have no pointing coordinates.
@@ -36,7 +37,8 @@ export function createMeadow({root,shell,reading,paragraphs,quiet}){
    canvas.width=Math.round(w*dpr);canvas.height=Math.round(h*dpr);
    ctx.setTransform(canvas.width/w,0,0,canvas.height/h,0,0);
    release(meadow);
-   meadow=landscape(w,h,dpr);
+   const focus=parseFloat(getComputedStyle(document.querySelector('.letter-dusk')).getPropertyValue('--camera'))/100;
+   meadow=landscape(w,h,focus);
    meadow.layers.forEach((b,i)=>{
      const r=Math.max(22,b.radius);
      Object.assign(controls[i].style,{left:b.x+'px',top:b.y+'px',width:2*r+'px',height:2*r+'px'});
@@ -77,6 +79,8 @@ export function createMeadow({root,shell,reading,paragraphs,quiet}){
    }
  }
  function showLine(text){
+   $('bloom-count').textContent=String((selected-initial+25)%25+1).padStart(2,'0')+'  /  25';
+   line.toggleAttribute('data-long',text.length>25);
    const comma=text.indexOf('，');
    if(comma>=3&&comma<10&&text.length-comma<=12){
      const clause=document.createElement('span');
@@ -86,6 +90,7 @@ export function createMeadow({root,shell,reading,paragraphs,quiet}){
    }else line.textContent=text;
  }
  function choose(i){
+   if(!visible||!meadow)return;
    const b=meadow.layers[i];
    controls[selected].setAttribute('aria-pressed','false');
    selected=i;
@@ -98,6 +103,8 @@ export function createMeadow({root,shell,reading,paragraphs,quiet}){
         {duration:570,easing:'cubic-bezier(.18,.76,.24,1)'});
    }else render();
  }
+ $('bloom-next').addEventListener('click',()=>choose((selected+1)%25));
+ $('bloom-prev').addEventListener('click',()=>choose((selected+24)%25));
  function local(event){
    const box=canvas.getBoundingClientRect();
    return {x:event.clientX-box.left,y:event.clientY-box.top};
@@ -136,24 +143,39 @@ export function createMeadow({root,shell,reading,paragraphs,quiet}){
    let nearest=-1,distance=Infinity;
    meadow.layers.forEach((b,i)=>{
      const d=Math.hypot(b.x+b.radius*b.sway-start.x,b.y-start.y);
-     if(d<distance&&d<=Math.max(27,b.radius*1.17)){nearest=i;distance=d;}
+     if(d<distance&&d<=Math.max(42,b.radius*1.45)){nearest=i;distance=d;}
    });
    if(nearest>=0)choose(nearest);
  });
  field.addEventListener('pointercancel',()=>{gesture=brush=null;});
  field.addEventListener('pointerleave',()=>{brush=null;});
- function enter(trigger){
+ async function enter(trigger,paragraphs){
+   if(turning)return;
    if(visible)return;
    top=root.scrollTop;returnTo=trigger;
+   lines=passages.map(i=>paragraphs[i]);
+   controls.forEach((control,i)=>control.setAttribute('aria-label',lines[i]));
+   if(!quiet()){
+     const handoff=reading.animate([{opacity:1,translate:'0 0'},{opacity:0,translate:'0 12vh'}],
+       {duration:600,easing:'cubic-bezier(.53,.05,.77,.64)',fill:'forwards'});
+     turning=handoff;
+     await handoff.finished.catch(()=>{});
+     if(turning!==handoff)return;
+     handoff.cancel();turning=null;
+   }
    visible=true;elapsed=quiet()?6:0;
    reading.hidden=true;stage.hidden=false;root.scrollTop=0;
    shell.dataset.meadow='true';
    fit();resize.observe(stage);sync();
    controls[selected].setAttribute('aria-pressed','true');showLine(lines[selected]);
    title.focus({preventScroll:true});
-   if(!quiet())stage.animate([{opacity:0},{opacity:1}],{duration:880,easing:'ease-out'});
+   if(!quiet()){
+     stage.animate([{opacity:0},{opacity:1}],{duration:1050,easing:'ease-out'});
+     stage.querySelector('.meadow-dedication').animate([{opacity:0,translate:'0 12px'},{opacity:1,translate:'0 0'}],{delay:260,duration:1120,fill:'backwards'});
+   }
  }
  function leave(restore=true){
+   turning?.cancel();turning=null;
    if(!visible)return;
    visible=false;job++;resize.disconnect();sync();
    if(printer.open)printer.close();
@@ -203,7 +225,12 @@ export function createMeadow({root,shell,reading,paragraphs,quiet}){
    if(blob)URL.revokeObjectURL(blob);
    blob=null;photo.removeAttribute('src');download.removeAttribute('href');sync();
  });
- return {enter,leave};
+ function clear(){
+   leave(false);
+   lines=[];selected=initial;returnTo=null;
+   controls.forEach(control=>{control.removeAttribute('aria-label');control.setAttribute('aria-pressed','false');});
+ }
+ return {enter,leave,clear};
 }
 
 function wallpaper(image,text,index,latin,chinese,signature){
@@ -213,19 +240,19 @@ function wallpaper(image,text,index,latin,chinese,signature){
    return canvas;
  }
  const canvas=sheet(),c=canvas.getContext('2d');
- const scale=Math.max(w/image.width,h/image.height);
- c.drawImage(image,(w-image.width*scale)*.58,(h-image.height*scale)/2,image.width*scale,image.height*scale);
+ const {scale,left,top}=framing(w,h,.30);
+ c.drawImage(image,left,top,image.width*scale,image.height*scale);
  const light=c.createLinearGradient(0,0,0,h);
- light.addColorStop(0,'#050e28ed');light.addColorStop(.35,'#132660a8');light.addColorStop(.7,'#102b54b0');light.addColorStop(1,'#13282a');
+ light.addColorStop(0,'#050e2840');light.addColorStop(.35,'#0b153571');light.addColorStop(.62,'#102b5400');light.addColorStop(1,'#06132072');
  c.fillStyle=light;c.fillRect(0,0,w,h);
- const flora=sheet(),art=landscape(w,h,1);
+ const flora=sheet(),art=landscape(w,h,.30);
  drawGarden(flora.getContext('2d'),art,6,index,false);
  release(art);
  c.drawImage(flora,0,0);flora.width=flora.height=1;
  // Leave the top of the print clear for the lock-screen clock.
  c.textAlign='center';c.shadowColor='#231c30a1';c.shadowBlur=18;
  c.fillStyle='#ffe7b9';c.font='italic 500 76px '+latin;
- c.fillText('For your 25th winter',w/2,694);
+ c.fillText('For your 25th winter',w/2,592);
  const rows=[];
  const chars=Array.from(text),width=Math.ceil(chars.length/Math.ceil(chars.length/15));
  for(let i=0;i<chars.length;){
@@ -234,7 +261,7 @@ function wallpaper(image,text,index,latin,chinese,signature){
    rows.push(chars.slice(i,end).join(''));i=end;
  }
  c.fillStyle='#fff7e7';c.font='400 76px '+chinese;
- const y=896-(rows.length-1)*53;
+ const y=800-(rows.length-1)*53;
  rows.forEach((row,i)=>c.fillText(row,w/2,y+i*108,1220));
  c.font='400 110px '+signature;c.fillText('Gwen',w/2,y+108*rows.length+46);
  return new Promise(resolve=>canvas.toBlob(file=>{

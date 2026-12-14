@@ -19,225 +19,100 @@ function disk(ctx,x,y,r,color){
 }
 function light(ctx,x,y,r,color){
   const glow=ctx.createRadialGradient(x,y,0,x,y,r);
-  glow.addColorStop(0,color);glow.addColorStop(1,'rgba(255,213,105,0)');
+  glow.addColorStop(0,color);glow.addColorStop(1,'rgba(255,171,49,0)');
   ctx.fillStyle=glow;ctx.fillRect(x-r,y-r,r*2,r*2);
-}
-// Eight-petalled cosmos, old rose, sulphur cosmos and white anemone.
-const colors=[
-  ['#953b24','#f09d79','#ffd4af','#fff2d3'],
-  ['#443272','#8173be','#b6b8ff','#eff7ff'],
-  ['#95503d','#ebc6a3','#fff1cf','#fffbed'],
-  ['#771838','#a44072','#ee8dac','#ffdbca'],
-  ['#703348','#d07895','#fba7ad','#ffe1c6'],
-  ['#342340','#816889','#b2a0c9','#f2dce9']
-];
-function corolla(id,palette,size){
-  const canvas=surface(size),c=canvas.getContext('2d',{willReadFrequently:true}),rand=randomFrom(218+id*17);
-  const shades=colors[palette],count=[8,10,8,7,9][id%5];
-  c.translate(size/2,size/2);c.scale(size/234,size/234);
-  for(let n=0;n<count;n++){
-    c.save();c.rotate(tau*n/count+(rand()-.5)*.115);
-    const l=86+rand()*18,w=(27+rand()*13)*8/count,tip=(rand()-.5)*w*.57;
-    c.beginPath();c.moveTo(-3,-3);
-    c.bezierCurveTo(-w*.37,-l*.34,-w*1.25,-l*.62,tip-w*.78,-l*.93);
-    // Scalloped, slightly uneven edges. Each petal has its own veins.
-    for(let k=0;k<5;k++){
-      const x=tip+w*(k*1.56/5-.78);
-      const y=-l*(.93+.07*Math.sin((k+1)*Math.PI/5)-rand()*.043);
-      c.quadraticCurveTo(x+w*.08,y-6,x+w*.312,y);
-    }
-    c.bezierCurveTo(w*1.12,-l*.69,w*.43,-l*.28,4,-4);
-    c.closePath();
-    c.fillStyle=paint(c.createLinearGradient(-7,-4,tip,-l),shades);
-    c.shadowColor='#39162958';c.shadowBlur=5;c.shadowOffsetX=2;c.shadowOffsetY=3;c.fill();
-    c.shadowColor='transparent';
-    c.strokeStyle='#fff5d799';c.lineWidth=.62;c.stroke();
-    c.clip();
-    c.fillStyle=paint(c.createLinearGradient(-w,-l*.6,w,-l*.75),
-      ['#ffedcbbd','#fe9c5408','#77344832','#ffd5a723','#5e203752']);
-    c.fillRect(-w*1.4,-l-10,w*2.8,l+11);
-    for(let k=0;k<54;k++){
-      const x=(rand()-.5)*w*2;
-      c.beginPath();c.moveTo(x*.13,-7);
-      c.bezierCurveTo(x*.19,-l*.35,x*.74+tip*.45,-l*.56,tip+x,-l*(.83+rand()*.22));
-      c.lineWidth=rand()*.98+.13;c.strokeStyle=k%3===0?'#8933322b':'#fff1cf40';c.stroke();
-    }
-    c.restore();
-  }
-  light(c,0,-3,43,'#ffc440ad');
-  disk(c,0,0,18,'#67301b');
-  for(let n=0;n<225;n++){
-    const a=n*2.39996,r=Math.sqrt(n/225)*(19+rand()*3);
-    const x=Math.cos(a)*r,y=Math.sin(a)*r;
-    disk(c,x,y,1+rand()*1.6,r<10?'#85390e':rand()>.39?'#ef890e':'#b54906');
-    disk(c,x-.2,y-.85,.44+rand()*1.13,r<9?'#e68727':y<0?'#fff6a1':'#ffd151');
-  }
-  return canvas;
 }
 function line(c,x0,y0,qx,qy,x,y,weight,color){
   c.beginPath();c.moveTo(x0,y0);c.quadraticCurveTo(qx,qy,x,y);
   c.lineWidth=weight;c.strokeStyle=color;c.stroke();
 }
-function frond(c,x,y,scale,angle,green){
-  c.save();c.translate(x,y);c.rotate(angle);c.scale(scale,scale);
-  line(c,0,0,0,-40,13,-95,1.8,green);
-  for(let i=0;i<9;i++){
-    const direction=i%2===0?-1:1;
-    const base=-i*8.9,tx=direction*(37-i*2.8),ty=base-35+i*1.4;
-    c.beginPath();c.moveTo(i*i*.16,base);
-    c.quadraticCurveTo(tx*.8,base-6,tx,ty);
-    c.quadraticCurveTo(tx*.79,base-12,i*i*.16,base-2);
-    c.fillStyle=green;c.fill();
-    line(c,tx*.58,base-11,tx*.74,base-14,tx*1.25,base-22,1,green);
-  }
-  c.restore();
-}
-// Each leaf is a small pen study. Reusing its silhouette avoids rebuilding
-// hundreds of tiny paths on every movement of the stem.
-function leafStudy(tint,resolution) {
-  const canvas=surface(100*resolution);
-  const c=canvas.getContext('2d',{willReadFrequently:true});
-  c.scale(resolution,resolution);frond(c,50,99,1,0,tint);
-  return canvas;
-}
-function leaf(c,texture,x,y,scale,angle){
-  c.save();c.translate(x,y);c.rotate(angle);c.scale(scale,scale);
-  c.drawImage(texture,-50,-99,100,100);
-  c.restore();
-}
-// Backlit, fine seed heads across the slope. Rasterised once per layout.
-function bank(w,h,resolution){
-  const img=surface(w*resolution,h*resolution),c=img.getContext('2d',{willReadFrequently:true});
-  c.scale(resolution,resolution);
-  const r=randomFrom(871),s=Math.min(w,h);
-  const fringe=paint(c.createLinearGradient(0,h*.45,0,h),['#153a5900','#445b9a32','#162f58c4','#0b213bf0','#051123']);
-  c.fillStyle=fringe;c.fillRect(0,h*.45,w,h*.55);
-  light(c,w*.27,h*.52,s*.39,'#f6bbc051');
-  for(let band=0;band<3;band++){
-    const top=h*(.59+band*.115);
-    const ink=[['#9d9ee06a','#b1daff60','#7491c362'],['#244268cb','#52759b92','#40507c89'],['#102945','#0b1c33','#315671bb']][band];
-    const textures=ink.map(color=>leafStudy(color,1));
-    for(let i=0;i<Math.min(1680,1.05*w);i++){
-      const x=w*r(),y=top+(r()-.42)*h*.18+Math.sin(x/w*5)*h*.054;
-      const lean=(r()-.5)*s*.17,point=x+lean;
-      const k=Math.floor(r()*3),tone=ink[k];
-      const a=s*(r()+.21)*(.0024+.001*band);
-      line(c,x,h,x+lean*.44,y+s*.12,point,y,a*.54,tone);
-      if(i%4===0){
-        leaf(c,textures[k],x+lean*.66,y+s*.13,s*(.00015+.00054*r()),r()*2-1);
-      }else{
-        for(let k=0;k<7;k++)disk(c,point+r()*a*4-a*2,y+k*a*.86,a*(.35+r()),k%3?tone:'#dfdbff74');
-      }
-    }
-  }
-  // Drifts of distant blooms following the contours of the valley.
-  const petals=['#e5daff','#91afff','#ffd6ec','#b499ef','#fff0d3'];
-  for(let i=0;i<w*.19;i++){
-    const u=r(),d=r(),x=w*u,y=h*(.527+.054*Math.sin(u*5)+.37*d);
-    const a=s*(.0016+.007*d*d),tone=petals[Math.floor(r()*5)];
-    for(let j=0;j<24;j++){
-      const px=x+(r()+r()-1)*s*.074,py=y+(r()+r()-1)*s*.045;
-      c.globalAlpha=.15+r()*.55;
-      disk(c,px,py,a*(.25+r()),tone);
-      if(j%4===0)light(c,px,py,a*6,'#ffdafa83');
-    }
-  }
-  c.globalAlpha=1;
-  for(let i=0;i<w*.13;i++){
-    const x=r()*w,y=r()*h*.42;
-    if(y<h*.12||Math.abs(x/w-.5)>.29){
-      disk(c,x,y,.25+r()*.75,'#fff9e3bc');
-      if(i%5===0)light(c,x,y,6,'#fff4cd72');
-    }
-  }
-  for(let i=0;i<52;i++)light(c,w*r(),h*(.56+r()*.37),s*(.015+r()*.052),'#bfa0ff43');
-  return img;
-}
-// Three uneven staggered distances keep all 25 flowers reachable on a narrow phone.
-const layout=[
-  [7,44,4.9,2],[15,58,3.6,1],[26,50,5.7,4],[36,59,3.8,2],[51,54,4.2,1],
-  [63,58,4.8,5],[73,49,4.1,2],[86,54,5.6,0],[94,40,4.3,4],
-  [5,67,7.2,1],[16,73,5.7,5],[25,62,5.8,0],[35,70,7.6,2],
-  [47,63,7.9,3],[56,71,5.3,2],[69,61,7.2,1],[82,69,5.8,4],[96,61,8,2],
-  [4,85,11,4],[23,82,6.4,2],[32,87,8.4,1],[46,78,7.5,0],
-  [59,86,10,5],[74,76,11.6,3],[91,82,10,2]
+// Flower heads, seed pods and tips of grasses in the 1536 x 1024 valley.
+// Reframe in image coordinates so every light lands in the plants, even on a phone.
+const stems=[
+ [410,431],[744,775],[1144,550],[496,631],[395,767],[360,651],[528,824],
+ [69,545],[169,588],[292,411],[116,488],[208,516],[241,675],[123,681],[199,743],
+ [322,514],[381,563],[462,510],[589,495],[554,556],[626,642],[652,574],[572,592],
+ [551,717],[589,761],[638,733],[692,598],[689,678],[786,685],[816,616],[867,645],
+ [873,713],[933,606],[965,658],[1024,701],[1064,699],[1128,650],[1204,692],
+ [1283,622],[1274,510],[1381,590],[1410,648],[1481,538],[1489,690],[1331,751],
+ [1279,741],[1185,790],[1093,826],[1003,791],[956,728],[864,817],[779,853],
+ [705,864],[655,813],[614,874],[501,905],[460,844],[337,818],[303,714],[277,635],
+ [358,705],[429,592],[514,561],[684,741],[741,629],[751,697],[822,749],[466,724],
+ [1346,550],[1254,683],[993,557],[1090,623],[867,571],[1194,504],[953,849],
+ [101,606],[189,635],[237,558],[80,782],[244,804],[538,664],[598,688],[701,519],
+ [807,535],[732,562],[942,532],[1040,560],[1326,665],[1455,734],[1060,753]
 ];
-export function landscape(w,h,dpr){
-  const s=Math.min(w,h),r=randomFrom(913),narrow=w/h<.85;
-  const field=bank(w,h,Math.min(1.6,dpr));
-  const layers=layout.map(([u,v,size,color],id)=>{
-    const radius=s*size*.009*(narrow?1.08:1);
-    return {x:w*u*.01, y:h*v*.01,phase:r()*tau,radius,shift:(r()-.5)*radius*5.1,
-      slope:.48+r()*.51,turn:(r()-.5)*1.78,
-      flower:corolla(id,color,Math.max(110,Math.min(520,Math.ceil(2.7*radius*dpr)))),
-      sway:0,velocity:0,flash:0};
-  });
-  const leaves=[leafStudy('#223b54',2),leafStudy('#102439',2)];
-  return {layers,field,w,h,s,leaves,wing:wingStudy(),butterfly:null};
+export function framing(w,h,focus){
+  const scale=Math.max(w/1536,h/1024);
+  return {scale,left:(w-1536*scale)*focus,top:(h-1024*scale)*.55};
 }
-// Safari can otherwise retain large backing stores until the next GC.
+export function landscape(w,h,focus=.30){
+  const {scale,left,top}=framing(w,h,focus);
+  const s=Math.min(w,h),r=randomFrom(913);
+  const points=stems.map(([x,y],id)=>({x:left+x*scale,y:top+y*scale,id}))
+    .filter(b=>b.x>22&&b.x<w-22&&b.y>h*.36&&b.y<h-28&&
+      (Math.abs(b.x-w/2)>138||b.y<h-Math.min(88,h*.16)));
+  // Extreme aspect ratios: give fireflies room to float above the stems.
+  if(points.length<35)for(let i=0;i<160;i++)points.push({x:26+r()*(w-52),y:h*(.44+r()*.31),id:100+i});
+  const picked=[];
+  while(picked.length<25){
+    let best=-1,score=-1;
+    points.forEach((p,i)=>{
+      let d=picked.length?Infinity:1;
+      for(const q of picked)d=Math.min(d,Math.hypot(p.x-q.x,p.y-q.y));
+      d*=p.id<7?1.4:p.id>99?.62:1;
+      if(d>score){best=i;score=d;}
+    });
+    picked.push(points.splice(best,1)[0]);
+  }
+  // The first line is always lit from one of the larger cosmos.
+  const hero=picked.shift();
+  picked.sort((a,b)=>a.x-b.x);
+  picked.splice(13,0,hero);
+  const layers=picked.map(({x,y,id})=>({x,y,phase:r()*tau,radius:Math.max(23,Math.min(54,s*(id<7?.066:.038))),
+    sway:0,velocity:0,flash:0}));
+  const pollen=Array.from({length:42},()=>({x:r()*w,y:h*(.35+r()*.62),p:r()*tau,z:r()}));
+  return {layers,w,h,s,pollen,wing:wingStudy(),butterfly:null};
+}
 export function release(art){
-  if(!art)return;
-  for(const el of [art.field,art.wing,...art.leaves,...art.layers.map(x=>x.flower)])el.width=el.height=1;
+  if(art)art.wing.width=art.wing.height=1;
 }
 export function drawGarden(c,art,time,selected,wind){
-  const {layers,field,w,h,s}=art;
+  const {layers,w,h,s}=art, t=wind?time:6;
   c.clearRect(0,0,w,h);
-  c.drawImage(field,0,0,w,h);
-  c.lineCap='round';
-  for(const [i,b] of layers.entries()){
-    const {radius:r,phase:p}=b;
-    const fraction=ease((time-.45*Math.abs(b.x/w-.5)-.18*(1+Math.cos(p))-.02*i)/1.56);
-    if(!fraction)continue;
-    const bend=Math.sin(time*1.09+p*.36+b.x/w*5)*.058+Math.sin(time*1.71+p)*.025;
-    const movement=b.sway+(wind?bend:0);
-    const x=b.x+r*movement,y=h+(b.y-h)*fraction+r*movement*movement*.14;
-    const foot=b.x+b.shift,dy=h*1.08-y;
-    const middle=x-b.shift*.14+r*Math.sin(p)*.44;
-    const stalk=Math.max(1,r*.044);
-    line(c,foot,h*1.08,middle,y+dy*.37,x,y,stalk,'#18304a');
-    line(c,foot-stalk*.25,h*1.08,middle-stalk*.25,y+dy*.37,x-stalk*.32,y,stalk*.26,'#a8cef9a0');
-    for(let k=1;k<=3;k++){
-      const t=k*.19+.06+.045*Math.sin(k+p),d=1-t;
-      leaf(c,art.leaves[Number(i>=9)],d*d*x+2*d*t*middle+t*t*foot,y+dy*(.74*d*t+t*t),r*.008*fraction*(1.42-t*.4+.27*Math.sin(p*2+k)),
-        (k%2?-1:1)*(.78+.42*Math.sin(p+k)));
-    }
-    const open=ease((fraction-.23)/.77);
-    if(i===selected||b.flash>.01)light(c,x,y,r*2.15,(i===selected?'#ffda7fa6':'rgba(255,216,104,'+b.flash*.62+')'));
-    light(c,x,y,r*1.42,i===selected?'#ffe9b580':'#edceff54');
-    c.save();c.translate(x,y);
-    c.rotate(b.turn+movement*.53);
-    const scale=r*(1+.08*b.flash+(i===selected ? .12 : 0));
-    c.scale(.16+.84*open,b.slope*(.29+.71*open));
-    c.drawImage(b.flower,-scale,-scale,2*scale,2*scale);c.restore();
-    if(i===selected){
-      light(c,x,y,r*.82,'#ffc45790');disk(c,x,y,r*.062,'#fff9cf');
-      const glint=wind?time:0;
-      for(let k=0;k<9;k++){
-        const a=tau*k/9+glint*.14,rr=r*(1.04+.16*Math.sin(k*5+glint*1.4));
-        const gx=x+Math.cos(a)*rr,gy=y+Math.sin(a)*rr*b.slope;
-        light(c,gx,gy,7,'#ffda89bc');disk(c,gx,gy,1.25,'#fff5c9');
+  const unit=Math.max(.82,s/660);
+  c.save();
+  c.globalCompositeOperation='lighter';
+  for(const {x,y,p,z} of art.pollen){
+    const fx=x+s*(.014+.019*z)*Math.sin(.32*t+p);
+    const fy=y+s*.036*Math.cos(.25*t+p*4);
+    c.globalAlpha=(.2+.62*z)*(.54+.46*Math.sin(t*.84+p*3));
+    disk(c,fx,fy,(.25+z*.84)*unit,'#fff0bb');
+    if(z>.74)light(c,fx,fy,9*unit,'#ffe69d64');
+  }
+  layers.forEach((b,i)=>{
+    const {phase:p,radius:r}=b,hot=i===selected;
+    const x=b.x+Math.sin(.69*t+p)*r*.13+b.sway*r*.56;
+    const y=b.y+Math.cos(.88*t+p*4)*r*.11;
+    const pulse=.5+.5*Math.sin(t*(1+p*.1)+p);
+    c.globalAlpha=ease((t-.24*p)*1.6)*(hot?1:.58+pulse*.42);
+    light(c,x,y,r*(hot?1.52:.51+.34*pulse+b.flash),'#ffb4334a');
+    light(c,x,y,(hot?14:6+3*pulse)*unit,'#ffc95cb0');
+    disk(c,x,y,unit*(hot?2.1:1.14+.48*pulse),'#fffada');
+    if(hot||b.flash>.04){
+      for(let j=0;j<10;j++){
+        const a=p+j*2.4+t*.32;
+        const d=r*(.28+.075*j)*(1+.7*(1-b.flash));
+        c.globalAlpha=(hot?.8:b.flash)*(.51+.49*Math.sin(t*2+j));
+        disk(c,x+Math.sin(a)*d,y+Math.cos(a)*d*.74,unit*.92,'#ffe9a1');
       }
     }
-  }
-  // Floating fireflies, with independent flight paths and slow pulses.
-  const t=wind?time:5;
-  for(let k=0;k<47;k++){
-    const x=w*((k*.61803)%1)+s*.022*Math.sin(t*.53+k);
-    const y=h*(.405+.47*((k*.371)%1)) + s*.021*Math.cos(t*.61+k*7);
-    const a=.55+.45*Math.sin(t*1.16+k*5);
-    c.globalAlpha=a;
-    light(c,x,y,7+s*.018*a,'#ffcc5cd9');
-    disk(c,x,y,.6+1.15*a,'#fff8bf');
-  }
-  c.globalAlpha=1;
-  if(time>1.45)visit(c,art,layers[selected],time,wind);
-  const veil=paint(c.createLinearGradient(0,h*.79,0,h),['#09153300','#08183655','#040d21ed']);
-  c.fillStyle=veil;c.fillRect(0,h*.79,w,h*.21);
+  });
+  c.restore();
+  if(t>.5)visit(c,art,layers[selected],t,wind);
 }
 
-// One copper butterfly carries the reader's gaze between the blooms.
-// Paint a wing once. Angular foreshortening and flight share the flower clock.
+// A pale butterfly flies from the previous light and settles on the next one.
 function wingStudy(){
   const wing=surface(240,280),c=wing.getContext('2d',{willReadFrequently:true});
   c.translate(10,140);c.scale(2,2);
@@ -253,13 +128,13 @@ function wingStudy(){
     }
     c.closePath();
     c.fillStyle=paint(c.createRadialGradient(4,1,1,4,1,front?100:55),
-      ['#582424','#dc6720','#ffb842','#ea6217','#382122']);
+      ['#7d4823','#ffd78a','#fff8d6','#f9e4ad','#ae8251']);
     c.fill();c.lineWidth=1.3;c.strokeStyle='#ffc36b';c.stroke();
     c.save();c.clip();
     for(let i=0;i<11;i++){
       const angle=(front?-1.07:-.24)+.17*i;
       const x=116*Math.cos(angle),y=116*Math.sin(angle);
-      line(c,0,3,x*.49,y*.58-3,x,y,.9,'#42191cbc');
+      line(c,0,3,x*.49,y*.58-3,x,y,.9,'#88562685');
     }
     for(let i=0;i<120;i++)disk(c,rand()*95,rand()*116-66,rand()*.93,'#ffef93bd');
     for(let i=0;i<11;i++){
@@ -272,21 +147,21 @@ function wingStudy(){
 }
 function visit(c,art,b,t,wind){
   const {s,w,h}=art;
-  const size=Math.min(34,Math.max(17,s*.042));
-  const endX=b.x+b.radius*(b.sway+.07),endY=b.y-b.radius*b.slope*.58;
+  const size=Math.min(26,Math.max(15,s*.033));
+  const endX=b.x+b.radius*.22+Math.sin(t*1.74)*3,endY=b.y-b.radius*.43+Math.cos(t*2.3)*3;
   if(!art.butterfly||art.butterfly.b!==b){
     const prev=art.butterfly;
-    art.butterfly={b,fromX:prev?.x??w*.12,fromY:prev?.y??h*.52,start:t};
+    art.butterfly={b,fromX:prev?.x??w*.37,fromY:prev?.y??h*.61,start:t};
   }
   const f=art.butterfly;
   const progress=wind?Math.min(1,(t-f.start)/1.22):1;
   const mix=progress*progress*(3-2*progress),flight=Math.sin(Math.PI*progress);
   f.x=f.fromX+(endX-f.fromX)*mix+flight*Math.sin(progress*tau)*s*.025;
   f.y=f.fromY+(endY-f.fromY)*mix-flight*s*.124;
-  const pulse=wind?Math.cos(t*4.3+mix*47):0;
+  const pulse=wind?Math.cos(t*5.8+mix*42):0;
   const spread=.58+pulse*(.17+.23*flight);
   c.save();c.translate(f.x,f.y);
-  c.rotate(-.43+Math.sign(endX-f.fromX)*flight*1.22);
+  c.rotate(-.43+Math.sign(endX-f.fromX)*flight*.92+.12*Math.cos(t*1.36));
   c.scale(size/60,size/60);
   light(c,0,0,68,'#ffeaa165');
   for(const side of [-1,1]){

@@ -34,7 +34,7 @@
     finale: layered('childhood','dusk','50% 46%'),
     universe: layered('cosmos','midnight','56% 45%'),
     starlight: { tone:'midnight', local:true, planes:[] },
-    'private-letter': {...illustrated('writing','50% 50%'), tone:'dusk', portrait:'writing-tall'},
+    'private-letter': {tone:'dusk', local:true, fallback:'assets/letters/twilight.webp', planes:[]},
     gallery: layered('cosmos','midnight','56% 45%'),
     creator: layered('studio','midnight','50% 48%'),
     closing: layered('closing','dusk','50% 47%')

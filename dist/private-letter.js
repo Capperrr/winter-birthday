@@ -36,6 +36,7 @@ const message=document.getElementById('letter-error');
 const bytes=encoded=>Uint8Array.from(atob(encoded),c=>c.charCodeAt(0));
 function lockLetter(){
  root.dataset.locked='true';
+ meadow?.clear();
  data=null;body.replaceChildren();
  for(const id of ['private-letter-salutation','private-letter-signature','meadow-line']){
   document.getElementById(id)?.replaceChildren();
@@ -62,7 +63,11 @@ gate.addEventListener('submit',async event=>{
   const value=await result;
   if(!active||ticket!==serial)return;
   if(value.id!=='loving-the-tangible-you'||!Array.isArray(value.paragraphs)||!value.paragraphs.length||value.paragraphs.some(p=>typeof p!=='string'))throw Error('Invalid letter');
-  document.getElementById('private-letter-reading-title').textContent=value.title;
+  const heading=document.getElementById('private-letter-reading-title');
+  const italic=document.createElement('em');
+  const split=value.title.lastIndexOf(' in ');
+  italic.textContent=value.title.slice(split+1);
+  heading.replaceChildren(value.title.slice(0,split+1),italic);
   document.getElementById('private-letter-salutation').textContent=value.salutation;
   document.getElementById('private-letter-signature').textContent=value.signature;
   const fragment=document.createDocumentFragment();
@@ -71,8 +76,8 @@ gate.addEventListener('submit',async event=>{
   data=value;root.dataset.locked='false';root.scrollTop=0;
   seal.focus({preventScroll:true});
   if(!quiet()){
-   animate(cover.querySelector('.private-letter-cover-heading'),[{translate:'0 10px'},{translate:'0 0'}],850,{fill:'none'});
-   animate(envelope,[{translate:'0 14px'},{translate:'0 0'}],1000,{fill:'none'});
+   animate(status,[{opacity:0,translate:'0 6px'},{opacity:1,translate:'0 0'}],600,{fill:'none'});
+   animate(seal,[{boxShadow:'0 0 0 0 #ffe3ac00'},{boxShadow:'0 0 32px 7px #ffe3ac7d'},{boxShadow:'0 0 0 0 #ffe3ac00'}],1300,{fill:'none'});
   }
  }catch(error){
   if(!active||ticket!==serial)return;
@@ -116,11 +121,11 @@ async function visitMeadow(event) {
  for(const button of entrances)button.setAttribute('aria-busy','true');
  try{
   if(!meadow){
-   const {createMeadow}=await import('./letter-meadow.js?v=moon4');
+   const {createMeadow}=await import('./letter-meadow.js?v=dusk15');
    if(ticket!==serial||!active||reading.hidden)return;
    meadow=createMeadow({root,shell,reading,paragraphs:data.paragraphs,quiet});
   }
-  meadow.enter(trigger);
+  await meadow.enter(trigger,data.paragraphs);
  }catch(error){
   console.warn('Letter garden unavailable',error);
   const label=trigger.lastChild;
@@ -134,7 +139,7 @@ function reset({focus=false}={}){
  meadow?.leave(false);
  cancelAnimationFrame(pendingScroll);pendingScroll=0;
  ++serial;cancelAnimations();state('sealed');root.removeAttribute('aria-busy');
- cover.hidden=false;reading.hidden=true;reading.removeAttribute('style');
+ envelope.insertBefore(flap,seal);flap.removeAttribute('style');cover.hidden=false;reading.hidden=true;reading.removeAttribute('style');
  copy.hidden=true;paper.inert=true;paper.setAttribute('aria-hidden','true');
  paper.removeAttribute('style');paperHome.append(paper);seal.disabled=false;
  root.scrollTop=0;status.textContent='轻点火漆，拆开这封信。';
@@ -151,20 +156,22 @@ function revealDocument(){
 async function openLetter(){
  if(!active||!data||!['sealed','error'].includes(phase))return;
  const ticket=++serial;cancelAnimations();seal.disabled=true;root.setAttribute('aria-busy','true');state('breaking');root.focus({preventScroll:true});
- root.scrollTop=0;status.textContent='让信纸慢慢展开。';
+ root.scrollTop=0;status.textContent='';
  const alive=()=>active&&ticket===serial;
  try{
-  await animate(seal,[{transform:'translate(-50%,-50%) translateZ(10px)'},{transform:'translate(-50%,-56%) translateZ(28px) rotate(-7deg)',opacity:1,offset:.42},{transform:'translate(-32%,-67%) translateZ(35px) rotate(-13deg)',opacity:0}],650);
-  if(!alive())return;state('opening');
-  // A triangular flap's reverse is mirrored horizontally, so it occupies the
-  // SAME paper silhouette. Explicit face exposure also avoids WebKit's SVG
-  // backface/compositing discrepancy during a nested 3D rotation.
-  animate(flap.firstElementChild,[{opacity:1},{opacity:1,offset:.25},{opacity:0,offset:.32},{opacity:0}],1250,{easing:'linear'});
-  animate(flap.lastElementChild,[{opacity:0},{opacity:0,offset:.25},{opacity:1,offset:.32},{opacity:1}],1250,{easing:'linear'});
-  await animate(flap,[{transform:'translateZ(5px) rotateX(0deg)'},{transform:'translateZ(5px) rotateX(-166deg)'}],1250);
+  await animate(envelope,[{rotate:'0deg'},{rotate:'1.8deg',scale:'.983'}],215);
+  if(!alive())return;
+  state('opening');
+  const flip={easing:'cubic-bezier(.42,.03,.32,1)'};
+  animate(flap.firstElementChild,[{opacity:1},{opacity:1,offset:.52},{opacity:0,offset:.56},{opacity:0}],825,flip);
+  animate(flap.lastElementChild,[{opacity:0},{opacity:0,offset:.52},{opacity:1,offset:.56},{opacity:1}],825,flip);
+  animate(envelope,[{translate:'0 0'},{translate:'0 19%'}],925);
+  await animate(flap,[{transform:'translateZ(5px) rotateX(0deg)'},{transform:'translateZ(-3px) rotateX(184deg)'}],825,flip);
   if(!alive())return;state('rising');
-  animate(envelope,[{transform:'rotate(-2deg) translateY(0)'},{transform:'rotate(-1deg) translateY(25px)'}],1000);
-  await animate(paper,[{translate:'0 0'},{translate:'0 -52%'}],1100);
+  flap.style.transformStyle='flat';
+  flap.style.zIndex='0';envelope.insertBefore(flap,paperHome);
+  animate(envelope,[{translate:'0 19%'},{translate:'0 44%'}],670);
+  await animate(paper,[{translate:'0 0'},{translate:'0 -82%'}],620);
   if(!alive())return;
   const start=paper.getBoundingClientRect();
   // Measure the real reading slot, then carry this SAME sheet to it. The long
@@ -174,13 +181,14 @@ async function openLetter(){
   const destination=paperSlot.getBoundingClientRect();
   const height=Math.min(760,Math.max(330,root.clientHeight-100));
   for(const animation of paper.getAnimations())animation.cancel();
+  animate(envelope,[{opacity:1},{opacity:0,translate:'0 72%'}],530);
   root.append(paper);
   Object.assign(paper.style,{position:'fixed',left:destination.left+'px',top:destination.top+'px',width:destination.width+'px',height:height+'px',margin:'0',zIndex:'12',transformOrigin:'0 0',perspective:'1400px'});
   state('unfolding');
   const transform=`translate(${start.left-destination.left}px,${start.top-destination.top}px) scale(${start.width/destination.width},${start.height/height})`;
-  const moving=animate(paper,[{transform},{transform:'translate(0,0) scale(1,1)'}],1700);
-  animate(paper.querySelector('.private-letter-fold--top'),[{transform:'rotateX(-16deg)'},{transform:'rotateX(0deg)'}],1700);
-  animate(paper.querySelector('.private-letter-fold--bottom'),[{transform:'rotateX(29deg)'},{transform:'rotateX(0deg)'}],1700);
+  const moving=animate(paper,[{transform},{transform:'translate(0,0) scale(1,1)'}],900);
+  animate(paper.querySelector('.private-letter-fold--top'),[{transform:'rotateX(-16deg)'},{transform:'rotateX(0deg)'}],900);
+  animate(paper.querySelector('.private-letter-fold--bottom'),[{transform:'rotateX(29deg)'},{transform:'rotateX(0deg)'}],900);
   await moving;if(!alive())return;
   revealDocument();
   animate(copy,[{opacity:0,translate:'0 7px'},{opacity:1,translate:'0 0'}],650,{fill:'none'});
@@ -199,7 +207,10 @@ function sync(){
  const paused=document.hidden||Boolean(document.body.dataset.ourWorldOpen);
  for(const animation of animations){if(paused&&animation.playState==='running')animation.pause();else if(!paused&&animation.playState==='paused')animation.play();}
 }
-seal.addEventListener('click',openLetter);
+envelope.addEventListener('click',()=>{
+ if(!active||phase!=='sealed'&&phase!=='error')return;
+ if(data)openLetter();else password.focus();
+});
 document.querySelectorAll('[data-fold-private-letter]').forEach(button=>button.addEventListener('click',()=>reset({focus:true})));
 document.getElementById('private-letter-top').addEventListener('click',()=>{root.scrollTo({top:0,behavior:quiet()?'instant':'smooth'});});
 root.addEventListener('keydown',event=>{if(event.key==='Escape'&&!['sealed','error','reading'].includes(phase)){event.preventDefault();reset({focus:true});}});
