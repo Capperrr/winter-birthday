@@ -7,6 +7,8 @@ const panel=$('winter-gesture-panel'),toggle=$('winter-gesture-toggle');
 const touchButton=$('winter-touch-mode'),airButton=$('winter-air-mode');
 const cameraTools=$('winter-gesture-camera-tools'),gestureVideo=$('winter-gesture-video');
 const cakeVideo=$('winter-cake-video');
+const cakePage=$('cake-page'),cakeEnable=$('winter-cake-camera-enable'),cakeNote=$('winter-cake-camera-note');
+const preview=$('winter-cake-preview'),previewToggle=$('winter-cake-preview-toggle');
 const startButton=$('winter-gesture-start'),stopButton=$('winter-gesture-stop');
 const status=$('winter-gesture-status'),instructions=$('winter-gesture-instructions');
 const cursor=$('winter-gesture-cursor');
@@ -34,6 +36,24 @@ function relocate(){
  if(cakeLocked&&mode!=='camera')selectMode('camera');
 }
 const shell=$('main');
+// Cake capture has its own lifecycle, independent of the optional drawing studio.
+function showPreview(){
+ const live=!!stream&&shell.dataset.cakeCamera==='on';
+ previewToggle.hidden=!live;
+ preview.dataset.visible=String(live&&previewToggle.getAttribute('aria-pressed')==='true');
+}
+previewToggle.addEventListener('click',()=>{
+ previewToggle.setAttribute('aria-pressed',String(previewToggle.getAttribute('aria-pressed')!=='true'));
+ showPreview();
+});
+cakeEnable.addEventListener('click',()=>{
+ if(shell.dataset.destination!=='cake'||cakePage.dataset.cakeState!=='unlit'||gestureBusy||stream)return;
+ selectMode('camera');
+ startCamera();
+});
+new MutationObserver(()=>{
+ if(shell.dataset.destination!=='cake'&&(stream||gestureBusy))stopCamera();
+}).observe(shell,{attributes:true,attributeFilter:['data-destination']});
 if(shell)new MutationObserver(relocate).observe(shell,{attributes:true,attributeFilter:['data-destination']});
 document.addEventListener('winter:cosmos-stage',relocate);
 const dialogs=[cosmos,phone].filter(Boolean);
@@ -68,11 +88,11 @@ async function getDetector(){
    const files=await mp.FilesetResolver.forVisionTasks(base+'/wasm');
    const options={baseOptions:{
       modelAssetPath:new URL('assets/vendor/mediapipe/models/hand_landmarker.float16-v1.task',document.baseURI).href,
-      delegate:'GPU'
+      delegate:'CPU'
      },runningMode:'VIDEO',numHands:2,
-     minHandDetectionConfidence:.5,minHandPresenceConfidence:.5,minTrackingConfidence:.5};
+     minHandDetectionConfidence:.36,minHandPresenceConfidence:.36,minTrackingConfidence:.4};
    try{return await mp.HandLandmarker.createFromOptions(files,options)}
-   catch(_){options.baseOptions.delegate='CPU';return await mp.HandLandmarker.createFromOptions(files,options)}
+   catch(_){options.baseOptions.delegate='GPU';return await mp.HandLandmarker.createFromOptions(files,options)}
   })().catch(e=>{loaded=null;throw e});
  }
  detector=await loaded;return detector;
@@ -82,16 +102,22 @@ function stopCamera(message){
  if(frame){cancelAnimationFrame(frame);frame=0}
  if(stream){for(const track of stream.getTracks())track.stop();stream=null}
  video.pause();video.srcObject=null;
+ shell.dataset.cakeCamera='off';
+ shell.dataset.cakeHandReady='false';
+ showPreview();
+ if(cakePage.dataset.sceneReady==='true'){
+  cakeEnable.disabled=false;
+  cakeNote.textContent=shell.dataset.destination==='cake'&&cakePage.dataset.cakeState==='unlit'&&message?message:'';
+ }
  document.dispatchEvent(new CustomEvent('winter:camera-stopped'));
  cursor.hidden=true;dock.dataset.camera='off';
  stopButton.hidden=true;startButton.hidden=false;startButton.disabled=false;
  lastVideoTime=-1;pinchWas=false;stablePose='';poseFrames=0;poseFired=false;swipeStart=null;
- if(shell) shell.dataset.cakeHandReady='false';
  if(message)tell(message);
  else if(mode==='camera')tell(shell?.dataset.destination==='cake'&&$('cake-page')?.dataset.cakeState==='unlit'?'摄像头已关闭，已点亮的蜡烛会保留。可重新开启镜头继续。':'摄像头已关闭。随时可以重新开启，触摸仍可使用。');
 }
 async function startCamera(){
- if(gestureBusy||mode!=='camera')return;
+ if(gestureBusy||stream||mode!=='camera')return;
  const cake = shell?.dataset.destination === 'cake';
  if (cake && $('cake-page').dataset.sceneReady !== 'true') {
   tell('请等蛋糕场景载入完成，再开启摄像头。');
@@ -99,6 +125,7 @@ async function startCamera(){
  }
  const request=++cameraRequest;
  gestureBusy=true;startButton.disabled=true;
+ if(cake){cakeEnable.disabled=true;cakeNote.textContent='请允许浏览器使用摄像头';}
  tell('正在请求摄像头权限…');
  try{
   if(!window.isSecureContext || !navigator.mediaDevices?.getUserMedia)throw new Error('请在 HTTPS 页面及受支持的浏览器中开启摄像头');
@@ -110,16 +137,30 @@ async function startCamera(){
   // The cake video stays rendered even when its preview is concealed.
   // WebKit can hold playback indefinitely inside a closed gesture panel.
   video = cake ? cakeVideo : gestureVideo;
-  stream=feed;video.srcObject=stream;await video.play();
+  stream=feed;
+  feed.getVideoTracks()[0]?.addEventListener('ended',()=>{
+   if(stream===feed)stopCamera('镜头已断开，请重新开启');
+  },{once:true});
+  video.muted=true;video.playsInline=true;video.srcObject=stream;
+  await video.play();
   if(request!==cameraRequest)return;
-  if(shell?.dataset.destination==='cake')shell.dataset.cakeHandReady='false';
+  if(cake){
+   shell.dataset.cakeHandReady='false';
+   shell.dataset.cakeCamera='on';
+   cakeNote.textContent='正在加载，请让整只手入镜';
+   showPreview();
+  }
   dock.dataset.camera='on';startButton.hidden=true;stopButton.hidden=false;
   document.dispatchEvent(new CustomEvent('winter:camera-ready',{detail:{stream}}));
   tell('镜头已经开启，正在准备隔空手势识别…');
   try{
     await getDetector();
     if(request!==cameraRequest||!stream||mode!=='camera')return;
-    if(shell?.dataset.destination==='cake')shell.dataset.cakeHandReady='true';
+    if(cake){
+     shell.dataset.cakeHandReady='true';
+     cakeNote.textContent='';
+     cakeEnable.disabled=false;
+    }
     document.dispatchEvent(new CustomEvent('winter:hand-model-ready'));
     tell('已准备好');
     frame=requestAnimationFrame(track);
@@ -203,8 +244,12 @@ function processSwipe(x,t,pose){
  }
 }
 function classify(hand){
- const w=hand[0],palmWidth=Math.max(.04,distance(hand[5],hand[17]));
- const pinching=distance(hand[4],hand[8])<palmWidth*.42;
+ // Compare fingertip gap to hand size in camera pixels, even on portrait phones
+ // and when the palm is turned sideways.
+ const w=hand[0],ratio=video.videoWidth/video.videoHeight||1;
+ const gap=(a,b)=>Math.hypot((hand[a].x-hand[b].x)*ratio,hand[a].y-hand[b].y);
+ const palmWidth=Math.max(gap(5,17),gap(0,9)*.84);
+ const pinching=gap(4,8)<palmWidth*.49;
  const fingertips=[8,12,16,20],pips=[6,10,14,18];
  const extended=fingertips.reduce((n,id,i)=>n+(distance(hand[id],w)>distance(hand[pips[i]],w)*1.16?1:0),0);
  const isIndexExtended=distance(hand[8],w)>distance(hand[6],w)*1.10;
@@ -218,7 +263,7 @@ function track(t){
  if(t-lastDetect<85 || video.readyState<2 || video.currentTime===lastVideoTime)return;
  lastDetect=t;lastVideoTime=video.currentTime;
  let result;
- try{result=detector.detectForVideo(video,t)}catch(_){stopCamera('识别暂时中断，已关闭摄像头；触摸操作仍可继续。');return}
+ try{result=detector.detectForVideo(video,t)}catch(_){stopCamera('手势识别中断，请重新开启镜头');detector=null;loaded=null;return}
  const allHands=(result.landmarks||[]).map((marks,i)=>{
   const state=classify(marks);
   const label=result.handednesses?.[i]?.[0]?.categoryName||(i?'Left':'Right');

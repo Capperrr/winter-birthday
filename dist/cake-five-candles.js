@@ -31,6 +31,22 @@ pinchHint.setAttribute('aria-live','polite');
 pinchHint.innerHTML='<span><b></b><small></small></span>';
 const hintTitle=pinchHint.querySelector('b'),hintDetail=pinchHint.querySelector('small');
 const cameraNote=$('winter-cake-camera-note');
+const preview=$('winter-cake-preview'),cameraVideo=$('winter-cake-video');
+const fingertip=document.createElement('i');
+fingertip.className='cake-fingertip';
+fingertip.hidden=true;
+preview?.appendChild(fingertip);
+function markFinger(hand){
+ if(!preview||!cameraVideo)return;
+ fingertip.hidden=!hand||!cameraVideo.videoWidth;
+ if(fingertip.hidden)return;
+ // Fit the entire mirrored camera frame, including the portrait letterboxing.
+ const w=preview.clientWidth,h=preview.clientHeight;
+ const scale=Math.min(w/cameraVideo.videoWidth,h/cameraVideo.videoHeight);
+ fingertip.style.left=(w/2+(hand.x-.5)*cameraVideo.videoWidth*scale)+'px';
+ fingertip.style.top=(h/2+(hand.y-.5)*cameraVideo.videoHeight*scale)+'px';
+ fingertip.dataset.pinch=String(hand.pinching);
+}
 pinchHint.hidden=true;
 page.appendChild(pinchHint);
 let hintFrame=0;
@@ -79,13 +95,13 @@ function updateHint(){
    detail=compact?'让手保持入镜':'镜头已开启，稍等片刻；让整只手保持入镜';
   }else if(!handVisible){
    title='让整只手进入镜头';
-   detail='退远一点，让手完整入镜';
+   detail='先张开手掌，等指尖亮起';
   }else if(held){
    title='捏住了，慢慢移动';
    detail='让火焰碰到每根烛芯';
   }else{
    title='捏合拇指与食指';
-   detail='像轻轻捏住一粒盐';
+   detail='已识别到手，轻轻捏住';
   }
   // One readable cue, including permission/model errors, rather than two
   // overlapping status messages beside the camera button on a small phone.
@@ -95,9 +111,12 @@ function updateHint(){
    if(/微信/.test(detail)){
     title='微信相机未开启';
     detail='「…」→ 浏览器打开';
-   }else if(/未能|失败|不可用|未就绪/.test(detail)){
-    title='镜头尚未就绪';
-    detail='检查权限后重试';
+   }else if(/没有获得/.test(detail)){
+    title='没有相机权限';
+    detail='允许浏览器使用相机后重试';
+   }else if(/手势识别暂不可用/.test(detail)){
+    title='识别未载入';
+    detail='检查网络后重新开启镜头';
    }
   }
   if(hintTitle.textContent!==title)hintTitle.textContent=title;
@@ -136,6 +155,7 @@ function reset(){
  updateProgress();
 }
 function release(){
+ markFinger(null);
  held=false;handName=null;releaseFrames=0;missedFrames=0;
  lighter.removeAttribute('transform');
  if(current())page.dataset.lighter='resting';
@@ -216,12 +236,13 @@ function checkIgnition(view) {
  const wicks = wickMaps[plane.dataset.aspect];
  if (wicks.length !== 5) return;
  const spacing = Math.min(...wicks.slice(1).map((point, index) => Math.hypot(point.x - wicks[index].x, point.y - wicks[index].y)));
- const nearest = wicks.map(wick => ({...wick, distance: Math.hypot(tip.x - wick.x, tip.y - wick.y)}))
+ // Allow a little vertical tremor without widening the gap between adjacent wicks.
+ const nearest = wicks.map(wick => ({...wick, distance: Math.hypot(tip.x - wick.x, (tip.y - wick.y)*.68)}))
   .sort((a, b) => a.distance - b.distance)[0];
- const radius = Math.min(27 / view.scale, Math.max(11 / view.scale, spacing * .40));
+ const radius = Math.min(28 / view.scale, Math.max(11 / view.scale, spacing * .48));
  if (exitRequired) {
   const previous = wicks[lastWick];
-  if (Math.hypot(tip.x - previous.x, tip.y - previous.y) <= Math.max(15 / view.scale, spacing * .68)) return;
+  if (Math.hypot(tip.x - previous.x, tip.y - previous.y) <= spacing * .65) return;
   exitRequired = false;
  }
  if (lit.has(nearest.index) || nearest.distance > radius) { clearCandidate(); return; }
@@ -235,22 +256,29 @@ document.addEventListener('winter:hand-frame',event=>{
  const hands=(event.detail?.hands||[]).filter(h=>h.visible);
  if(handVisible!==Boolean(hands.length)){handVisible=Boolean(hands.length);updateHint();}
  if(!hands.length){
+  markFinger(null);
+  clearCandidate();
   if(held&&++missedFrames>9)release();
   return;
  }
  missedFrames=0;
- const hand=held?(hands.find(h=>h.hand===handName)||hands[0]):(hands.find(h=>h.hand==='Right')||hands[0]);
+ const hand=(held&&hands.find(h=>h.hand===handName&&h.pinching))||
+  hands.find(h=>h.pinching)||hands.find(h=>h.hand===handName)||hands[0];
  if(!hand)return;
+ markFinger(hand);
  if(hand.pinching){
+  handName=hand.hand;
   releaseFrames=0;
   if(!held)pickUp(hand);
   else positionLighter(hand);
  }else if(held){
+  clearCandidate();
   if(++releaseFrames>=3)release();
  }
 });
-document.addEventListener('winter:camera-stopped',()=>{handVisible=false;if(held)release();else updateHint()});
-document.addEventListener('winter:cake-guide-shown',()=>{handVisible=false;if(held)release();else updateHint()});
+function resetTracking(){handVisible=false;release()}
+document.addEventListener('winter:camera-stopped',resetTracking);
+document.addEventListener('winter:cake-guide-shown',resetTracking);
 document.addEventListener('winter:celebration-route',()=>reset());
 document.addEventListener('visibilitychange',()=>{if(document.hidden)release()});
 window.addEventListener('resize',()=>{if(held)release()},{passive:true});

@@ -30,6 +30,8 @@ fs.mkdirSync(out,{recursive:true});
   if(w===390&&!web&&fixture){
    await tap('#cake-guide-start');await p.waitForFunction(()=>document.getElementById('main').dataset.cakeHandReady==='true'&&handFrames>0,null,{timeout:60000});
    await p.waitForFunction(()=>maxDetectedHands>0,null,{timeout:20000});
+   await p.locator('#main[data-cake-camera="on"] #winter-cake-preview[data-visible="true"] .cake-fingertip:not([hidden])').waitFor();
+   assert.equal(await p.locator('#winter-cake-camera-note').textContent(),'');
    assert.equal(await p.evaluate(()=>cameraRequests.length),1);assert.equal(await p.evaluate(()=>cameraRequests[0].active),true);
    await p.waitForFunction(()=>document.querySelector('.winter-candle-pinch-hint').textContent.includes('捏合拇指与食指'));
    await p.screenshot({path:path.join(out,'chromium-hand-detected.png')});
@@ -39,6 +41,7 @@ fs.mkdirSync(out,{recursive:true});
    await p.evaluate(()=>document.dispatchEvent(new CustomEvent('winter:hand-frame',{detail:{hands:[{visible:true,hand:'Right',pinching:true,x:.5,y:.55}]}})));
    assert.match(await p.locator('.winter-candle-pinch-hint').textContent(),/捏住了，慢慢移动/);
    assert.equal(await p.locator('#cake-page').getAttribute('data-lighter'),'dragging');
+   assert.equal(await p.locator('.cake-fingertip').getAttribute('data-pinch'),'true');
    await p.screenshot({path:path.join(out,'chromium-hold-prompt.png')});
    await tap('#winter-cake-help');await p.locator('#winter-cake-guide[open]').waitFor();
    assert.equal(await p.locator('#cake-page').getAttribute('data-lighter'),'resting');

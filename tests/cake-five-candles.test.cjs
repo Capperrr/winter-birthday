@@ -47,9 +47,11 @@ function harness(camera=true, aspect='wide'){
   const window={WINTER_GESTURES:{active:camera},setTimeout(fn){fn();return 1},addEventListener(){}};
   vm.runInNewContext(script,{document,window,innerWidth:1000,innerHeight:600,CustomEvent:Event,MutationObserver:class{observe(){}},performance:{now(){return now}},requestAnimationFrame(){return 1},cancelAnimationFrame(){},setTimeout(fn){fn();return 1}});
   document.addEventListener('winter:air-five-complete',e=>{assert.equal(e.detail.litCount,5);done++});
-  const send=(x,y,pinching=true)=>{
+  const send=(x,y,pinching=true,otherHand=false)=>{
     now+=100;
-    document.dispatchEvent(new Event('winter:hand-frame',{detail:{hands:[{visible:true,hand:'Right',pinching,x:x/1000,y:y/600}]}}));
+    const hands=[{visible:true,hand:otherHand?'Left':'Right',pinching,x:x/1000,y:y/600}];
+    if(otherHand)hands.unshift({visible:true,hand:'Right',pinching:false,x:.8,y:.9});
+    document.dispatchEvent(new Event('winter:hand-frame',{detail:{hands}}));
   };
   const hold=(wick,frames=15)=>{
     const [x,y] = (aspect === 'wide' ? desktop : portrait)[wick];
@@ -66,6 +68,12 @@ test('without camera and hand recogniser, pinch cannot light any candle',()=>{
 });
 test('lighter hovers at the same wick without lighting other nearby wicks',()=>{
  const a=harness();a.hold(0,50);assert.equal(a.count,1);assert.equal(a.completed,0);
+});
+test('a pinching left hand can pick up the lighter alongside an open right hand',()=>{
+ const a=harness();
+ for(let i=0;i<18;i++)a.send(680/1.536,200/1.536,true,true);
+ assert.equal(a.count,1);
+ assert.equal(a.wide[0].classList.lit,true);
 });
 test('the 5 independent wick collisions light one at a time and complete once',()=>{
  const a=harness();

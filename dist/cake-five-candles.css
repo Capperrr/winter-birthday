@@ -71,6 +71,14 @@
  .cake-page .grand-candle-flame.candle-is-lit{animation:none!important}
 }
 
+#winter-cake-preview video{object-fit:contain}
+#winter-cake-preview .cake-fingertip{
+ position:absolute;transform:translate(-50%,-50%);width:10px;height:10px;
+ border-radius:50%;border:1.5px solid #fff6db;box-shadow:0 0 0 1px #432e2180,0 0 7px #fff7e4;
+ pointer-events:none;
+}
+#winter-cake-preview .cake-fingertip[data-pinch="true"]{background:#ffc066;box-shadow:0 0 10px 2px #ffb04b}
+#main[data-cake-camera="on"] .winter-cake-camera-enable{display:none}
 /* Keep the next physical action visible above the real candle wicks. */
 .winter-candle-pinch-hint{
  position:absolute;
