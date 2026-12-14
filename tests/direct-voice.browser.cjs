@@ -8,11 +8,9 @@ const out=process.env.WINTER_REVIEW_DIR||'/workspace/artifacts/winter-direct-voi
 (async()=>{const browser=await(wpe?webkit.launch({headless:true}):chromium.launch({executablePath:'/usr/bin/chromium',args:['--no-sandbox','--use-angle=swiftshader','--enable-unsafe-swiftshader']}));
 try{const context=await browser.newContext({...(wpe?devices['iPad (gen 7)']:{}),viewport:{width:1376,height:1032},deviceScaleFactor:1,ignoreHTTPSErrors:true,reducedMotion:'reduce'});
 await context.addInitScript(()=>{
- window.audioProbe=[];window.gainProbe=[];window.voiceActivations=[];
+ window.audioProbe=[];window.voiceActivations=[];
  const AudioClass=window.Audio;window.Audio=new Proxy(AudioClass,{construct(target,args){const audio=Reflect.construct(target,args);window.audioProbe.push(audio);return audio;}});
  const originalPlay=HTMLMediaElement.prototype.play;HTMLMediaElement.prototype.play=function(...args){if(this.src.includes('/api/gwen-voice'))window.voiceActivations.push(navigator.userActivation?.isActive??null);return originalPlay.apply(this,args);};
- const Context=window.AudioContext||window.webkitAudioContext;
- if(Context){const wrap=new Proxy(Context,{construct(target,args){const ctx=Reflect.construct(target,args),create=ctx.createGain.bind(ctx);ctx.createGain=()=>{const gain=create();window.gainProbe.push(gain);return gain;};return ctx;}});if(window.AudioContext)window.AudioContext=wrap;else window.webkitAudioContext=wrap;}
 });
 const page=await context.newPage();page.setDefaultTimeout(60000);const errors=[],requests=[];
 page.on('pageerror',e=>errors.push(e.message));page.on('request',r=>{if(r.url().includes('/api/gwen-voice'))requests.push({url:r.url(),method:r.method(),authorization:!!r.headers().authorization,privateCookie:(r.headers().cookie||'').includes('__Secure-winter-voice')});});
@@ -30,11 +28,11 @@ assert.equal(await home.locator('#sound').getAttribute('aria-pressed'),'true');
 await page.screenshot({path:path.join(out,(wpe?'webkit':'chromium')+'-first-tap.png'),animations:'disabled'});
 // Preserve the current position on pause; then start the actual existing pretty preview.
 await tap(voiceControl);assert.equal((await voiceState()).paused,true);
-await tap(page.locator('#winter-music-list'));await tap(page.locator('[data-winter-song="pretty"]'));
+await tap(page.locator('#winter-music-list'));await tap(page.locator('#winter-more-songs > summary'));await tap(page.locator('[data-winter-song="pretty"]'));
 await page.waitForFunction(()=>audioProbe.some(a=>/itunes\.apple\.com|\/api\/pretty-preview/.test(a.src)&&!a.paused&&a.currentTime>.3));
 await tap(page.locator('#winter-music-close'));await tap(voiceControl);
-await page.waitForFunction(()=>{const a=audioProbe.find(a=>a.src.includes('/api/gwen-voice'));return !a.paused&&gainProbe.some(g=>g.gain.value<.02);});
-const muted=await page.evaluate(()=>gainProbe.map(g=>g.gain.value));
+await page.waitForFunction(()=>{const a=audioProbe.find(a=>a.src.includes('/api/gwen-voice'));return !a.paused&&audioProbe.some(g=>g.id==='winter-letter-song'&&(g.muted||g.volume<.02));});
+const muted=await page.evaluate(()=>audioProbe.filter(g=>g.id==='winter-letter-song').map(g=>g.muted?0:g.volume));
 const before=(await voiceState()).time;await tap(page.locator('#tab-about'));await page.locator('#main[data-route="about"]').waitFor({state:'attached'});await page.waitForTimeout(1000);assert.ok((await voiceState()).time>before+.5);
 const beforeLetter=(await voiceState()).time;await tap(page.locator('#tab-private-letter'));await page.waitForFunction(()=>window.WINTER_PRIVATE_LETTER?.diagnostics().active);await page.waitForTimeout(700);assert.equal(await page.locator('#private-letter-sheet-content').evaluate(e=>e.hidden),true);assert.ok((await voiceState()).time>beforeLetter+.3);
 await tap(page.locator('#tab-our-world'));await page.waitForFunction(()=>WINTER_OUR_WORLD.diagnostics().phase==='open');assert.equal((await voiceState()).paused,false);
@@ -42,9 +40,9 @@ await page.evaluate(()=>WINTER_OUR_WORLD.close());await page.locator('#winter-ou
 // Native seeking tests the M4A tail/range path, and the real ended event restores music.
 await page.evaluate(()=>{const a=audioProbe.find(a=>a.src.includes('/api/gwen-voice'));a.currentTime=a.duration-.75;});
 await page.waitForFunction(()=>audioProbe.find(a=>a.src.includes('/api/gwen-voice')).ended);
-await page.waitForFunction(()=>gainProbe.some(g=>Math.abs(g.gain.value-.36)<.02));
-const restored=await page.evaluate(()=>gainProbe.map(g=>g.gain.value));
-assert.ok(await page.evaluate(()=>audioProbe.some(a=>/itunes\.apple\.com|\/api\/pretty-preview/.test(a.src)&&!a.paused)));
+await page.waitForFunction(()=>audioProbe.some(g=>g.id==='winter-letter-song'&&!g.muted && g.volume>.3));
+const restored=await page.evaluate(()=>audioProbe.filter(g=>g.id==='winter-letter-song').map(g=>g.muted?0:g.volume));
+await page.waitForFunction(()=>audioProbe.some(a=>a.src.includes('/api/letter-first')&&!a.paused&&a.currentTime>0));
 assert.ok(requests.every(r=>r.method!=='POST'&&!r.authorization&&!r.privateCookie));assert.deepEqual(errors,[]);
 const report={engine:wpe?'WebKit':'Chromium',url:base,firstTap:first,musicDuringVoice:muted,musicAfterVoice:restored,continuedAcross:['About Me','Letter','Our World'],noPrivateLink:true,requests,errors,physicalDevice:false};fs.writeFileSync(path.join(out,(wpe?'webkit':'chromium')+'-report.json'),JSON.stringify(report,null,2));console.log('PASS',JSON.stringify(report));await context.close();
 }finally{await browser.close()}})().catch(e=>{console.error(e);process.exitCode=1;});

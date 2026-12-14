@@ -2,6 +2,7 @@
 <html lang="zh-CN">
 <head>
   <meta charset="utf-8">
+  <meta name="referrer" content="no-referrer">
   <meta name="winter-build" content="winter-birthday-night-bloom">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <meta name="theme-color" content="#000000">
@@ -17,7 +18,7 @@
   <link rel="stylesheet" href="nature-atlas.css?v=cake-scene-stable">
   <link rel="stylesheet" href="keepsake.css?v=reading-path-1">
   <link rel="stylesheet" href="journey.css?v=journey-text-nav">
-  <link rel="stylesheet" href="music.css?v=piano25">
+  <link rel="stylesheet" href="music.css?v=letter-duet">
   <link rel="stylesheet" href="personal-album.css?v=living-gallery-20261122">
   <link rel="stylesheet" href="interactive-finale.css?v=quiet-tap-1">
   <link rel="stylesheet" href="portrait-coverflow.css?v=coverflow-3d-20261118-2">
@@ -41,7 +42,7 @@
   <script src="journey-coverflow.js?v=about-journey" defer></script>
   <script src="motion.js?v=living-scenes-1" defer></script>
   <script src="living-water.js?v=depth-20261122" defer></script>
-  <script src="music.js?v=piano25" defer></script>
+  <script src="music.js?v=letter-duet" defer></script>
   <script src="interactive-finale.js?v=quiet-tap-1" defer></script>
   <script src="portrait-coverflow.js?v=ipad-touch-20261118" defer></script>
   <script src="about-entry.js?v=wild2" defer></script>
@@ -116,12 +117,23 @@
       </div>
     </header>
 
-    <aside id="winter-music-panel" class="winter-music-panel" aria-label="背景音乐" hidden>
+    <aside id="winter-music-panel" class="winter-music-panel" aria-label="音乐与歌单" hidden>
       <div class="winter-music-panel-head">
-        <div><p class="winter-music-overline">A LITTLE SONG FOR WINTER</p><p id="winter-music-title" class="winter-music-title">For Winter</p><p class="winter-music-byline" id="winter-music-byline">钢琴曲 · 2:43</p></div>
-        <button id="winter-music-close" type="button" class="winter-music-close" aria-label="收起音乐播放器（不影响播放）">×</button>
+        <div><p class="winter-music-overline">MUSIC FOR THE LETTER</p><p class="winter-music-title" id="winter-music-title">绝对占有 相对自由</p><p class="winter-music-byline" id="winter-music-byline">陈粒</p></div>
+        <button id="winter-music-close" type="button" class="winter-music-close" aria-label="收起歌单">×</button>
       </div>
-      <button type="button" class="winter-score" data-winter-song="score" aria-pressed="true"><span>For Winter</span><small>钢琴曲 · 2:43</small></button>
+      <div id="winter-transport"></div>
+      <p id="winter-music-status" role="status" aria-live="polite">点进 Letter 时，按顺序为你播放。</p>
+      <div class="letter-queue" role="group" aria-label="Letter 的两首歌">
+        <button type="button" data-winter-song="first" aria-pressed="true"><em>01</em><span>绝对占有 相对自由</span><small>陈粒</small></button>
+        <button type="button" data-winter-song="second" aria-pressed="false"><em>02</em><span>倘若你爱一人</span><small>粒粒</small></button>
+      </div>
+      <a class="winter-music-credit" id="winter-music-credit" target="_blank" rel="noopener noreferrer" hidden></a>
+      <details id="winter-more-songs">
+        <summary>更多音乐</summary>
+        <button type="button" data-winter-song="score" class="winter-score" aria-pressed="false"><span>For Winter</span><small>钢琴曲 · 2:43</small></button>
+        <a href="assets/for-winter.mp3" target="_blank" rel="noopener" class="winter-music-credit">单独打开钢琴曲 ↗</a>
+      <details class="score-credit"><summary>钢琴音色</summary><a href="https://archive.org/details/SalamanderGrandPianoV3" rel="noopener noreferrer" target="_blank">Salamander Grand Piano v3</a> · Alexander Holm · <a href="https://creativecommons.org/licenses/by/3.0/" target="_blank" rel="noopener noreferrer">CC BY 3.0</a> · 采样经 Tone.js 转制，已调音、滤波和混音。</details>
       <div class="winter-music-tracks" role="group" aria-label="更多歌曲">
         <button type="button" data-winter-song="moon" aria-pressed="false"><span>moon and back</span><small>JVKE</small></button>
         <button type="button" data-winter-song="pretty" aria-pressed="false"><span>pretty</span><small>JVKE ♡</small></button>
@@ -134,16 +146,12 @@
       </div>
       <button type="button" id="winter-pretty-preview" class="winter-pretty-preview" hidden aria-pressed="false">播放《pretty》官方试听</button>
       <iframe id="winter-music-frame" class="winter-music-player" title="Apple Music" allow="autoplay *; encrypted-media *; fullscreen *" referrerpolicy="strict-origin-when-cross-origin" loading="lazy" hidden></iframe>
-      <p class="winter-music-hint" id="winter-music-info">写给你，和你的第 25 个冬天。</p>
-      <details class="score-credit"><summary>钢琴音色</summary><a href="https://archive.org/details/SalamanderGrandPianoV3" rel="noopener noreferrer" target="_blank">Salamander Grand Piano v3</a> · Alexander Holm · <a href="https://creativecommons.org/licenses/by/3.0/" target="_blank" rel="noopener noreferrer">CC BY 3.0</a> · 采样经 Tone.js 转制，已调音、滤波和混音。</details>
-      <details class="winter-music-local"><summary>从这台设备选择音乐</summary>
-        <label class="sr-only" for="winter-local-file">选择音频文件</label>
-        <input id="winter-local-file" type="file" accept="audio/*,.mp3,.m4a,.wav,.aac,.ogg">
-        <p id="winter-local-file-status" class="winter-music-hint">音乐文件只在当前设备中使用，不会上传到网站。请选择你有权播放的文件。</p>
       </details>
-      
-      <a class="winter-music-credit" id="winter-music-credit" hidden href="https://music.apple.com/us/song/1796262634" target="_blank" rel="noopener noreferrer">Apple Music 打开《pretty》</a>
-      <p id="winter-music-status" class="sr-only" aria-live="polite"></p>
+      <div class="winter-music-local">
+        <label for="winter-local-file">从这台设备选一首歌<input id="winter-local-file" type="file" accept="audio/*,.mp3,.m4a,.wav,.aac,.ogg"></label>
+        <p id="winter-local-file-status">只在本机播放，不会上传。</p>
+        <button type="button" id="winter-local-reset" hidden>恢复 Letter 的两首歌</button>
+      </div>
     </aside>
 
     <div class="page-content" id="page-content" tabindex="-1">

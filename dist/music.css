@@ -102,3 +102,53 @@
 .winter-music-local summary{font-size:12px}
 .winter-music-local[open] summary{margin-bottom:10px}
 #winter-music-info{font-size:12px;color:#4e665a}
+
+/* The two Letter tracks come first. Long song titles wrap without shrinking the controls. */
+#main #winter-music-list{width:44px;margin-inline:-5px -11px;height:44px}
+#main #winter-music-toggle{min-width:66px}
+#main #winter-music-list svg{width:16px;height:16px}
+#main #winter-music-toggle[data-playing="true"]::after{top:8px;right:4px}
+#winter-music-panel{
+  --song-ink:#284438;--song-rule:#314c3e29;
+  z-index:48;top:calc(var(--gallery-header) - 2px);right:max(12px,var(--gallery-edge));
+  max-height:calc(100dvh - var(--gallery-header) - 14px - env(safe-area-inset-bottom));
+  width:min(356px,calc(100vw - 24px));padding:18px 20px 12px;
+  background:#faf8f0;color:var(--song-ink);border-radius:16px;border:0;
+  box-shadow:0 15px 52px #07181240;overflow-y:auto;overscroll-behavior:contain;
+  -webkit-overflow-scrolling:touch;text-align:left;pointer-events:auto
+}
+#winter-music-panel .winter-music-panel-head{margin:0 0 8px}
+#winter-music-panel .winter-music-panel-head>div{min-width:0}
+#winter-music-panel .winter-music-overline{color:#6d786b;font:500 9px/1.5 var(--sans);letter-spacing:.19em}
+#winter-music-panel .winter-music-title{font:500 20px/1.55 var(--cn-serif);color:var(--song-ink);overflow-wrap:anywhere}
+#winter-music-panel .winter-music-byline{font:12px/1.6 var(--sans);color:#596a60}
+#winter-music-close{width:44px;height:44px;flex-shrink:0;border:0;background:none;font:normal 24px var(--serif);margin:-9px -10px 0 0}
+#winter-transport audio{display:block;width:100%;min-width:0;height:44px}
+#winter-music-status,#winter-local-file-status{font:12px/1.6 var(--sans);margin:6px 0 10px;color:#536455}
+.letter-queue button,.winter-score{
+  display:grid;grid-template-columns:24px 1fr auto;align-items:center;gap:7px;
+  width:100%;min-height:54px;padding:6px 0;text-align:left;font:15px/1.5 var(--cn-serif);
+  color:var(--song-ink);border:0;border-top:1px solid var(--song-rule);border-radius:0;background:none;
+}
+.letter-queue button em{font:italic 15px/1 var(--serif);color:#876339}
+.letter-queue button small,.winter-score small{font:12px var(--sans);color:#5f6b5c}
+.letter-queue button[aria-pressed=true] span{font-weight:650}
+.letter-queue button[data-sounding] em{font-size:0}
+.letter-queue button[data-sounding] em::after{content:'♫';font-size:17px}
+#winter-music-panel .winter-music-credit{font:12px/1.5 var(--sans);display:inline-flex;min-height:40px;align-items:center;margin:0;color:#566656}
+#winter-music-panel details:not(.score-credit),#winter-music-panel .winter-music-local{border:0;border-top:1px solid var(--song-rule);margin:0;border-radius:0;background:none;padding:0}
+#winter-music-panel summary,.winter-music-local label,#winter-local-reset{
+  cursor:pointer;display:flex;align-items:center;min-height:45px;color:var(--song-ink);font:14px/1.45 var(--cn-serif);background:none;border:0;padding:0;
+}
+#winter-music-panel summary{justify-content:space-between}
+#winter-music-panel summary::-webkit-details-marker{display:none}
+#winter-music-panel summary::after{content:'+';font:18px var(--serif)}
+#winter-music-panel details[open]>summary::after{content:'−'}
+#winter-music-panel .winter-score{grid-template-columns:1fr auto;margin-top:0;background:none;color:var(--song-ink);padding:0}
+#winter-music-panel .winter-score span{font:italic 21px var(--serif)}
+#winter-music-panel .score-credit{margin:0}
+#winter-music-panel .score-credit summary{min-height:36px;font-size:12px}
+.winter-music-local label{position:relative}
+#winter-local-file{position:absolute;inset:0;width:100%;height:100%;opacity:0;cursor:pointer}
+.winter-music-local label:focus-within{outline:1px solid currentColor}
+#winter-local-file-status{margin:-2px 0 6px;font-size:11px;overflow-wrap:anywhere}
