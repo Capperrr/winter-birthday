@@ -14,9 +14,8 @@
   const trackButtons = Array.from(document.querySelectorAll('[data-winter-song]'));
   if (!button || !panel || !close || !frame || !status || !title || !officialLink || !filePicker || !fileStatus) return;
 
-  // Verified Apple Music song IDs. Apple embeds provide an authorised preview
-  // without login and may provide full playback to entitled subscribers.
   const tracks = {
+    score: {title:'For Winter'},
     moon: { title:'moon and back', id:'1640157153' },
     pretty: { title:'pretty', id:'1796262634' },
     her: { title:'her', id:'1764940884' },
@@ -26,10 +25,11 @@
     lalune: { title:'La Lune', artist:'Billie Marten', id:'1133221351', duration:'3 min+' },
     wheresmylove: { title:"Where's My Love (Acoustic)", artist:'SYML', id:'1606587580', duration:'3:59' }
   };
-  // The same authorised Apple preview, streamed through our same-origin endpoint.
+  // Only the optional pretty preview uses the remote audio endpoint.
+  const scoreURL = new URL('assets/for-winter.mp3',document.baseURI).href;
   const prettyURL = new URL('api/pretty-preview', document.baseURI).href;
   const normalVolume = 0.36;
-  let currentSong = 'pretty';
+  let currentSong = 'score';
   let playing = false;
   const localSources = new Map();
   const audio = new Audio();
@@ -41,7 +41,6 @@
   let disposed = false;
   let musicContext, gain;
   let voicePlaying = false;
-  let restoreEmbed = false;
   let volumeFrame = 0;
 
   function prepareMixer() {
@@ -87,130 +86,157 @@
     volumeFrame = requestAnimationFrame(fade);
   }
 
-  document.addEventListener('winter:voice-playing', event => {
-    if (voicePlaying === event.detail) return;
-    voicePlaying = event.detail;
-    fadeMusic(voicePlaying);
-    // Apple owns its embedded player. Keep its playback from talking over the
-    // recording, and restore the player for manual playback when it ends.
-    if (voicePlaying && frame.hasAttribute('src')) {
-      restoreEmbed = true;
-      frame.removeAttribute('src');
-    } else if (!voicePlaying && restoreEmbed) {
-      restoreEmbed = false;
-      if (!panel.hidden) loadPreview();
-    }
-  });
-
-  function announce(message) { status.textContent = message; }
-  function sync() {
+  // Only a deliberate song selection loads an embedded player.
+  const list = document.getElementById('winter-music-list');
+  const info = document.getElementById('winter-music-info');
+  function directURL(){
+    return localSources.get(currentSong) || (currentSong === 'score' ? scoreURL : currentSong === 'pretty' ? prettyURL : '');
+  }
+  function sync(){
+    const action = playing ? '暂停背景音乐' : directURL() ? '播放背景音乐' : '打开歌单';
     button.dataset.playing = String(playing);
     button.setAttribute('aria-pressed', String(playing));
-    button.setAttribute('aria-label', playing ? '暂停背景音乐' : '打开背景音乐与歌曲选择');
-    button.title = playing ? '暂停背景音乐' : '打开背景音乐';
-    prettyPreview?.setAttribute('aria-pressed', String(playing && audio.src === prettyURL));
+    button.setAttribute('aria-label', action);
+    button.title = action;
+    prettyPreview.setAttribute('aria-pressed',String(playing && audio.src === prettyURL));
+    prettyPreview.textContent = playing && audio.src === prettyURL ? '暂停《pretty》试听' : '播放《pretty》官方试听';
   }
-  function showPanel() {
-    panel.hidden = false;
-    button.setAttribute('aria-expanded','true');
-    loadPreview();
-  }
-  function hidePanel() {
-    panel.hidden = true;
-    button.setAttribute('aria-expanded','false');
-    button.focus({preventScroll:true});
-  }
-  function loadPreview() {
-    // Delayed until the panel opens, so mainland visitors do not wait for
-    // blocked overseas media before seeing the birthday home page.
-    if (voicePlaying) { restoreEmbed = true; return; }
-    const track = tracks[currentSong];
-    const url = 'https://embed.music.apple.com/us/song/' + track.id;
+  function embed(){
+    if (panel.hidden || voicePlaying || directURL()) return;
+    const url = 'https://embed.music.apple.com/us/song/' + tracks[currentSong].id;
     if (frame.getAttribute('src') !== url) frame.src = url;
   }
-  function refresh() {
+  function setPanel(open,focus=false){
+    panel.hidden = !open;
+    list.setAttribute('aria-expanded',String(open));
+    list.setAttribute('aria-label',open?'收起歌单':'打开歌单');
+    if(open) embed();
+    else if(focus)list.focus({preventScroll:true});
+  }
+  function refresh(){
     const track = tracks[currentSong];
+    const original = currentSong === 'score';
+    const file = localSources.has(currentSong);
     title.textContent = track.title;
-    if (byline) byline.textContent = (track.artist || 'JVKE') + ' · official song';
-    officialLink.href = 'https://music.apple.com/us/song/' + track.id;
-    officialLink.textContent = 'Apple Music 打开《' + track.title + '》';
-    frame.title = 'Apple Music · ' + (track.artist || 'JVKE') + ' · ' + track.title;
-    trackButtons.forEach(el => el.setAttribute('aria-pressed', String(el.dataset.winterSong === currentSong)));
-    if (prettyPreview) prettyPreview.hidden = currentSong !== 'pretty';
-    const hasFile = localSources.has(currentSong);
-    fileStatus.textContent = hasFile
-      ? '已在这台设备选择《' + track.title + '》的音乐文件；右上角音符可以播放和暂停。'
-      : '这首歌尚未选择本机音乐文件；可使用上方 Apple Music 试听。';
+    byline.textContent = file?'本机音频':original?'钢琴曲 · 2:43':(track.artist||'JVKE');
+    trackButtons.forEach(el=>el.setAttribute('aria-pressed',String(el.dataset.winterSong===currentSong)));
+    officialLink.hidden = original;
+    if(!original){
+      officialLink.href = 'https://music.apple.com/us/song/' + track.id;
+      officialLink.textContent = '在 Apple Music 打开《' + track.title + '》';
+    }
+    frame.hidden = Boolean(directURL());
+    frame.title = 'Apple Music · ' + track.title;
+    prettyPreview.hidden = currentSong!=='pretty'||file;
+    fileStatus.textContent = file?'仅在这台设备上播放。':'仅在这台设备上播放，不会上传。';
+    info.textContent = file?'点右上角的音乐键播放或暂停。':original?'写给你，和你的第 25 个冬天。':currentSong==='pretty'?'官方试听 · 30 秒':'Apple Music 试听，完整播放可能需要订阅。';
     filePicker.value = '';
+    sync();
   }
-  function chooseSong(id) {
-    if (!Object.hasOwn(tracks,id) || disposed) return;
+  let automatic = true, serial = 0;
+  function start(src,gesture){
+    if(!src||disposed)return;
+    const ticket=++serial;
+    if(audio.src!==src||audio.error)audio.src=src;
+    if(gesture)prepareMixer();
+    // Keep play() synchronous with the tap, including inside the Home iframe.
+    audio.play().then(()=>{
+      if(ticket===serial)automatic=false;
+    }).catch(error=>{
+      if(ticket!==serial||disposed||error.name==='AbortError')return;
+      sync();
+      if(gesture && !automatic)status.textContent='音乐未能开始，请再点一次音乐键。';
+    });
+  }
+  function stop(){
+    ++serial;
     audio.pause();
-    playing = false;
-    currentSong = id;
-    if (localSources.has(id)) audio.src = localSources.get(id);
-    else { audio.removeAttribute('src'); }
-    refresh(); sync(); showPanel();
-    announce('已选择《' + tracks[id].title + '》。可点击官方试听或选择本机文件。');
+    playing=false;
+    sync();
   }
-  async function playMusic(target = localSources.get(currentSong)) {
-    if (!target) {
-      showPanel();
-      announce('请点 Apple Music 播放器里的播放键，或选择你有权使用的本机音频文件。');
-      return;
-    }
-    if (audio.paused || audio.src !== target) {
-      if (audio.src !== target) audio.src = target;
-      prepareMixer();
-      try { await audio.play(); } catch (_) { showPanel(); announce('浏览器没有开始播放。请重新点击播放键。'); }
-    } else {
-      audio.pause();
-    }
+  function toggle(){
+    automatic=false;
+    if(!directURL()){setPanel(panel.hidden);return;}
+    if(!audio.paused)stop();
+    else start(directURL(),true);
   }
-
-  audio.addEventListener('play', () => { playing = true; sync(); announce('正在播放背景音乐。'); });
-  audio.addEventListener('pause', () => { playing = false; sync(); });
-  audio.addEventListener('error', () => { playing = false; sync(); showPanel(); announce('背景音乐暂时无法播放。可以选择 Apple Music 播放器或本机文件。'); });
-  prettyPreview?.addEventListener('click', () => void playMusic(prettyURL));
-  button.addEventListener('click', () => {
-    if (disposed) return;
-    if (playing) { audio.pause(); return; }
-    if (audio.src === prettyURL) { void playMusic(prettyURL); return; }
-    if (localSources.has(currentSong)) { void playMusic(); return; }
-    if (panel.hidden) showPanel();
-    else hidePanel();
-  });
-  filePicker.addEventListener('change', () => {
-    const file = filePicker.files && filePicker.files[0];
-    if (!file || disposed) return;
-    if (!file.type.startsWith('audio/') && !/\.(mp3|m4a|wav|aac|ogg)$/i.test(file.name)) {
-      fileStatus.textContent = '请选择 MP3、M4A、WAV 等音频文件。';
-      return;
-    }
-    audio.pause();
-    const previous = localSources.get(currentSong);
-    if (previous) URL.revokeObjectURL(previous);
-    const url = URL.createObjectURL(file);
-    localSources.set(currentSong,url);
-    audio.src = url;
+  function select(id){
+    if(!Object.hasOwn(tracks,id)||disposed)return;
+    automatic=false;
+    stop();
+    frame.removeAttribute('src');
+    currentSong=id;
     refresh();
-    fileStatus.textContent = '已选择《' + tracks[currentSong].title + '》的本机音频，正在尝试播放。';
-    void playMusic();
+    if(directURL())start(directURL(),true);
+    else embed();
+  }
+  audio.addEventListener('playing',()=>{playing=true;sync();status.textContent='正在播放 '+tracks[currentSong].title});
+  audio.addEventListener('pause',()=>{playing=false;sync()});
+  audio.addEventListener('error',()=>{playing=false;sync();status.textContent='音乐尚未载入，可以轻点音乐键重试。'});
+  document.addEventListener('winter:voice-playing',event=>{
+    if(voicePlaying===event.detail)return;
+    voicePlaying=event.detail;
+    fadeMusic(voicePlaying);
+    if(voicePlaying)frame.removeAttribute('src');
+    else embed();
   });
-  trackButtons.forEach(el => el.addEventListener('click', () => chooseSong(el.dataset.winterSong)));
-  close.addEventListener('click', hidePanel);
-  document.addEventListener('keydown', event => {
-    if (event.key === 'Escape' && !panel.hidden) hidePanel();
+  button.addEventListener('click',toggle);
+  list.addEventListener('click',()=>setPanel(panel.hidden));
+  close.addEventListener('click',()=>setPanel(false,true));
+  prettyPreview.addEventListener('click',toggle);
+  trackButtons.forEach(el=>el.addEventListener('click',()=>select(el.dataset.winterSong)));
+  filePicker.addEventListener('change',()=>{
+    const file=filePicker.files?.[0];
+    if(!file||disposed)return;
+    if(!file.type.startsWith('audio/')&&!/\.(mp3|m4a|wav|aac|ogg)$/i.test(file.name)){
+      fileStatus.textContent='请选取一个音频文件。';return;
+    }
+    const old=localSources.get(currentSong);
+    localSources.set(currentSong,URL.createObjectURL(file));
+    select(currentSong);
+    if(old)URL.revokeObjectURL(old);
   });
-  window.addEventListener('pagehide', event => {
-    if (event.persisted) return;
-    disposed = true;
-    audio.pause();
+  document.addEventListener('keydown',e=>{
+    if(e.key==='Escape'&&!panel.hidden)setPanel(false,true);
+  });
+  function activate(e){
+    if(!e.isTrusted||disposed||document.hidden)return;
+    if(e.target.closest?.('#winter-music-toggle,#winter-music-list,#winter-music-panel'))return;
+    if(!panel.hidden)setPanel(false);
+    // Some mobile browsers ignore HTMLMediaElement.volume. Route an already
+    // playing score through the gain node before the voice button's click.
+    if(e.target.closest?.('#winter-voice-tap,#sound')){
+      if(!audio.paused)prepareMixer();
+      return;
+    }
+    if(!automatic||voicePlaying)return;
+    if(e.type==='keydown' && !['Enter',' '].includes(e.key))return;
+    if(audio.paused)start(scoreURL,true);
+  }
+  function listen(doc){
+    if(!doc)return;
+    for(const event of ['pointerup','touchend','click','keydown']){
+      doc.addEventListener(event,activate,{capture:true,passive:true});
+    }
+  }
+  window.addEventListener('pagehide',event=>{
+    if(event.persisted)return;
+    disposed=true;
+    stop();
     cancelAnimationFrame(volumeFrame);
-    if (musicContext && musicContext.state !== 'closed') void musicContext.close().catch(() => {});
-    localSources.forEach(url => URL.revokeObjectURL(url));
+    if(musicContext&&musicContext.state!=='closed')void musicContext.close().catch(()=>{});
+    localSources.forEach(url=>URL.revokeObjectURL(url));
     localSources.clear();
   });
   refresh();
-  sync();
+  listen(document);
+  const home=document.getElementById('night-bloom-frame');
+  const connectHome=()=>listen(home?.contentDocument);
+  home?.addEventListener('load',connectHome);
+  connectHome();
+  function autoplay(){
+    if(automatic&&!document.hidden&&!voicePlaying&&audio.paused)start(scoreURL,false);
+  }
+  document.addEventListener('visibilitychange',autoplay);
+  autoplay();
 })();

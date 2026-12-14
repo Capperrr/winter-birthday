@@ -17,6 +17,12 @@ await visit(root);
 if (files.length > 20000) throw new Error('Cloudflare Free limit: 20,000 files');
 for (const file of files) {
   if (file.bytes > 25 * 1024 * 1024) throw new Error('Asset exceeds 25 MiB: ' + file.path);
+  // Permit just the reviewed public instrumental. The private recording stays off Git.
+  if (file.path === 'assets/for-winter.mp3') {
+    const digest = createHash('sha256').update(await readFile(resolve(root,file.path))).digest('hex');
+    if (digest !== '2970a89065886f4e33a0df8eaaa9fbbfe770997a41faeb32bb47bf0dff0eede7') throw new Error('Unexpected replacement of the public score');
+    continue;
+  }
   if (/\.(m4a|aac|mp3|wav)$/i.test(file.path)) throw new Error('Do not publish private audio in static assets: ' + file.path);
 }
 const manifest = JSON.parse(await readFile(resolve(root, 'assets/vendor/manifest.json')));

@@ -1,4 +1,4 @@
-/* A discreet music control shared by every page; uses the artist's official stream. */
+/* A discreet music control shared by every page; the original score is hosted locally. */
 .winter-music-toggle {
   position:relative;display:inline-flex;align-items:center;justify-content:center;
   width:42px;height:42px;flex:0 0 42px;padding:0;border:1px solid #d8dfa862;
@@ -86,3 +86,19 @@
 .winter-music-tracks button[aria-pressed="true"] {border-color:#6c916d;background:linear-gradient(135deg,#e0ecd8,#f8f2e7);box-shadow:inset 0 0 0 1px #a1b99d}
 .winter-music-tracks button[aria-pressed="true"]::after {content:'♪ NOW SELECTED';margin-top:6px;font:600 7px/1.3 var(--sans);letter-spacing:.8px;color:#537953}
 @media(max-width:760px){.winter-music-panel{max-height:calc(100svh - 115px)}.winter-music-tracks button{min-height:59px}}
+
+#main #winter-music-list {
+  display:grid;place-items:center;min-width:34px;height:44px;padding:0;
+  margin-inline:-6px -9px;background:transparent;color:inherit;border:0;
+}
+#main #winter-music-list svg{width:14px;height:14px}
+#main #winter-music-list[aria-expanded="true"] svg{transform:rotate(180deg)}
+.winter-score{display:flex;align-items:center;justify-content:space-between;width:100%;min-height:50px;margin-top:12px;padding:8px 12px;color:#354f43;font:italic 20px var(--serif);background:#fffef9b8;border:1px solid #c8cec4;border-radius:9px}
+.winter-score[aria-pressed="true"]{color:#fdf7ec;background:#324c42;border-color:#324c42}
+.winter-score small,.score-credit{font:400 11px/1.6 var(--sans)}
+.score-credit{color:#5b6f60;margin-top:7px}
+.score-credit a{color:inherit}
+.score-credit summary,.winter-music-local summary{cursor:pointer}
+.winter-music-local summary{font-size:12px}
+.winter-music-local[open] summary{margin-bottom:10px}
+#winter-music-info{font-size:12px;color:#4e665a}

@@ -30,7 +30,7 @@ assert.equal(await home.locator('#sound').getAttribute('aria-pressed'),'true');
 await page.screenshot({path:path.join(out,(wpe?'webkit':'chromium')+'-first-tap.png'),animations:'disabled'});
 // Preserve the current position on pause; then start the actual existing pretty preview.
 await tap(voiceControl);assert.equal((await voiceState()).paused,true);
-await tap(page.locator('#winter-music-toggle'));await tap(page.locator('#winter-pretty-preview'));
+await tap(page.locator('#winter-music-list'));await tap(page.locator('[data-winter-song="pretty"]'));
 await page.waitForFunction(()=>audioProbe.some(a=>/itunes\.apple\.com|\/api\/pretty-preview/.test(a.src)&&!a.paused&&a.currentTime>.3));
 await tap(page.locator('#winter-music-close'));await tap(voiceControl);
 await page.waitForFunction(()=>{const a=audioProbe.find(a=>a.src.includes('/api/gwen-voice'));return !a.paused&&gainProbe.some(g=>g.gain.value<.02);});
