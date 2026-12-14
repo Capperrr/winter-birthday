@@ -15,10 +15,10 @@
   intro.setAttribute('aria-label','About Me 第一章 · 七个瞬间');
   intro.innerHTML=
     '<div class="winter-about-context">'+
-      '<p class="winter-about-entry-kicker" lang="en">Seven <em>moments</em></p>'+
-      '<h2 tabindex="-1">关于你，先从这些瞬间开始。</h2>'+
+      '<p class="winter-about-entry-kicker" lang="en">Seven<em>moments</em></p>'+
+      '<h2 tabindex="-1">我喜欢的你，都在这些瞬间里。</h2>'+
       '<p class="winter-about-stage-status" aria-live="polite"></p>'+
-      '<p class="winter-about-gesture-hint">横滑换照片，轻点中间放大</p>'+
+      '<p class="winter-about-gesture-hint">左右翻看，轻点照片放大</p>'+
       '<div class="winter-about-entry-nav" aria-label="切换照片">'+
         '<button type="button" class="winter-about-previous" aria-label="上一张照片">←</button>'+
         '<button type="button" class="winter-about-next" aria-label="下一张照片">→</button>'+
@@ -111,20 +111,17 @@
     frame=0;
     // Attach each print by the clip at its top center. The same parabola
     // describes the cord in SVG and the travel of the clip during a swipe.
-    const space=distance(),half=stage.clientWidth*.5,height=stage.clientHeight;
+    const half=stage.clientWidth*.5,height=stage.clientHeight;
     cards.forEach((card,i)=>{
-      const d=i-position, m=Math.abs(d), x=d*space;
-      const u=x/Math.max(1,half*1.02);
-      const y=height*(.19-.132*u*u);
-      const angle=-Math.atan(.264*u*height/Math.max(1,half))*180/Math.PI;
-      const lean=[-5,2.5,-3,-2.3,4,-4,3][i];
-      const twist=angle*.43+lean*.75+Math.max(-4,Math.min(4,(position-selected)*6));
-      const scale=1-.16*Math.min(1.6,m);
-      const visible=Math.abs(x)<half+space*.55;
-      card.style.setProperty('--entry-shade',Math.min(.31,m*.17).toFixed(3));
+      const d=i-position,m=Math.abs(d),size=card.offsetWidth,sign=Math.sign(d);
+      const x=sign*size*(.42*Math.min(1,m)+.115*Math.max(0,m-1));
+      const a=Math.min(m,2.3),y=-size*.675+size*(.022*a+.038*Math.sin(i*1.6)*Math.min(1,m));
+      const visible=m<2.55;
+      const twist=sign*a*6.3-2.6;
+      card.style.setProperty('--entry-shade',Math.min(.56,m*.32).toFixed(3));
       card.style.setProperty('--entry-transform',
-        'translate3d(calc(-50% + '+x.toFixed(2)+'px),'+y.toFixed(2)+'px,0) rotate('+twist.toFixed(2)+'deg) scale('+scale.toFixed(3)+')');
-      card.style.setProperty('--entry-opacity',visible?'1':'0');
+      'translate3d(calc(-50% + '+x+'px),'+y+'px,'+(-a*size*.27)+'px) rotateY('+(-sign*a*9)+'deg) rotateZ('+twist+'deg) scale('+(1-a*.09)+')');
+      card.style.setProperty('--entry-opacity',visible?String(Math.min(1,(2.55-m)*2)):'0');
       card.style.setProperty('--entry-z',String(Math.round(50-m*8)));
       card.dataset.near=String(m>.75 && m<1.25);
       card.dataset.current=String(i===selected);

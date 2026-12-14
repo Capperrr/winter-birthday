@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#071112">
+<title>Winter Birthday · 你走过的路</title>
+<link rel="preload" as="font" href="ChakraPetch-Regular.ttf" type="font/ttf" crossorigin>
+<link rel="preload" as="image" href="grove.webp">
+<link rel="stylesheet" href="scene.css">
+</head>
+<body>
+<main id="scene" data-mode="forest">
+<div id="forest" aria-hidden="true"><video playsinline muted preload="auto" poster="grove.webp" src="sun.mp4"></video></div>
+<div id="mist"></div><div id="flare"></div>
+<div id="intro">
+  <h1>HAPPY<br>BIRTHDAY,<br>WINTER</h1>
+  <div class="dedication"><span>15 DECEMBER 2026</span><p>你走过的路，<br>我陪你再走一遍。</p><i>Gwen</i></div>
+</div>
+<div id="optics" aria-hidden="true"></div>
+<div id="deck" aria-label="五个地方，五封信"></div>
+<div id="grain"></div>
+<header>
+  <button id="back" title="回到 About Me" aria-label="回到 About Me">
+    <svg viewBox="0 0 44 44" width="42" height="42" fill="none" stroke="currentColor"><circle cx="22" cy="22" r="20.4" stroke-opacity=".53"/><path d="M14 16l5 12 3-9 3 9 5-12" stroke-width="1.55"/></svg>
+    <span>WINTER</span>
+  </button>
+  <div class="headgroup">
+    <button id="again" aria-label="重播开场" title="重播开场"><svg viewBox="0 0 24 24"><path d="M4 11a8 8 0 1 1 2 6M4 5v6h6"/></svg></button>
+    <button id="toggle" aria-label="暂停动画" title="暂停动画"><svg viewBox="0 0 24 24"><path d="M9 5v14M15 5v14"/></svg></button>
+    <button id="exit" aria-label="关闭旅程" title="回到 About Me"><svg viewBox="0 0 24 24"><path d="M5 5l14 14M5 19 19 5"/></svg></button>
+  </div>
+</header>
+<div id="preface"><span>FOR YOUR 25TH WINTER</span></div>
+<div id="opening"><span class="date">2001 &nbsp;—&nbsp; 2026</span><button id="skip">进入旅程</button></div>
+<div id="album">
+  <div id="caption">你走过的路，我陪你再走一遍。</div>
+  <nav id="places" aria-label="选择一站"></nav>
+  <div class="foot">
+    <button id="credit" aria-label="查看影像来源">影像来源</button>
+    <div id="stepper">
+      <button id="prev" aria-label="上一站"><svg viewBox="0 0 24 24"><path d="m14.5 5-7 7 7 7"/></svg></button>
+      <button id="read"><span>读这一站的信</span></button>
+      <button id="next" aria-label="下一站"><svg viewBox="0 0 24 24"><path d="m9.5 5 7 7-7 7"/></svg></button>
+    </div>
+    <span id="position" aria-live="polite"></span>
+  </div>
+</div>
+</main>
+<dialog id="letter" aria-labelledby="heading">
+  <div class="spread">
+    <div class="picture"><img id="large" alt=""><div><p id="where"></p><small id="source"></small></div></div>
+    <article id="paper">
+      <div id="page">
+        <p class="kicker" id="period"></p><h2 id="heading"></h2><small id="fact"></small>
+        <p id="prose"></p><p id="question"></p>
+        <div class="sign"><i id="english" lang="en"></i><em>Gwen</em></div>
+        <div class="actions"><button id="write">写下我的回答</button><button id="forward">下一站</button></div>
+      </div>
+      <form id="form" hidden>
+        <p class="kicker">WINTER &nbsp; / &nbsp; GWEN</p><h2>想跟你说</h2><label for="note" id="prompt"></label>
+        <textarea id="note" maxlength="500" placeholder="从你还记得的那个瞬间写起……"></textarea>
+        <small id="tip">只保存在这台设备的当前浏览器中。</small>
+        <div class="actions"><button type="button" id="cancel">返回信里</button><button type="submit">保存</button></div>
+      </form>
+      <p role="status" id="notice"></p>
+    </article>
+  </div>
+  <button class="close" id="dismiss" aria-label="回到照片"><svg viewBox="0 0 24 24"><path d="M5 5l14 14M5 19 19 5"/></svg></button>
+</dialog>
+<dialog id="info" aria-labelledby="info-title">
+<button class="close" id="hideInfo" aria-label="关闭影像来源"><svg viewBox="0 0 24 24"><path d="M5 5l14 14M5 19 19 5"/></svg></button>
+<p class="kicker">WINTER &nbsp; / &nbsp; GWEN</p><h2 id="info-title">沿途的影像</h2>
+<p>林间溪流 · <a target="_blank" rel="noopener" href="https://mixkit.co/free-stock-video/forest-stream-in-the-sunlight-529/">Forest Stream in the Sunlight</a> · Mixkit</p>
+<p>达州一中与深圳夜景来自私人珍藏。深圳照片记录的是附近的夜色。其余三张为城市或校园资料影像，画面做了裁切与明暗处理。</p>
+<div id="sources"></div>
+</dialog>
+<script src="places.js"></script>
+<script src="player.js"></script>
+</body></html>
