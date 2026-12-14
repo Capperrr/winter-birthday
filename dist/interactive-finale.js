@@ -32,24 +32,17 @@
   const pieceClickUntil = {left:0,right:0};
   const palette = ['#ef889c','#eeb868','#8db8a5','#b5a0d1','#95bed4','#f1d5a1','#e5aabb'];
   function quietMotion(){ return reduced.matches || shell?.dataset.motion === 'off'; }
-  document.addEventListener('pointerdown',event=>{
-    const target=event.target?.closest?.('button:not(:disabled),a[href]');
-    if (!target) return;
-    target.classList.add('is-interacting');
-    if (target.tagName==='BUTTON' && !target.matches('.finale-piece, .grand-lighter, .candle-ignition-target') && !quietMotion()) {
-      const rect=target.getBoundingClientRect();
-      const ripple=document.createElement('span');ripple.className='touch-ripple';
-      ripple.style.setProperty('--ripple-x',(event.clientX-rect.left)+'px');
-      ripple.style.setProperty('--ripple-y',(event.clientY-rect.top)+'px');
-      const st=getComputedStyle(target);if(st.position==='static')target.style.position='relative';
-      target.appendChild(ripple);
-      ripple.addEventListener('animationend',()=>ripple.remove(),{once:true});
-      window.setTimeout(()=>ripple.remove(),600);
-    }
+  // A chapter change can focus its heading long after the tap has ended.
+  // Keep semantic focus in place, and restore its indicator on keyboard navigation.
+  const root=document.documentElement;
+  document.addEventListener('pointerdown',()=>{
+    root.setAttribute('data-pointer-input','');
   },{capture:true,passive:true});
-  for (const name of ['pointerup','pointercancel'])document.addEventListener(name,()=>{
-    document.querySelectorAll('.is-interacting').forEach(el=>el.classList.remove('is-interacting'));
-  },{capture:true,passive:true});
+  document.addEventListener('keydown',event=>{
+    if(event.isComposing || event.metaKey || event.altKey || event.ctrlKey)return;
+    if(event.key!=='Tab' && event.key!=='Escape' && event.target.closest?.('input,textarea,[contenteditable=true]'))return;
+    root.removeAttribute('data-pointer-input');
+  },true);
 
   function openPortrait(i,focusOnClose) {
     if(!dialog||!large)return;

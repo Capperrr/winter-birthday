@@ -228,6 +228,10 @@ async function closeWorld({ historyBack = true, restorePosition = true, navigate
   dialog.close();
   cancel();
   if (navigateTo) {
+    // Closing the native dialog restores its opener, even on a different tab.
+    if (entries.includes(document.activeElement)) {
+      primaryTabs.find(tab => tab.dataset.page === navigateTo)?.focus({preventScroll:true});
+    }
     document.dispatchEvent(new CustomEvent("winter:chapter-navigate", {detail:navigateTo}));
     animate(foreground, [{opacity:0,translate:"0 8px"},{opacity:1,translate:"0 0"}], {
       duration: reduced.matches ? 120 : 520,
