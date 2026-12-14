@@ -122,7 +122,7 @@
 :is(.seed-in-paper,.meadow-link):is(:hover,:focus-visible) i { rotate:75deg; }
 #main[data-page="private-letter"][data-meadow] .film-ground::after {
   content:""; position:absolute; inset:0;
-  background:linear-gradient(180deg,#091c2bf0,#1423399c 24%,#55352a26 61%,#0d2229 98%),
+  background:linear-gradient(180deg,#040d21ed,#102152ae 26%,#23387686 44%,#092442d9 65%,#061427 98%),
     url("assets/destination-dream.webp") center 48% / cover no-repeat,#152c3d;
 }
 #letter-meadow {

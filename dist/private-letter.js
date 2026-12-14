@@ -116,7 +116,7 @@ async function visitMeadow(event) {
  for(const button of entrances)button.setAttribute('aria-busy','true');
  try{
   if(!meadow){
-   const {createMeadow}=await import('./letter-meadow.js?v=1');
+   const {createMeadow}=await import('./letter-meadow.js?v=moon4');
    if(ticket!==serial||!active||reading.hidden)return;
    meadow=createMeadow({root,shell,reading,paragraphs:data.paragraphs,quiet});
   }

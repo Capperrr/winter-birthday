@@ -1,4 +1,4 @@
-import { landscape, drawGarden, release } from './meadow-art.js?v=1';
+import { landscape, drawGarden, release } from './meadow-art.js?v=moon4';
 
 // Index into Gwen's original letter. No second copy of her text or attribution.
 const passages=[36,37,43,46,64,80,83,85,86,87,97,104,120,163,126,136,137,138,148,160,166,167,169,170,171];
@@ -80,7 +80,7 @@ export function createMeadow({root,shell,reading,paragraphs,quiet}){
    const comma=text.indexOf('，');
    if(comma>=3&&comma<10&&text.length-comma<=12){
      const clause=document.createElement('span');
-     clause.style.whiteSpace='nowrap';
+     clause.style.display='block';
      clause.textContent=text.slice(comma+1);
      line.replaceChildren(text.slice(0,comma+1),clause);
    }else line.textContent=text;
@@ -216,7 +216,7 @@ function wallpaper(image,text,index,latin,chinese,signature){
  const scale=Math.max(w/image.width,h/image.height);
  c.drawImage(image,(w-image.width*scale)*.58,(h-image.height*scale)/2,image.width*scale,image.height*scale);
  const light=c.createLinearGradient(0,0,0,h);
- light.addColorStop(0,'#0b202de3');light.addColorStop(.35,'#1e223d91');light.addColorStop(.7,'#b4714024');light.addColorStop(1,'#13282a');
+ light.addColorStop(0,'#050e28ed');light.addColorStop(.35,'#132660a8');light.addColorStop(.7,'#102b54b0');light.addColorStop(1,'#13282a');
  c.fillStyle=light;c.fillRect(0,0,w,h);
  const flora=sheet(),art=landscape(w,h,1);
  drawGarden(flora.getContext('2d'),art,6,index,false);

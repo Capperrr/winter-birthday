@@ -25,9 +25,9 @@ function light(ctx,x,y,r,color){
 // Eight-petalled cosmos, old rose, sulphur cosmos and white anemone.
 const colors=[
   ['#953b24','#f09d79','#ffd4af','#fff2d3'],
-  ['#994925','#f4b13d','#ffcd53','#ffe39b'],
+  ['#443272','#8173be','#b6b8ff','#eff7ff'],
   ['#95503d','#ebc6a3','#fff1cf','#fffbed'],
-  ['#771838','#bf3f57','#f78179','#ffbaa2'],
+  ['#771838','#a44072','#ee8dac','#ffdbca'],
   ['#703348','#d07895','#fba7ad','#ffe1c6'],
   ['#342340','#816889','#b2a0c9','#f2dce9']
 ];
@@ -110,14 +110,14 @@ function bank(w,h,resolution){
   const img=surface(w*resolution,h*resolution),c=img.getContext('2d',{willReadFrequently:true});
   c.scale(resolution,resolution);
   const r=randomFrom(871),s=Math.min(w,h);
-  const fringe=paint(c.createLinearGradient(0,h*.45,0,h),['#aa713100','#b57d3826','#463c22a8','#1e2820f0','#061b22']);
+  const fringe=paint(c.createLinearGradient(0,h*.45,0,h),['#153a5900','#445b9a32','#162f58c4','#0b213bf0','#051123']);
   c.fillStyle=fringe;c.fillRect(0,h*.45,w,h*.55);
-  light(c,w*.27,h*.52,s*.39,'#ffce7570');
+  light(c,w*.27,h*.52,s*.39,'#f6bbc051');
   for(let band=0;band<3;band++){
     const top=h*(.59+band*.115);
-    const ink=[['#c3976695','#e6b47899','#825c3682'],['#36492dcc','#738348ab','#545928af'],['#163329','#192f23','#647538c9']][band];
+    const ink=[['#9d9ee06a','#b1daff60','#7491c362'],['#244268cb','#52759b92','#40507c89'],['#102945','#0b1c33','#315671bb']][band];
     const textures=ink.map(color=>leafStudy(color,1));
-    for(let i=0;i<Math.min(1680,1.8*w);i++){
+    for(let i=0;i<Math.min(1680,1.05*w);i++){
       const x=w*r(),y=top+(r()-.42)*h*.18+Math.sin(x/w*5)*h*.054;
       const lean=(r()-.5)*s*.17,point=x+lean;
       const k=Math.floor(r()*3),tone=ink[k];
@@ -126,11 +126,31 @@ function bank(w,h,resolution){
       if(i%4===0){
         leaf(c,textures[k],x+lean*.66,y+s*.13,s*(.00015+.00054*r()),r()*2-1);
       }else{
-        for(let k=0;k<7;k++)disk(c,point+r()*a*4-a*2,y+k*a*.86,a*(.35+r()),k%3?tone:'#ffeeb095');
+        for(let k=0;k<7;k++)disk(c,point+r()*a*4-a*2,y+k*a*.86,a*(.35+r()),k%3?tone:'#dfdbff74');
       }
     }
   }
-  for(let i=0;i<87;i++)light(c,w*r(),h*(.53+r()*.34),s*(.003+r()*.013),'#ffe59467');
+  // Drifts of distant blooms following the contours of the valley.
+  const petals=['#e5daff','#91afff','#ffd6ec','#b499ef','#fff0d3'];
+  for(let i=0;i<w*.19;i++){
+    const u=r(),d=r(),x=w*u,y=h*(.527+.054*Math.sin(u*5)+.37*d);
+    const a=s*(.0016+.007*d*d),tone=petals[Math.floor(r()*5)];
+    for(let j=0;j<24;j++){
+      const px=x+(r()+r()-1)*s*.074,py=y+(r()+r()-1)*s*.045;
+      c.globalAlpha=.15+r()*.55;
+      disk(c,px,py,a*(.25+r()),tone);
+      if(j%4===0)light(c,px,py,a*6,'#ffdafa83');
+    }
+  }
+  c.globalAlpha=1;
+  for(let i=0;i<w*.13;i++){
+    const x=r()*w,y=r()*h*.42;
+    if(y<h*.12||Math.abs(x/w-.5)>.29){
+      disk(c,x,y,.25+r()*.75,'#fff9e3bc');
+      if(i%5===0)light(c,x,y,6,'#fff4cd72');
+    }
+  }
+  for(let i=0;i<52;i++)light(c,w*r(),h*(.56+r()*.37),s*(.015+r()*.052),'#bfa0ff43');
   return img;
 }
 // Three uneven staggered distances keep all 25 flowers reachable on a narrow phone.
@@ -146,13 +166,13 @@ export function landscape(w,h,dpr){
   const s=Math.min(w,h),r=randomFrom(913),narrow=w/h<.85;
   const field=bank(w,h,Math.min(1.6,dpr));
   const layers=layout.map(([u,v,size,color],id)=>{
-    const radius=s*size*.01*(narrow?1.08:1);
-    return {x:w*u*.01, y:h*v*.01,phase:r()*tau,radius,shift:(r()-.5)*radius*3.65,
+    const radius=s*size*.009*(narrow?1.08:1);
+    return {x:w*u*.01, y:h*v*.01,phase:r()*tau,radius,shift:(r()-.5)*radius*5.1,
       slope:.48+r()*.51,turn:(r()-.5)*1.78,
       flower:corolla(id,color,Math.max(110,Math.min(520,Math.ceil(2.7*radius*dpr)))),
       sway:0,velocity:0,flash:0};
   });
-  const leaves=[leafStudy('#374829',2),leafStudy('#213c27',2)];
+  const leaves=[leafStudy('#223b54',2),leafStudy('#102439',2)];
   return {layers,field,w,h,s,leaves,wing:wingStudy(),butterfly:null};
 }
 // Safari can otherwise retain large backing stores until the next GC.
@@ -175,15 +195,16 @@ export function drawGarden(c,art,time,selected,wind){
     const foot=b.x+b.shift,dy=h*1.08-y;
     const middle=x-b.shift*.14+r*Math.sin(p)*.44;
     const stalk=Math.max(1,r*.044);
-    line(c,foot,h*1.08,middle,y+dy*.37,x,y,stalk,'#273521');
-    line(c,foot-stalk*.25,h*1.08,middle-stalk*.25,y+dy*.37,x-stalk*.32,y,stalk*.26,'#debf70');
+    line(c,foot,h*1.08,middle,y+dy*.37,x,y,stalk,'#18304a');
+    line(c,foot-stalk*.25,h*1.08,middle-stalk*.25,y+dy*.37,x-stalk*.32,y,stalk*.26,'#a8cef9a0');
     for(let k=1;k<=3;k++){
       const t=k*.19+.06+.045*Math.sin(k+p),d=1-t;
-      leaf(c,art.leaves[Number(i>=9)],d*d*x+2*d*t*middle+t*t*foot,y+dy*(.74*d*t+t*t),r*.012*fraction*(1.42-t*.4+.27*Math.sin(p*2+k)),
+      leaf(c,art.leaves[Number(i>=9)],d*d*x+2*d*t*middle+t*t*foot,y+dy*(.74*d*t+t*t),r*.008*fraction*(1.42-t*.4+.27*Math.sin(p*2+k)),
         (k%2?-1:1)*(.78+.42*Math.sin(p+k)));
     }
     const open=ease((fraction-.23)/.77);
     if(i===selected||b.flash>.01)light(c,x,y,r*2.15,(i===selected?'#ffda7fa6':'rgba(255,216,104,'+b.flash*.62+')'));
+    light(c,x,y,r*1.42,i===selected?'#ffe9b580':'#edceff54');
     c.save();c.translate(x,y);
     c.rotate(b.turn+movement*.53);
     const scale=r*(1+.08*b.flash+(i===selected ? .12 : 0));
@@ -199,8 +220,19 @@ export function drawGarden(c,art,time,selected,wind){
       }
     }
   }
+  // Floating fireflies, with independent flight paths and slow pulses.
+  const t=wind?time:5;
+  for(let k=0;k<47;k++){
+    const x=w*((k*.61803)%1)+s*.022*Math.sin(t*.53+k);
+    const y=h*(.405+.47*((k*.371)%1)) + s*.021*Math.cos(t*.61+k*7);
+    const a=.55+.45*Math.sin(t*1.16+k*5);
+    c.globalAlpha=a;
+    light(c,x,y,7+s*.018*a,'#ffcc5cd9');
+    disk(c,x,y,.6+1.15*a,'#fff8bf');
+  }
+  c.globalAlpha=1;
   if(time>1.45)visit(c,art,layers[selected],time,wind);
-  const veil=paint(c.createLinearGradient(0,h*.79,0,h),['#0a202000','#091c1d55','#04181bec']);
+  const veil=paint(c.createLinearGradient(0,h*.79,0,h),['#09153300','#08183655','#040d21ed']);
   c.fillStyle=veil;c.fillRect(0,h*.79,w,h*.21);
 }
 
