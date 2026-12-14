@@ -65,8 +65,8 @@
   <link rel="stylesheet" href="star-library.css?v=cosmos-return-2">
   <script type="module" src="star-library.js?v=field-1"></script>
   <script src="navigation-feedback.js?v=meadow-1" defer></script>
-  <link rel="stylesheet" href="private-letter.css?v=field-1">
-  <script type="module" src="private-letter.js?v=meadow-1"></script>
+  <link rel="stylesheet" href="private-letter.css?v=seal3">
+  <script type="module" src="private-letter.js?v=seal3"></script>
   <link rel="stylesheet" href="meadow.css?v=1">
   <script defer src="passage/hook.js?v=25"></script>
   <link rel="stylesheet" href="wild/chapters.css">
@@ -150,7 +150,13 @@
         <iframe id="night-bloom-frame" title="WINTER — 可触摸的夜间花海" data-src="night-bloom.html?v=wild3"></iframe>
       </section>
 
-      <section class="page-panel private-letter-page" id="panel-private-letter" role="tabpanel" aria-labelledby="tab-private-letter" data-letter-state="sealed" data-active="false" tabindex="0" hidden>
+      <section class="page-panel private-letter-page" id="panel-private-letter" role="tabpanel" aria-labelledby="tab-private-letter" data-locked="true" data-letter-state="sealed" data-active="false" tabindex="0" hidden>
+        <form id="letter-lock" autocomplete="off">
+          <label for="letter-key">密码</label>
+          <input type="password" id="letter-key" inputmode="numeric" autocomplete="off" required aria-describedby="letter-error">
+          <button type="submit">打开</button>
+          <span role="status" id="letter-error"></span>
+        </form>
         <div class="private-letter-cover" id="private-letter-cover">
           <header class="private-letter-cover-heading"><p class="private-letter-overline">A PRIVATE LETTER · FOR WINTER</p><h1>Loving the Tangible You <span>in Finite Time</span></h1></header>
           <div class="private-letter-envelope" id="private-letter-envelope">

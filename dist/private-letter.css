@@ -183,3 +183,25 @@
   #main:not([data-motion="off"])[data-meadow] .film-ground::after { animation:meadow-morning 1.35s var(--glide) both; }
 }
 @keyframes meadow-morning { from {opacity:0} }
+
+#panel-private-letter[data-locked="true"] > :not(#letter-lock),
+#panel-private-letter[data-locked="false"] > #letter-lock { display:none!important }
+#letter-lock {
+  display:flex; flex-direction:column; align-items:center; justify-content:center;
+  min-height:100%; padding:40px 16px; box-sizing:border-box; color:#fff6e4;
+  background:radial-gradient(ellipse at center, #071814ad, transparent 72%);
+  text-shadow:0 2px 12px #001610;
+}
+#letter-lock label {font:400 21px/1.5 var(--serif); letter-spacing:.28em; padding-left:.28em}
+#letter-key {
+  appearance:none; width:min(64vw,240px); margin:12px 0 24px; padding:8px 0;
+  text-align:center; color:inherit; font:22px/1.4 var(--serif); letter-spacing:.3em;
+  border:none; border-radius:0; border-bottom:1px solid #fff2cf9c; background:transparent;
+}
+#letter-key:focus {outline:none; border-color:#fff5d1; box-shadow:0 1px #fff5d1}
+#letter-lock button {
+  cursor:pointer; background:#fcf2dc; color:#23372e; border:0; border-radius:32px;
+  min-height:44px; padding:0 32px 0 35px; font:16px var(--serif); letter-spacing:.18em;
+}
+#letter-lock button:disabled {opacity:.62}
+#letter-error {font-size:14px; min-height:1.6em; margin-top:14px}

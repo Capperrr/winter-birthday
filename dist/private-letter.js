@@ -19,7 +19,7 @@ const entrances=[...document.querySelectorAll('[data-enter-meadow]')];
 try { place=Number(sessionStorage.getItem(bookmarkKey)) || 0; } catch { /* Keep the marker in memory. */ }
 const reduced=matchMedia('(prefers-reduced-motion:reduce)');
 const animations=new Set();
-let data=null,loading=null,serial=0,active=false,phase='sealed',width=root.clientWidth;
+let data=null,serial=0,active=false,phase='sealed',width=root.clientWidth;
 const quiet=()=>reduced.matches||shell.dataset.motion==='off';
 function state(value){phase=value;root.dataset.letterState=value;}
 function cancelAnimations(){for(const animation of animations)animation.cancel();animations.clear();}
@@ -29,11 +29,38 @@ function animate(element,keyframes,duration,options={}){
  if(document.hidden||document.body.dataset.ourWorldOpen)animation.pause();
  return animation.finished.catch(()=>{});
 }
-async function load(){
- if(data)return data;
- if(!loading)loading=fetch('assets/letters/finite-time.json').then(async response=>{
-  if(!response.ok)throw Error('Letter HTTP '+response.status);
-  const value=await response.json();
+const gate=document.getElementById('letter-lock');
+const password=document.getElementById('letter-key');
+const submit=gate.querySelector('button');
+const message=document.getElementById('letter-error');
+const bytes=encoded=>Uint8Array.from(atob(encoded),c=>c.charCodeAt(0));
+function lockLetter(){
+ root.dataset.locked='true';
+ data=null;body.replaceChildren();
+ for(const id of ['private-letter-salutation','private-letter-signature','meadow-line']){
+  document.getElementById(id)?.replaceChildren();
+ }
+ password.value='';submit.disabled=false;message.textContent='';
+}
+async function decryptLetter(secret){
+ const response=await fetch('assets/letters/finite-time.json?v=seal3',{cache:'no-store'});
+ if(!response.ok)throw Error('Letter unavailable');
+ const box=await response.json();
+ const material=await crypto.subtle.importKey('raw',new TextEncoder().encode(secret),'PBKDF2',false,['deriveKey']);
+ const key=await crypto.subtle.deriveKey({name:'PBKDF2',hash:'SHA-256',salt:bytes(box.salt),iterations:box.iterations},material,{name:'AES-GCM',length:256},false,['decrypt']);
+ const plain=await crypto.subtle.decrypt({name:'AES-GCM',iv:bytes(box.iv)},key,bytes(box.ciphertext));
+ return JSON.parse(new TextDecoder().decode(plain));
+}
+gate.addEventListener('submit',async event=>{
+ event.preventDefault();
+ if(!active||data||submit.disabled)return;
+ const ticket=serial;
+ submit.disabled=true;message.textContent='';
+ try{
+  const result=decryptLetter(password.value);
+  password.value='';
+  const value=await result;
+  if(!active||ticket!==serial)return;
   if(value.id!=='loving-the-tangible-you'||!Array.isArray(value.paragraphs)||!value.paragraphs.length||value.paragraphs.some(p=>typeof p!=='string'))throw Error('Invalid letter');
   document.getElementById('private-letter-reading-title').textContent=value.title;
   document.getElementById('private-letter-salutation').textContent=value.salutation;
@@ -41,10 +68,19 @@ async function load(){
   const fragment=document.createDocumentFragment();
   for(const text of value.paragraphs){const paragraph=document.createElement('p');paragraph.textContent=text;fragment.append(paragraph);}
   body.replaceChildren(fragment);
-  data=value;return value;
- }).catch(error=>{loading=null;throw error;});
- return loading;
-}
+  data=value;root.dataset.locked='false';root.scrollTop=0;
+  seal.focus({preventScroll:true});
+  if(!quiet()){
+   animate(cover.querySelector('.private-letter-cover-heading'),[{translate:'0 10px'},{translate:'0 0'}],850,{fill:'none'});
+   animate(envelope,[{translate:'0 14px'},{translate:'0 0'}],1000,{fill:'none'});
+  }
+ }catch(error){
+  if(!active||ticket!==serial)return;
+  message.textContent=error.name==='OperationError'?'密码不正确':'暂时无法打开，请重试';
+  password.focus({preventScroll:true});
+ }finally{if(ticket===serial)submit.disabled=false;}
+});
+window.addEventListener('pagehide',()=>{reset();lockLetter();});
 // The paragraph survives changes in line wrapping and rotation. No letter
 // content or personal text is copied into storage.
 function bookmark(){
@@ -113,12 +149,11 @@ function revealDocument(){
  document.getElementById('private-letter-reading-title').focus({preventScroll:true});
 }
 async function openLetter(){
- if(!active||!['sealed','error'].includes(phase))return;
+ if(!active||!data||!['sealed','error'].includes(phase))return;
  const ticket=++serial;cancelAnimations();seal.disabled=true;root.setAttribute('aria-busy','true');state('breaking');root.focus({preventScroll:true});
  root.scrollTop=0;status.textContent='让信纸慢慢展开。';
  const alive=()=>active&&ticket===serial;
  try{
-  await load();if(!alive())return;
   await animate(seal,[{transform:'translate(-50%,-50%) translateZ(10px)'},{transform:'translate(-50%,-56%) translateZ(28px) rotate(-7deg)',opacity:1,offset:.42},{transform:'translate(-32%,-67%) translateZ(35px) rotate(-13deg)',opacity:0}],650);
   if(!alive())return;state('opening');
   // A triangular flap's reverse is mirrored horizontally, so it occupies the
@@ -156,11 +191,11 @@ async function openLetter(){
  }
 }
 function sync(){
- const next=!root.hidden&&shell.dataset.page==='private-letter';
- if(next!==active){active=next;root.dataset.active=String(active);reset();if(active){width=root.clientWidth;load().catch(()=>{});if(!quiet()){
-  animate(cover.querySelector('.private-letter-cover-heading'),[{translate:'0 10px'},{translate:'0 0'}],850,{fill:'none'});
-  animate(envelope,[{translate:'0 14px'},{translate:'0 0'}],1000,{fill:'none'});
- }}}
+ const next=!root.hidden&&shell.dataset.page==='private-letter'&&!document.body.dataset.ourWorldOpen;
+ if(next!==active){
+  active=next;root.dataset.active=String(active);reset();lockLetter();
+  if(active)width=root.clientWidth;
+ }
  const paused=document.hidden||Boolean(document.body.dataset.ourWorldOpen);
  for(const animation of animations){if(paused&&animation.playState==='running')animation.pause();else if(!paused&&animation.playState==='paused')animation.play();}
 }
