@@ -116,3 +116,28 @@ test('existing fonts and exact MediaPipe version are local, with original licenc
     assert.ok(existsSync(join(root,'assets/vendor',path)),path);
   }
 });
+
+test('Letter redirects only to the two chosen free, full-length streams',async()=>{
+  const {createMediaHandler}=await modulePromise;
+  for(const [path,id] of [['letter-first','7553552672251971585'],['letter-second','7703813057077086260']]){
+    const song={track_id:id, status_code:0, hasCopyright:true, group_playable_level:'free', encrypt:false, duration:250, previewStart:0, previewEnd:250, url:'https://v5-luna.douyinvod.com/test'};
+    let changes={},count=0;
+    const handle=createMediaHandler(async(url,options)=>{
+      ++count;
+      assert.equal(url,'https://music.douyin.com/qishui/share/track?track_id='+id);
+      assert.equal(new Headers(options.headers).get('Cookie'),null);
+      const data={loaderData:{track_page:{audioWithLyricsOption:{...song,...changes}}}};
+      return new Response('<script>_ROUTER_DATA = '+JSON.stringify(data)+';</script>',{headers:{'content-type':'text/html'}});
+    });
+    const ok=await handle(request(path+'?url=ignored',{headers:{Cookie:'test'}}),{});
+    assert.equal(ok.status,302);
+    assert.equal(ok.headers.get('location'),song.url);
+    assert.equal(ok.headers.get('cache-control'),'no-store');
+    assert.equal((await handle(request(path,{method:'POST'}),{})).status,405);
+    assert.equal(count,1);
+    for(changes of [{track_id:'other'},{encrypt:true},{group_playable_level:'paid'},{previewEnd:30},{hasCopyright:false},{url:'https://douyinvod.com.example.org/test'}]){
+      const failed=await handle(request(path),{});
+      assert.equal(failed.status,503);assert.equal(failed.headers.get('location'),null);
+    }
+  }
+});

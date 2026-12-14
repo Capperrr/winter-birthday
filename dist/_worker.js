@@ -1,5 +1,5 @@
 // Cloudflare Pages advanced mode. The private recording remains outside Git.
-// Only the two explicit audio routes invoke this Worker; static assets bypass it.
+// Only explicit audio routes invoke this Worker. Static assets bypass it.
 const sources = new Map([
   ['/api/gwen-voice', {
     url: 'https://winter-birthday-voice-gwen5007-7871.vercel.app/api/gwen-voice',
@@ -11,9 +11,51 @@ const sources = new Map([
   }]
 ]);
 
+// Resolve only the two public, free-to-play share pages. The audio streams
+// directly from the provider. Don't persist expiring URLs or proxy audio files.
+const songs = new Map([
+  ['/api/letter-first', '7553552672251971585'],
+  ['/api/letter-second', '7703813057077086260']
+]);
+
+async function songRedirect(id, request, fetcher) {
+  const headers = new Headers({
+    'Cache-Control': 'no-store',
+    'Referrer-Policy': 'no-referrer',
+    'X-Content-Type-Options': 'nosniff'
+  });
+  if (!['GET', 'HEAD'].includes(request.method)) {
+    headers.set('Allow', 'GET, HEAD');
+    return new Response(null, {status:405, headers});
+  }
+  try {
+    const page = await fetcher('https://music.douyin.com/qishui/share/track?track_id=' + id, {
+      method:'GET', redirect:'manual', headers:{Accept:'text/html'}, signal:AbortSignal.timeout(12000)
+    });
+    if (!page.ok || !/^text\/html/i.test(page.headers.get('content-type')||'')) throw Error('page');
+    const html = await page.text();
+    const match = /\b_ROUTER_DATA\s*=\s*(\{.+?\})\s*;\s*(?:function\s|<\/script>|$)/s.exec(html);
+    if (!match) throw Error('data');
+    const song = JSON.parse(match[1]).loaderData?.track_page?.audioWithLyricsOption;
+    if (song?.track_id !== id || song.status_code !== 0 || !song.hasCopyright ||
+        song.group_playable_level !== 'free' || song.encrypt !== false ||
+        song.previewStart !== 0 || !song.duration || song.previewEnd !== song.duration) throw Error('playback');
+    const media = new URL(song.url);
+    if (media.protocol !== 'https:' || !media.hostname.endsWith('.douyinvod.com') ||
+        media.username || media.password || media.port) throw Error('stream');
+    headers.set('Location', media.href);
+    return new Response(null,{status:302,headers});
+  } catch {
+    headers.set('Retry-After','10');
+    return new Response(null,{status:503,headers});
+  }
+}
+
 export function createMediaHandler(fetcher = globalThis.fetch.bind(globalThis)) {
   return async function handle(request, env) {
-    const source = sources.get(new URL(request.url).pathname);
+    const path = new URL(request.url).pathname;
+    if (songs.has(path)) return songRedirect(songs.get(path),request,fetcher);
+    const source = sources.get(path);
     if (!source) return env.ASSETS.fetch(request);
     const headers = new Headers({
       'Cache-Control': source.private ? 'private, no-store' : 'public, max-age=3600',

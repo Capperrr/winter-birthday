@@ -39,7 +39,7 @@ for (const name of ['index.html', 'night-bloom.html', '_worker.js', '_routes.jso
   await stat(resolve(root, name));
 }
 const routes = JSON.parse(await readFile(resolve(root, '_routes.json')));
-if (JSON.stringify(routes.include) !== JSON.stringify(['/api/gwen-voice', '/api/pretty-preview'])) {
+if (JSON.stringify(routes.include) !== JSON.stringify(['/api/gwen-voice', '/api/pretty-preview', '/api/letter-first', '/api/letter-second'])) {
   throw new Error('Keep static page requests outside the Functions quota');
 }
 console.log(JSON.stringify({passed: true, files: files.length,

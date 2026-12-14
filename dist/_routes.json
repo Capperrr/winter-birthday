@@ -1,5 +1,5 @@
 {
   "version": 1,
-  "include": ["/api/gwen-voice", "/api/pretty-preview"],
+  "include": ["/api/gwen-voice", "/api/pretty-preview", "/api/letter-first", "/api/letter-second"],
   "exclude": []
 }
